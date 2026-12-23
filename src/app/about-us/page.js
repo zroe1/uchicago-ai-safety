@@ -32,7 +32,7 @@ export default function AboutUs() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>AI Safety Group @ UChicago XLab</h2>
         <p className={styles.bodyText}>
-          We are a student organization affiliated with the University of Chicago's{" "}
+          We are a student organization affiliated with the University of Chicago&apos;s{" "}
           <a
             href="https://xrisk.uchicago.edu/"
             target="_blank"
