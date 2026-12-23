@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import MetrHorizons from "./MetrHorizons";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -95,17 +96,7 @@ export default function Home() {
           may be able to automate AI research, putting the world on a path to
           superintelligence.
         </p>
-        <p className={styles.chartLabel}>
-          Length of tasks AI could complete
-        </p>
-        <Image
-          src="/chart-plot.png"
-          alt="A rising curve of task duration and widening range of possible futures after today"
-          width={2748}
-          height={1156}
-          priority
-          className={styles.chart}
-        />
+        <MetrHorizons />
       </section>
 
       <section className={styles.risks}>
