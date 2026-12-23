@@ -1,6 +1,5 @@
 import styles from "./page.module.css";
 import LeadershipMember from "./LeadershipMember";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 
 export const metadata = {
   title: "Leadership Team - AI Safety Group @ UChicago XLab",
@@ -81,7 +80,6 @@ const advisors = [
 export default function LeadershipPage() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
       <div className={styles.leadershipContainer}>
         <header className={styles.pageHeader}>
         

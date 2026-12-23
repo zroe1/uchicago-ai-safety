@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 
 // `invert` marks dark-on-transparent logos that flip to light silhouettes in
 // dark mode; logos with their own dark backgrounds stay as they are.
@@ -25,7 +24,6 @@ export const metadata = {
 export default function AboutUs() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
       <div className={styles.aboutContainer}>
         <header className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>About Us</h1>
@@ -87,9 +85,9 @@ export default function AboutUs() {
               <Image
                 src={org.src}
                 alt={org.name}
-                fill
-                className={org.invert ? "dark-invert" : undefined}
-                style={{ objectFit: "contain" }}
+                width={160}
+                height={70}
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
             </a>
           ))}

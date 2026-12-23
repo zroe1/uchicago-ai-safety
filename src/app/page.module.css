@@ -2,7 +2,7 @@
 
 .hero {
   position: relative;
-  height: 940px;
+  height: 600px;
   overflow: hidden;
   /* How far the affiliation rule sits above its natural spot. Scales with screen
      height; the same amount is added below so the sections after don't move. */
@@ -75,7 +75,7 @@
 .heroCtas {
   position: absolute;
   left: 1130px;
-  top: 695px;
+  top: 636px;
   width: 300px;
   display: flex;
   flex-direction: column;
@@ -266,52 +266,54 @@
   .logoGrid { margin: 40px 24px 80px; grid-template-columns: repeat(3, 1fr); height: auto; }
 
   .involvement { height: auto; min-height: 650px; padding: 50px 24px 70px; }
-  .involvement h2 { font-size: 48px; line-height: 50px; }
-  .involvement p { width: auto; font-size: 24px; line-height: 30px; }
-  .involvementLinks span { height: auto; min-height: 64px; font-size: 28px; line-height: 34px; }
+  .involvement h2 { font-size: 64px; line-height: 58px; }
+  .involvement p { font-size: 28px; line-height: 32px; }
+  .involvementLinks a,
+  .involvementLinks span {
+    height: 52px;
+    font-size: 32px;
+    line-height: 52px;
+  }
 }
 
 @media screen and (max-width: 1000px) {
   .hero { height: 760px; }
   .heroNetwork { height: 500px; }
   .heroFade { top: 400px; height: 360px; }
-  .heroWordmark { left: 24px; top: 430px; width: calc(100% - 48px); max-width: 765px; }
-  .heroMission { left: 24px; top: 535px; width: calc(100% - 48px); font-size: 28px; line-height: 34px; }
-  .heroCtas { left: 24px; top: 650px; width: calc(100% - 48px); flex-direction: row; }
-  .heroCta, .heroCtaDark { width: 180px; }
-  .capabilities { min-height: 0; padding: 50px 24px 60px; }
-  .capabilitiesTitle { font-size: 44px; line-height: 48px; }
-  .capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-  .chartLabel, .chart { display: none; }
-  .risks { height: auto; padding: 50px 24px 70px; }
-  .riskGrid { width: auto; grid-template-columns: 1fr; }
-  .riskItem p { width: auto; }
-  .moreRisks { float: none; display: inline-block; margin: 35px 0 0; }
-  .programs { min-height: 0; padding: 50px 24px 60px; }
-  .programsTitle { font-size: 44px; line-height: 48px; }
-  .programsIntro { width: 100%; }
-  .programStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-  .programCard { min-height: 280px; }
-  .programCard h3 { font-size: clamp(26px, 5vw, 40px); }
-  .programCard p { font-size: clamp(18px, 3vw, 24px); }
-  .applyLink { margin: 32px 0 0; }
+  .heroWordmark { top: 430px; }
+  .heroMission { top: 535px; font-size: 26px; line-height: 32px; }
+  .heroCtas { top: 650px; }
 
-  .events { height: auto; min-height: 550px; padding: 50px 24px 100px; }
-  .eventLink { width: auto; }
-  .eventLink span { font-size: 28px; line-height: 34px; }
-  .eventLink small { font-size: 20px; }
-  .browseEvents { right: 24px; bottom: 50px; }
+  .communityTitle,
+  .events h2 {
+    font-size: 34px;
+    line-height: 38px;
+  }
 
-  .community { height: auto; min-height: 1000px; }
-  .photoStrip { overflow-x: auto; }
-  .photo1 { margin-left: 24px; }
-  .communityTitle { margin: 40px 24px 0; }
-  .logoGrid { margin: 40px 24px 80px; grid-template-columns: repeat(3, 1fr); height: auto; }
+  .involvement h2 {
+    font-size: 38px;
+    line-height: 42px;
+  }
 
-  .involvement { height: auto; min-height: 650px; padding: 50px 24px 70px; }
-  .involvement h2 { font-size: 48px; line-height: 50px; }
-  .involvement p { width: auto; font-size: 24px; line-height: 30px; }
-  .involvementLinks span { height: auto; min-height: 64px; font-size: 28px; line-height: 34px; }
+  .involvement p,
+  .involvementLinks a,
+  .involvementLinks span {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .involvementLinks a,
+  .involvementLinks span {
+    height: auto;
+    min-height: 36px;
+  }
+
+  .capabilitiesTitle,
+  .risksTitle,
+  .programsTitle {
+    font-size: 38px;
+    line-height: 42px;
+  }
 }
 
 @media screen and (max-width: 640px) {
@@ -333,14 +335,24 @@
   .programCard p { font-size: 20px; line-height: 1.25; }
 }
 
+/* Consistent off-white page surface */
+.hero,
+.capabilities,
+.risks,
+.programs,
+.events,
+.community {
+  background: #fbfaf8;
+}
+
 /* Figma homepage mockup: final overrides */
 .hero { position: relative; height: 940px; overflow: hidden; box-sizing: border-box; padding: 0; background: #fff; }
 .hero::before, .hero::after, .heroInner, .heroTitle, .heroAccent, .heroLede, .ctaPrimary, .heroAffiliation, .xlabLink, .xlabLogo, .pillarsSection, .sectionTitle, .pillars, .pillar, .pillarTitle, .pillarDescription, .pillarLink { display: none; }
-.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 664px; object-fit: cover; object-position: center top; }
-.heroFade { position: absolute; left: 0; right: 0; top: 664px; height: 276px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
-.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 489px; width: 765px; height: auto; }
-.heroMission { position: absolute; z-index: 2; left: 92px; top: 696px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
-.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 695px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 600px; object-fit: cover; object-position: center top; }
+.heroFade { position: absolute; left: 0; right: 0; top: 600px; height: 340px; background: linear-gradient(to bottom, rgba(251,250,248,0), #fbfaf8); }
+.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 430px; width: 765px; height: auto; }
+.heroMission { position: absolute; z-index: 2; left: 92px; top: 637px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
+.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 636px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
 .heroCta, .heroCtaDark { height: 55px; box-sizing: border-box; padding: 11px 14px; font-family: Arial, sans-serif; font-size: 23px; line-height: 31px; text-decoration: underline; color: #000; background: #d9d9d9; }
 .heroCtaDark { background: #900000; color: #fff; }
 
@@ -389,50 +401,121 @@
 .involvement h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 81px; line-height: 72px; }
 .involvement p { width: 960px; margin: 36px 0 0; font-family: Arial, sans-serif; font-size: 36px; line-height: 36px; }
 .involvementLinks { display: flex; flex-direction: column; margin-top: 40px; }
-.involvementLinks span { height: 64px; font-family: Arial, sans-serif; font-size: 42px; line-height: 64px; text-decoration: underline; }
-.involvementLinks b { font-weight: 400; margin-left: 14px; }
+.involvementLinks a {
+  height: 64px;
+  display: block;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 42px;
+  line-height: 64px;
+  text-decoration: underline;
+}
+.involvementLinks b {
+  font-weight: 400;
+  margin-left: 14px;
+}
+
+.eventEmpty {
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  color: #000;
+}
+
+/* Homepage-wide smaller text scale */
+.heroMission {
+  font-size: 34px;
+  line-height: 40px;
+}
+
+.heroCta,
+.heroCtaDark {
+  font-size: 19px;
+  line-height: 26px;
+  height: 48px;
+}
+
+.capabilitiesTitle,
+.risksTitle,
+.programsTitle,
+.events h2,
+.communityTitle,
+.involvement h2 {
+  font-size: 52px;
+  line-height: 54px;
+}
+
+.capabilitiesCopy,
+.programsIntro,
+.riskItem p,
+.moreRisks,
+.programCard p,
+.applyLink,
+.eventLink span,
+.eventLink small,
+.browseEvents,
+.involvement p,
+.involvementLinks a,
+.involvementLinks span {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.riskItem h3,
+.programCard h3,
+.eventLink b {
+  font-size: 34px;
+  line-height: 38px;
+}
+
+.involvementLinks a,
+.involvementLinks span {
+  height: 48px;
+  line-height: 48px;
+}
 
 @media screen and (max-width: 1000px) {
   .hero { height: 760px; }
   .heroNetwork { height: 500px; }
   .heroFade { top: 400px; height: 360px; }
-  .heroWordmark { left: 24px; top: 430px; width: calc(100% - 48px); max-width: 765px; }
-  .heroMission { left: 24px; top: 535px; width: calc(100% - 48px); font-size: 28px; line-height: 34px; }
-  .heroCtas { left: 24px; top: 650px; width: calc(100% - 48px); flex-direction: row; }
-  .heroCta, .heroCtaDark { width: 180px; }
-  .capabilities { min-height: 0; padding: 50px 24px 60px; }
-  .capabilitiesTitle { font-size: 44px; line-height: 48px; }
-  .capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-  .chartLabel, .chart { display: none; }
-  .risks { height: auto; padding: 50px 24px 70px; }
-  .riskGrid { width: auto; grid-template-columns: 1fr; }
-  .riskItem p { width: auto; }
-  .moreRisks { float: none; display: inline-block; margin: 35px 0 0; }
-  .programs { min-height: 0; padding: 50px 24px 60px; }
-  .programsTitle { font-size: 44px; line-height: 48px; }
-  .programsIntro { width: 100%; }
-  .programStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-  .programCard { min-height: 280px; }
-  .programCard h3 { font-size: clamp(26px, 5vw, 40px); }
-  .programCard p { font-size: clamp(18px, 3vw, 24px); }
-  .applyLink { margin: 32px 0 0; }
+  .heroWordmark { top: 430px; }
+  .heroMission { top: 535px; font-size: 26px; line-height: 32px; }
+  .heroCtas { top: 650px; }
 
-  .events { height: auto; min-height: 550px; padding: 50px 24px 100px; }
-  .eventLink { width: auto; }
-  .eventLink span { font-size: 28px; line-height: 34px; }
-  .eventLink small { font-size: 20px; }
-  .browseEvents { right: 24px; bottom: 50px; }
+  .communityTitle,
+  .events h2 {
+    font-size: 34px;
+    line-height: 38px;
+  }
 
-  .community { height: auto; min-height: 1000px; }
-  .photoStrip { overflow-x: auto; }
-  .photo1 { margin-left: 24px; }
-  .communityTitle { margin: 40px 24px 0; }
-  .logoGrid { margin: 40px 24px 80px; grid-template-columns: repeat(3, 1fr); height: auto; }
+  .involvement h2 {
+    font-size: 38px;
+    line-height: 42px;
+  }
 
-  .involvement { height: auto; min-height: 650px; padding: 50px 24px 70px; }
-  .involvement h2 { font-size: 48px; line-height: 50px; }
-  .involvement p { width: auto; font-size: 24px; line-height: 30px; }
-  .involvementLinks span { height: auto; min-height: 64px; font-size: 28px; line-height: 34px; }
+  .involvement p,
+  .involvementLinks a,
+  .involvementLinks span {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .involvementLinks a,
+  .involvementLinks span {
+    height: auto;
+    min-height: 36px;
+  }
+
+  .capabilitiesTitle,
+  .risksTitle,
+  .programsTitle {
+    font-size: 42px;
+    line-height: 46px;
+  }
+
+  .involvement h2 {
+    font-size: 38px;
+    line-height: 42px;
+  }
 }
 
 @media screen and (max-width: 640px) {
@@ -454,14 +537,24 @@
   .programCard p { font-size: 20px; line-height: 1.25; }
 }
 
+/* Consistent off-white page surface */
+.hero,
+.capabilities,
+.risks,
+.programs,
+.events,
+.community {
+  background: #fbfaf8;
+}
+
 /* Figma homepage mockup: final overrides */
 .hero { position: relative; height: 940px; overflow: hidden; box-sizing: border-box; padding: 0; background: #fff; }
 .hero::before, .hero::after, .heroInner, .heroTitle, .heroAccent, .heroLede, .ctaPrimary, .heroAffiliation, .xlabLink, .xlabLogo, .pillarsSection, .sectionTitle, .pillars, .pillar, .pillarTitle, .pillarDescription, .pillarLink { display: none; }
-.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 664px; object-fit: cover; object-position: center top; }
-.heroFade { position: absolute; left: 0; right: 0; top: 664px; height: 276px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
-.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 489px; width: 765px; height: auto; }
-.heroMission { position: absolute; z-index: 2; left: 92px; top: 696px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
-.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 695px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 600px; object-fit: cover; object-position: center top; }
+.heroFade { position: absolute; left: 0; right: 0; top: 600px; height: 340px; background: linear-gradient(to bottom, rgba(251,250,248,0), #fbfaf8); }
+.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 430px; width: 765px; height: auto; }
+.heroMission { position: absolute; z-index: 2; left: 92px; top: 637px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
+.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 636px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
 .heroCta, .heroCtaDark { height: 55px; box-sizing: border-box; padding: 11px 14px; font-family: Arial, sans-serif; font-size: 23px; line-height: 31px; text-decoration: underline; color: #000; background: #d9d9d9; }
 .heroCtaDark { background: #900000; color: #fff; }
 
@@ -510,368 +603,49 @@
 .involvement h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 81px; line-height: 72px; }
 .involvement p { width: 960px; margin: 36px 0 0; font-family: Arial, sans-serif; font-size: 36px; line-height: 36px; }
 .involvementLinks { display: flex; flex-direction: column; margin-top: 40px; }
-.involvementLinks span { height: 64px; font-family: Arial, sans-serif; font-size: 42px; line-height: 64px; text-decoration: underline; }
-.involvementLinks b { font-weight: 400; margin-left: 14px; }
+.involvementLinks a {
+  height: 64px;
+  display: block;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 42px;
+  line-height: 64px;
+  text-decoration: underline;
+}
+.involvementLinks b {
+  font-weight: 400;
+  margin-left: 14px;
+}
+
+.eventEmpty {
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  color: #000;
+}
+
+/* Balanced final homepage heading sizes */
+.capabilitiesTitle,
+.risksTitle,
+.programsTitle {
+  font-size: 52px;
+  line-height: 54px;
+}
+
+.involvement h2 {
+  font-size: 48px;
+  line-height: 52px;
+}
 
 @media screen and (max-width: 1000px) {
-  .hero { height: 760px; }
-  .heroNetwork { height: 500px; }
-  .heroFade { top: 400px; height: 360px; }
-  .heroWordmark { left: 24px; top: 430px; width: calc(100% - 48px); max-width: 765px; }
-  .heroMission { left: 24px; top: 535px; width: calc(100% - 48px); font-size: 28px; line-height: 34px; }
-  .heroCtas { left: 24px; top: 650px; width: calc(100% - 48px); flex-direction: row; }
-  .heroCta, .heroCtaDark { width: 180px; }
-  .capabilities { min-height: 0; padding: 50px 24px 60px; }
-  .capabilitiesTitle { font-size: 44px; line-height: 48px; }
-  .capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-  .chartLabel, .chart { display: none; }
-  .risks { height: auto; padding: 50px 24px 70px; }
-  .riskGrid { width: auto; grid-template-columns: 1fr; }
-  .riskItem p { width: auto; }
-  .moreRisks { float: none; display: inline-block; margin: 35px 0 0; }
-  .programs { min-height: 0; padding: 50px 24px 60px; }
-  .programsTitle { font-size: 44px; line-height: 48px; }
-  .programsIntro { width: 100%; }
-  .programStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-  .programCard { min-height: 280px; }
-  .programCard h3 { font-size: clamp(26px, 5vw, 40px); }
-  .programCard p { font-size: clamp(18px, 3vw, 24px); }
-  .applyLink { margin: 32px 0 0; }
+  .capabilitiesTitle,
+  .risksTitle,
+  .programsTitle {
+    font-size: 42px;
+    line-height: 46px;
+  }
 
-  .events { height: auto; min-height: 550px; padding: 50px 24px 100px; }
-  .eventLink { width: auto; }
-  .eventLink span { font-size: 28px; line-height: 34px; }
-  .eventLink small { font-size: 20px; }
-  .browseEvents { right: 24px; bottom: 50px; }
-
-  .community { height: auto; min-height: 1000px; }
-  .photoStrip { overflow-x: auto; }
-  .photo1 { margin-left: 24px; }
-  .communityTitle { margin: 40px 24px 0; }
-  .logoGrid { margin: 40px 24px 80px; grid-template-columns: repeat(3, 1fr); height: auto; }
-
-  .involvement { height: auto; min-height: 650px; padding: 50px 24px 70px; }
-  .involvement h2 { font-size: 48px; line-height: 50px; }
-  .involvement p { width: auto; font-size: 24px; line-height: 30px; }
-  .involvementLinks span { height: auto; min-height: 64px; font-size: 28px; line-height: 34px; }
+  .involvement h2 {
+    font-size: 38px;
+    line-height: 42px;
+  }
 }
-
-@media screen and (max-width: 640px) {
-  .hero {
-    padding-top: 3rem;
-  }
-
-  .heroCtas {
-    gap: 1.2rem;
-  }
-
-  .heroAffiliation {
-    margin-top: calc(3rem - var(--affiliation-lift));
-  }
-
-  .programStrip { grid-template-columns: 1fr; }
-  .programCard { min-height: 220px; }
-  .programCard h3 { font-size: 30px; }
-  .programCard p { font-size: 20px; line-height: 1.25; }
-}
-
-/* Figma homepage mockup: final overrides */
-.hero { position: relative; height: 940px; overflow: hidden; box-sizing: border-box; padding: 0; background: #fff; }
-.hero::before, .hero::after, .heroInner, .heroTitle, .heroAccent, .heroLede, .ctaPrimary, .heroAffiliation, .xlabLink, .xlabLogo, .pillarsSection, .sectionTitle, .pillars, .pillar, .pillarTitle, .pillarDescription, .pillarLink { display: none; }
-.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 664px; object-fit: cover; object-position: center top; }
-.heroFade { position: absolute; left: 0; right: 0; top: 664px; height: 276px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
-.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 489px; width: 765px; height: auto; }
-.heroMission { position: absolute; z-index: 2; left: 92px; top: 696px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
-.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 695px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
-.heroCta, .heroCtaDark { height: 55px; box-sizing: border-box; padding: 11px 14px; font-family: Arial, sans-serif; font-size: 23px; line-height: 31px; text-decoration: underline; color: #000; background: #d9d9d9; }
-.heroCtaDark { background: #900000; color: #fff; }
-
-.capabilities { height: auto; min-height: 890px; box-sizing: border-box; background: #fff; padding: 80px 82px 60px; overflow: hidden; }
-.capabilitiesTitle { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-
-.risks { height: 630px; box-sizing: border-box; background: #fff; padding: 80px 82px 0; }
-.risksTitle { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.riskGrid { width: 1348px; display: grid; grid-template-columns: 673px 675px; row-gap: 28px; margin-top: 46px; }
-.riskItem h3 { margin: 0 0 13px; font-family: Arial, sans-serif; font-size: 42px; line-height: 42px; font-weight: 400; }
-.riskItem p { margin: 0; width: 590px; font-family: Arial, sans-serif; font-size: 28px; line-height: 28px; color: #000; }
-.moreRisks { float: right; margin: 22px 94px 0 0; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.programs { position: relative; height: auto; min-height: 780px; box-sizing: border-box; background: #fff; padding: 80px 82px 60px; }
-.watermark { position: absolute; z-index: 0; left: 609px; top: 285px; width: 1080px; height: 1080px; opacity: 0.05; object-fit: contain; }
-.programsTitle { position: relative; z-index: 1; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.programsIntro { position: relative; z-index: 1; width: min(1140px, 100%); margin: 30px 0 0; font-family: Arial, sans-serif; font-size: 32px; line-height: 32px; color: #000; }
-.programStrip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 39px); width: 100%; margin: 80px 0 0; }
-.programCard { min-width: 0; min-height: 350px; box-sizing: border-box; background: #d9d9d9; padding: 22px 22px 26px; }
-.programCard h3 { margin: 0 0 16px; font-family: Arial, sans-serif; font-size: clamp(28px, 3vw, 48px); line-height: 1.25; font-weight: 400; text-decoration: underline; }
-.programCard p { margin: 0; font-family: Arial, sans-serif; font-size: clamp(20px, 2vw, 28px); line-height: 1.05; }
-.applyLink { position: relative; z-index: 2; display: block; width: fit-content; margin: 36px 0 0 auto; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.events { position: relative; height: 580px; box-sizing: border-box; background: #fff; padding: 80px 82px 0; }
-.events h2 { margin: 0 0 38px; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; color: #000; }
-.eventList { display: flex; flex-direction: column; gap: 23px; }
-.eventLink { width: 750px; display: block; color: #000; text-decoration: none; }
-.eventLink span { display: block; font-family: Arial, sans-serif; font-size: 42px; line-height: 48px; text-decoration: underline; }
-.eventLink b { font-size: 42px; font-weight: 400; }
-.eventLink small { display: block; font-family: Arial, sans-serif; font-size: 28px; line-height: 32px; }
-.browseEvents { position: absolute; right: 82px; bottom: 76px; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.community { height: 1120px; background: #fff; box-sizing: border-box; overflow: hidden; }
-.photoStrip { width: 100%; height: 466px; display: flex; align-items: center; gap: 58px; overflow-x: hidden; }
-.photo1, .photo2, .photo3, .photo4 { flex: 0 0 auto; object-fit: cover; }
-.photo1 { width: 288px; height: 326px; margin-left: -90px; }
-.photo2 { width: 469px; height: 326px; }
-.photo3 { width: 472px; height: 326px; }
-.photo4 { width: 620px; height: 466px; }
-.communityTitle { margin: 16px 82px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; color: #000; }
-.logoGrid { height: 300px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 120px); column-gap: 30px; row-gap: 10px; align-items: center; margin: 50px 82px 0; }
-.orgLogo { width: auto; max-width: 220px; max-height: 120px; height: auto; object-fit: contain; }
-
-.involvement { height: 719px; box-sizing: border-box; background: #900000; color: #fff; padding: 76px 82px 0; }
-.involvement h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 81px; line-height: 72px; }
-.involvement p { width: 960px; margin: 36px 0 0; font-family: Arial, sans-serif; font-size: 36px; line-height: 36px; }
-.involvementLinks { display: flex; flex-direction: column; margin-top: 40px; }
-.involvementLinks span { height: 64px; font-family: Arial, sans-serif; font-size: 42px; line-height: 64px; text-decoration: underline; }
-.involvementLinks b { font-weight: 400; margin-left: 14px; }
-
-@media screen and (max-width: 1000px) {
-  .hero { height: 760px; }
-  .heroNetwork { height: 500px; }
-  .heroFade { top: 400px; height: 360px; }
-  .heroWordmark { left: 24px; top: 430px; width: calc(100% - 48px); max-width: 765px; }
-  .heroMission { left: 24px; top: 535px; width: calc(100% - 48px); font-size: 28px; line-height: 34px; }
-  .heroCtas { left: 24px; top: 650px; width: calc(100% - 48px); flex-direction: row; }
-  .heroCta, .heroCtaDark { width: 180px; }
-  .capabilities { min-height: 0; padding: 50px 24px 60px; }
-  .capabilitiesTitle { font-size: 44px; line-height: 48px; }
-  .capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-  .chartLabel, .chart { display: none; }
-  .risks { height: auto; padding: 50px 24px 70px; }
-  .riskGrid { width: auto; grid-template-columns: 1fr; }
-  .riskItem p { width: auto; }
-  .moreRisks { float: none; display: inline-block; margin: 35px 0 0; }
-  .programs { min-height: 0; padding: 50px 24px 60px; }
-  .programsTitle { font-size: 44px; line-height: 48px; }
-  .programsIntro { width: 100%; }
-  .programStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-  .programCard { min-height: 280px; }
-  .programCard h3 { font-size: clamp(26px, 5vw, 40px); }
-  .programCard p { font-size: clamp(18px, 3vw, 24px); }
-  .applyLink { margin: 32px 0 0; }
-
-  .events { height: auto; min-height: 550px; padding: 50px 24px 100px; }
-  .eventLink { width: auto; }
-  .eventLink span { font-size: 28px; line-height: 34px; }
-  .eventLink small { font-size: 20px; }
-  .browseEvents { right: 24px; bottom: 50px; }
-
-  .community { height: auto; min-height: 1000px; }
-  .photoStrip { overflow-x: auto; }
-  .photo1 { margin-left: 24px; }
-  .communityTitle { margin: 40px 24px 0; }
-  .logoGrid { margin: 40px 24px 80px; grid-template-columns: repeat(3, 1fr); height: auto; }
-
-  .involvement { height: auto; min-height: 650px; padding: 50px 24px 70px; }
-  .involvement h2 { font-size: 48px; line-height: 50px; }
-  .involvement p { width: auto; font-size: 24px; line-height: 30px; }
-  .involvementLinks span { height: auto; min-height: 64px; font-size: 28px; line-height: 34px; }
-}
-
-@media screen and (max-width: 640px) {
-  .hero {
-    padding-top: 3rem;
-  }
-
-  .heroCtas {
-    gap: 1.2rem;
-  }
-
-  .heroAffiliation {
-    margin-top: calc(3rem - var(--affiliation-lift));
-  }
-
-  .programStrip { grid-template-columns: 1fr; }
-  .programCard { min-height: 220px; }
-  .programCard h3 { font-size: 30px; }
-  .programCard p { font-size: 20px; line-height: 1.25; }
-}
-
-/* Figma homepage mockup: final overrides */
-.hero { position: relative; height: 940px; overflow: hidden; box-sizing: border-box; padding: 0; background: #fff; }
-.hero::before, .hero::after, .heroInner, .heroTitle, .heroAccent, .heroLede, .ctaPrimary, .heroAffiliation, .xlabLink, .xlabLogo, .pillarsSection, .sectionTitle, .pillars, .pillar, .pillarTitle, .pillarDescription, .pillarLink { display: none; }
-.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 664px; object-fit: cover; object-position: center top; }
-.heroFade { position: absolute; left: 0; right: 0; top: 664px; height: 276px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
-.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 489px; width: 765px; height: auto; }
-.heroMission { position: absolute; z-index: 2; left: 92px; top: 696px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
-.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 695px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
-.heroCta, .heroCtaDark { height: 55px; box-sizing: border-box; padding: 11px 14px; font-family: Arial, sans-serif; font-size: 23px; line-height: 31px; text-decoration: underline; color: #000; background: #d9d9d9; }
-.heroCtaDark { background: #900000; color: #fff; }
-
-.capabilities { height: auto; min-height: 890px; box-sizing: border-box; background: #fff; padding: 80px 82px 60px; overflow: hidden; }
-.capabilitiesTitle { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-
-.risks { height: 630px; box-sizing: border-box; background: #fff; padding: 80px 82px 0; }
-.risksTitle { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.riskGrid { width: 1348px; display: grid; grid-template-columns: 673px 675px; row-gap: 28px; margin-top: 46px; }
-.riskItem h3 { margin: 0 0 13px; font-family: Arial, sans-serif; font-size: 42px; line-height: 42px; font-weight: 400; }
-.riskItem p { margin: 0; width: 590px; font-family: Arial, sans-serif; font-size: 28px; line-height: 28px; color: #000; }
-.moreRisks { float: right; margin: 22px 94px 0 0; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.programs { position: relative; height: auto; min-height: 780px; box-sizing: border-box; background: #fff; padding: 80px 82px 60px; }
-.watermark { position: absolute; z-index: 0; left: 609px; top: 285px; width: 1080px; height: 1080px; opacity: 0.05; object-fit: contain; }
-.programsTitle { position: relative; z-index: 1; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.programsIntro { position: relative; z-index: 1; width: min(1140px, 100%); margin: 30px 0 0; font-family: Arial, sans-serif; font-size: 32px; line-height: 32px; color: #000; }
-.programStrip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 39px); width: 100%; margin: 80px 0 0; }
-.programCard { min-width: 0; min-height: 350px; box-sizing: border-box; background: #d9d9d9; padding: 22px 22px 26px; }
-.programCard h3 { margin: 0 0 16px; font-family: Arial, sans-serif; font-size: clamp(28px, 3vw, 48px); line-height: 1.25; font-weight: 400; text-decoration: underline; }
-.programCard p { margin: 0; font-family: Arial, sans-serif; font-size: clamp(20px, 2vw, 28px); line-height: 1.05; }
-.applyLink { position: relative; z-index: 2; display: block; width: fit-content; margin: 36px 0 0 auto; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.events { position: relative; height: 580px; box-sizing: border-box; background: #fff; padding: 80px 82px 0; }
-.events h2 { margin: 0 0 38px; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; color: #000; }
-.eventList { display: flex; flex-direction: column; gap: 23px; }
-.eventLink { width: 750px; display: block; color: #000; text-decoration: none; }
-.eventLink span { display: block; font-family: Arial, sans-serif; font-size: 42px; line-height: 48px; text-decoration: underline; }
-.eventLink b { font-size: 42px; font-weight: 400; }
-.eventLink small { display: block; font-family: Arial, sans-serif; font-size: 28px; line-height: 32px; }
-.browseEvents { position: absolute; right: 82px; bottom: 76px; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.community { height: 1120px; background: #fff; box-sizing: border-box; overflow: hidden; }
-.photoStrip { width: 100%; height: 466px; display: flex; align-items: center; gap: 58px; overflow-x: hidden; }
-.photo1, .photo2, .photo3, .photo4 { flex: 0 0 auto; object-fit: cover; }
-.photo1 { width: 288px; height: 326px; margin-left: -90px; }
-.photo2 { width: 469px; height: 326px; }
-.photo3 { width: 472px; height: 326px; }
-.photo4 { width: 620px; height: 466px; }
-.communityTitle { margin: 16px 82px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; color: #000; }
-.logoGrid { height: 300px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 120px); column-gap: 30px; row-gap: 10px; align-items: center; margin: 50px 82px 0; }
-.orgLogo { width: auto; max-width: 220px; max-height: 120px; height: auto; object-fit: contain; }
-
-.involvement { height: 719px; box-sizing: border-box; background: #900000; color: #fff; padding: 76px 82px 0; }
-.involvement h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 81px; line-height: 72px; }
-.involvement p { width: 960px; margin: 36px 0 0; font-family: Arial, sans-serif; font-size: 36px; line-height: 36px; }
-.involvementLinks { display: flex; flex-direction: column; margin-top: 40px; }
-.involvementLinks span { height: 64px; font-family: Arial, sans-serif; font-size: 42px; line-height: 64px; text-decoration: underline; }
-.involvementLinks b { font-weight: 400; margin-left: 14px; }
-
-@media screen and (max-width: 1000px) {
-  .hero { height: 760px; }
-  .heroNetwork { height: 500px; }
-  .heroFade { top: 400px; height: 360px; }
-  .heroWordmark { left: 24px; top: 430px; width: calc(100% - 48px); max-width: 765px; }
-  .heroMission { left: 24px; top: 535px; width: calc(100% - 48px); font-size: 28px; line-height: 34px; }
-  .heroCtas { left: 24px; top: 650px; width: calc(100% - 48px); flex-direction: row; }
-  .heroCta, .heroCtaDark { width: 180px; }
-  .capabilities { min-height: 0; padding: 50px 24px 60px; }
-  .capabilitiesTitle { font-size: 44px; line-height: 48px; }
-  .capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-  .chartLabel, .chart { display: none; }
-  .risks { height: auto; padding: 50px 24px 70px; }
-  .riskGrid { width: auto; grid-template-columns: 1fr; }
-  .riskItem p { width: auto; }
-  .moreRisks { float: none; display: inline-block; margin: 35px 0 0; }
-  .programs { min-height: 0; padding: 50px 24px 60px; }
-  .programsTitle { font-size: 44px; line-height: 48px; }
-  .programsIntro { width: 100%; }
-  .programStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-  .programCard { min-height: 280px; }
-  .programCard h3 { font-size: clamp(26px, 5vw, 40px); }
-  .programCard p { font-size: clamp(18px, 3vw, 24px); }
-  .applyLink { margin: 32px 0 0; }
-
-  .events { height: auto; min-height: 550px; padding: 50px 24px 100px; }
-  .eventLink { width: auto; }
-  .eventLink span { font-size: 28px; line-height: 34px; }
-  .eventLink small { font-size: 20px; }
-  .browseEvents { right: 24px; bottom: 50px; }
-
-  .community { height: auto; min-height: 1000px; }
-  .photoStrip { overflow-x: auto; }
-  .photo1 { margin-left: 24px; }
-  .communityTitle { margin: 40px 24px 0; }
-  .logoGrid { margin: 40px 24px 80px; grid-template-columns: repeat(3, 1fr); height: auto; }
-
-  .involvement { height: auto; min-height: 650px; padding: 50px 24px 70px; }
-  .involvement h2 { font-size: 48px; line-height: 50px; }
-  .involvement p { width: auto; font-size: 24px; line-height: 30px; }
-  .involvementLinks span { height: auto; min-height: 64px; font-size: 28px; line-height: 34px; }
-}
-
-@media screen and (max-width: 640px) {
-  .hero {
-    padding-top: 3rem;
-  }
-
-  .heroCtas {
-    gap: 1.2rem;
-  }
-
-  .heroAffiliation {
-    margin-top: calc(3rem - var(--affiliation-lift));
-  }
-
-  .programStrip { grid-template-columns: 1fr; }
-  .programCard { min-height: 220px; }
-  .programCard h3 { font-size: 30px; }
-  .programCard p { font-size: 20px; line-height: 1.25; }
-}
-
-/* Figma homepage mockup: final overrides */
-.hero { position: relative; height: 940px; overflow: hidden; box-sizing: border-box; padding: 0; background: #fff; }
-.hero::before, .hero::after, .heroInner, .heroTitle, .heroAccent, .heroLede, .ctaPrimary, .heroAffiliation, .xlabLink, .xlabLogo, .pillarsSection, .sectionTitle, .pillars, .pillar, .pillarTitle, .pillarDescription, .pillarLink { display: none; }
-.heroNetwork { position: absolute; inset: 0 0 auto 0; width: 100%; height: 664px; object-fit: cover; object-position: center top; }
-.heroFade { position: absolute; left: 0; right: 0; top: 664px; height: 276px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
-.heroWordmark { position: absolute; z-index: 2; left: 82px; top: 489px; width: 765px; height: auto; }
-.heroMission { position: absolute; z-index: 2; left: 92px; top: 696px; width: 750px; margin: 0; font-family: Arial, sans-serif; font-size: 42px; line-height: 49px; }
-.heroCtas { position: absolute; z-index: 2; left: 1130px; top: 695px; width: 300px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
-.heroCta, .heroCtaDark { height: 55px; box-sizing: border-box; padding: 11px 14px; font-family: Arial, sans-serif; font-size: 23px; line-height: 31px; text-decoration: underline; color: #000; background: #d9d9d9; }
-.heroCtaDark { background: #900000; color: #fff; }
-
-.capabilities { height: auto; min-height: 890px; box-sizing: border-box; background: #fff; padding: 80px 82px 60px; overflow: hidden; }
-.capabilitiesTitle { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.capabilitiesCopy { width: auto; max-width: none; margin-bottom: 24px; font-size: 24px; line-height: 30px; }
-
-.risks { height: 630px; box-sizing: border-box; background: #fff; padding: 80px 82px 0; }
-.risksTitle { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.riskGrid { width: 1348px; display: grid; grid-template-columns: 673px 675px; row-gap: 28px; margin-top: 46px; }
-.riskItem h3 { margin: 0 0 13px; font-family: Arial, sans-serif; font-size: 42px; line-height: 42px; font-weight: 400; }
-.riskItem p { margin: 0; width: 590px; font-family: Arial, sans-serif; font-size: 28px; line-height: 28px; color: #000; }
-.moreRisks { float: right; margin: 22px 94px 0 0; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.programs { position: relative; height: auto; min-height: 780px; box-sizing: border-box; background: #fff; padding: 80px 82px 60px; }
-.watermark { position: absolute; z-index: 0; left: 609px; top: 285px; width: 1080px; height: 1080px; opacity: 0.05; object-fit: contain; }
-.programsTitle { position: relative; z-index: 1; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: #000; }
-.programsIntro { position: relative; z-index: 1; width: min(1140px, 100%); margin: 30px 0 0; font-family: Arial, sans-serif; font-size: 32px; line-height: 32px; color: #000; }
-.programStrip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 39px); width: 100%; margin: 80px 0 0; }
-.programCard { min-width: 0; min-height: 350px; box-sizing: border-box; background: #d9d9d9; padding: 22px 22px 26px; }
-.programCard h3 { margin: 0 0 16px; font-family: Arial, sans-serif; font-size: clamp(28px, 3vw, 48px); line-height: 1.25; font-weight: 400; text-decoration: underline; }
-.programCard p { margin: 0; font-family: Arial, sans-serif; font-size: clamp(20px, 2vw, 28px); line-height: 1.05; }
-.applyLink { position: relative; z-index: 2; display: block; width: fit-content; margin: 36px 0 0 auto; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.events { position: relative; height: 580px; box-sizing: border-box; background: #fff; padding: 80px 82px 0; }
-.events h2 { margin: 0 0 38px; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; color: #000; }
-.eventList { display: flex; flex-direction: column; gap: 23px; }
-.eventLink { width: 750px; display: block; color: #000; text-decoration: none; }
-.eventLink span { display: block; font-family: Arial, sans-serif; font-size: 42px; line-height: 48px; text-decoration: underline; }
-.eventLink b { font-size: 42px; font-weight: 400; }
-.eventLink small { display: block; font-family: Arial, sans-serif; font-size: 28px; line-height: 32px; }
-.browseEvents { position: absolute; right: 82px; bottom: 76px; font-family: Arial, sans-serif; font-size: 28px; color: #000; text-decoration: underline; }
-
-.community { height: 1120px; background: #fff; box-sizing: border-box; overflow: hidden; }
-.photoStrip { width: 100%; height: 466px; display: flex; align-items: center; gap: 58px; overflow-x: hidden; }
-.photo1, .photo2, .photo3, .photo4 { flex: 0 0 auto; object-fit: cover; }
-.photo1 { width: 288px; height: 326px; margin-left: -90px; }
-.photo2 { width: 469px; height: 326px; }
-.photo3 { width: 472px; height: 326px; }
-.photo4 { width: 620px; height: 466px; }
-.communityTitle { margin: 16px 82px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 64px; color: #000; }
-.logoGrid { height: 300px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 120px); column-gap: 30px; row-gap: 10px; align-items: center; margin: 50px 82px 0; }
-.orgLogo { width: auto; max-width: 220px; max-height: 120px; height: auto; object-fit: contain; }
-
-.involvement { height: 719px; box-sizing: border-box; background: #900000; color: #fff; padding: 76px 82px 0; }
-.involvement h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 81px; line-height: 72px; }
-.involvement p { width: 960px; margin: 36px 0 0; font-family: Arial, sans-serif; font-size: 36px; line-height: 36px; }
-.involvementLinks { display: flex; flex-direction: column; margin-top: 40px; }
-.involvementLinks span { height: 64px; font-family: Arial, sans-serif; font-size: 42px; line-height: 64px; text-decoration: underline; }
-.involvementLinks b { font-weight: 400; margin-left: 14px; }

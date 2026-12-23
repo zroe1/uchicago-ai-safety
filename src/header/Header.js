@@ -12,6 +12,7 @@ const navItems = [
   { label: "Programs", href: "/fellowships", disclosure: true },
   { label: "Events", href: "/events" },
   { label: "Resources", href: "/research" },
+  { label: "Team", href: "/leadership" },
 ];
 
 const programs = [
@@ -62,46 +63,29 @@ const Header = () => {
 
   return (
     <>
-      <header className={`${styles.header} ${pathname === '/' ? styles.homeHeader : ''}`}>
+      <header className={`${styles.header} ${pathname === '/' ? styles.homeHeader : styles.interiorHeader}`}>
         <div className={styles.container}>
           <Link href="/" className={styles.logoContainer} aria-label="AI Safety Group at UChicago XLab">
-            {pathname === '/' ? (
-              <Image src="/mark.png" alt="" width={561} height={561} priority className={styles.homeMark} />
-            ) : (
-              <>
-                <Image
-                  src="/lockup1_red.png"
-                  alt="AI Safety Group @ UChicago"
-                  width={1731}
-                  height={380}
-                  priority
-                  className={`${styles.logo} ${styles.logoLight}`}
-                />
-                <Image
-                  src="/lockup1_white.png"
-                  alt="AI Safety Group @ UChicago"
-                  width={1731}
-                  height={379}
-                  priority
-                  className={`${styles.logo} ${styles.logoDark}`}
-                />
-              </>
-            )}
+            <Image src="/mark.png" alt="" width={561} height={561} priority className={styles.homeMark} />
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
             <ul className={styles.navList}>
               {navItems.map((item) => (
-                <li key={item.label} className={styles.navItem}>
+                <li
+                  key={item.label}
+                  className={styles.navItem}
+                  onMouseEnter={item.disclosure ? () => setIsProgramsOpen(true) : undefined}
+                  onMouseLeave={item.disclosure ? () => setIsProgramsOpen(false) : undefined}
+                >
                   {item.disclosure ? (
-                    <button
-                      type="button"
-                      className={`${styles.navLink} ${styles.programsButton}`}
+                    <Link
+                      href={item.href}
+                      className={`${styles.navLink} ${styles.programsButton} ${pathname === item.href ? styles.navLinkActive : ''}`}
                       aria-expanded={isProgramsOpen}
-                      aria-controls="programs-menu"
-                      onClick={() => setIsProgramsOpen((open) => !open)}>
+                      aria-controls="programs-menu">
                       {item.label}
-                    </button>
+                    </Link>
                   ) : (
                     <Link
                       href={item.href}
@@ -142,9 +126,24 @@ const Header = () => {
           <ul className={styles.mobileNavList}>
             {navItems.map((item) => (
               <li key={item.label}>
-                <Link href={item.href} className={styles.mobileNavLink}>
-                  {item.label}
-                </Link>
+                {item.disclosure ? (
+                  <>
+                    <button
+                      type="button"
+                      className={styles.mobileNavLink}
+                      aria-expanded={isProgramsOpen}
+                      onClick={() => setIsProgramsOpen((open) => !open)}>
+                      {item.label}
+                    </button>
+                    <Link href="/fellowships" className={styles.mobileNavLink}>
+                      View all programs
+                    </Link>
+                  </>
+                ) : (
+                  <Link href={item.href} className={styles.mobileNavLink}>
+                    {item.label}
+                  </Link>
+                )}
                 {item.disclosure && isProgramsOpen && (
                   <ul className={styles.mobileSubList}>
                     {programs.map((program) => (

@@ -18,6 +18,12 @@ export const metadata = {
 
 const themeInit = `(function(){try{var t=localStorage.getItem("uais-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 10,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>

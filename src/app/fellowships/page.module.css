@@ -1,12 +1,13 @@
+/* Homepage-style layout */
 .pageWrap {
-  position: relative;
-  overflow: clip;
+  min-height: 100vh;
+  background: #fbfaf8;
 }
 
 .fellowshipsContainer {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 3.5rem var(--page-pad) 2rem;
+  max-width: none;
+  margin: 0;
+  padding: 80px 82px 60px;
 }
 
 .pageHeader {
@@ -27,20 +28,20 @@
 }
 
 .pageTitle {
-  font-family: var(--sans);
-  font-size: clamp(2.2rem, 4vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -1px;
+  color: #000;
   margin: 0;
 }
 
 .pageLede {
-  font-family: var(--sans);
-  font-size: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  line-height: 1.75;
-  color: var(--muted);
+  line-height: 34px;
+  color: #000;
   max-width: 44rem;
   margin: 1.2rem 0 0;
 }
@@ -51,11 +52,20 @@
   gap: 1.2rem;
 }
 
+.fellowshipCard,
+.teamCard,
+.simpleCard,
+.areaCard,
+.paperCard {
+  background: #fbfaf8;
+}
+
 .fellowshipCard {
-  border: 1px solid var(--hairline-dark);
-  border-radius: var(--radius);
+  max-width: 1100px;
+  border-radius: 0;
+  background: #d9d9d9;
+  border: 0;
   padding: 1.8rem 1.9rem;
-  background: var(--paper);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -65,20 +75,19 @@
 }
 
 .fellowshipName {
-  font-family: var(--sans);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  font-size: 42px;
+  line-height: 48px;
   margin: 0 0 0.8rem;
 }
 
 .fellowshipDescription {
-  font-family: var(--sans);
-  font-size: 0.92rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  line-height: 1.75;
-  color: var(--muted);
+  line-height: 34px;
+  color: #000;
   margin: 0 0 1.4rem;
 }
 
@@ -92,8 +101,9 @@
 }
 
 .syllabusLink {
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 24px;
   font-weight: 500;
   color: var(--maroon);
   text-decoration: none;
@@ -105,7 +115,7 @@
 }
 
 .comingSoonLink {
-  font-family: var(--sans);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   color: var(--faint);
@@ -118,14 +128,15 @@
 }
 
 .applyButton {
-  font-family: var(--sans);
-  font-size: 0.85rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 24px;
   font-weight: 500;
-  color: var(--maroon);
+  color: #900000;
   background: transparent;
   border: 1px solid var(--maroon);
-  border-radius: 999px;
-  padding: 0.45rem 1.3rem;
+  border-radius: 0;
+  padding: 12px 22px;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -137,10 +148,10 @@
 }
 
 .applyMessage {
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  color: var(--muted);
+  color: #000;
   line-height: 1.65;
   border-top: 1px solid var(--hairline);
   padding-top: 1rem;
@@ -155,4 +166,13 @@
 
 .applyMessageLink:hover {
   border-color: var(--maroon);
+}
+
+@media (max-width: 1000px) {
+  .fellowshipsContainer { padding: 50px 24px 60px; }
+  .pageTitle { font-size: 44px; line-height: 48px; }
+  .pageLede,
+  .fellowshipDescription,
+  .applyMessage { font-size: 22px; line-height: 28px; }
+  .fellowshipName { font-size: 32px; line-height: 38px; }
 }

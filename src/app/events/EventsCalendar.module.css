@@ -2,7 +2,7 @@
   border: 1px solid var(--hairline-dark);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #fff;
+  background: #fbfaf8;
 }
 
 .embed {

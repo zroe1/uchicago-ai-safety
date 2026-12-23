@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 import EventsCalendar from "./EventsCalendar";
 import { GOOGLE_ADD_URL, ICAL_URL } from "./calendarConfig";
 
@@ -69,7 +68,6 @@ export default async function Events() {
 
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
       <div className={styles.eventsContainer}>
         <header className={styles.pageHeader}>
           <h1 className={styles.pageTitle}>Events</h1>

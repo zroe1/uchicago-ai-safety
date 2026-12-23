@@ -1,95 +1,62 @@
+/* Homepage-style layout */
 .pageWrap {
-  position: relative;
-  overflow: clip;
+  min-height: 100vh;
+  background: #fbfaf8;
 }
 
 .aboutContainer {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 3.5rem var(--page-pad) 2rem;
-}
-
-.pageHeader {
-  position: relative;
-  border-bottom: 1px solid var(--hairline-dark);
-  padding-bottom: 2rem;
-  margin-bottom: 2.5rem;
-}
-
-.eyebrow {
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--maroon);
-  margin: 0 0 0.9rem;
+  max-width: none;
+  margin: 0;
+  padding: 80px 82px 60px;
+  background: #fbfaf8;
 }
 
 .pageTitle {
-  font-family: var(--sans);
-  font-size: clamp(2.2rem, 4vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -1px;
+  color: #000;
 }
 
-.section {
-  margin-bottom: 3rem;
+.sectionTitle,
+.bodyText,
+.bodyList li,
+.inlineLink {
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .sectionTitle {
-  font-family: var(--sans);
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0 0 1rem;
+  font-size: 42px;
+  line-height: 48px;
+  color: #000;
 }
 
-.bodyText {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: var(--text-weight);
-  line-height: 1.8;
-  color: var(--muted);
-  margin-bottom: 1rem;
-}
-
-.bodyList {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem;
-}
-
+.bodyText,
 .bodyList li {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: var(--text-weight);
-  line-height: 1.8;
-  color: var(--muted);
-  padding: 0.35rem 0 0.35rem 1.4rem;
-  position: relative;
+  max-width: 1100px;
+  font-size: 28px;
+  line-height: 34px;
+  color: #000;
 }
 
-.bodyList li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.15rem;
-  width: 12px;
-  /* A border (not a 1px background) so browsers snap it to whole device pixels;
-     otherwise the dashes render at different darkness on scaled displays. */
-  border-top: 1px solid var(--maroon);
+.pageHeader {
+  border-bottom: 1px solid #ddd8cf;
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+}
+
+.section {
+  margin-bottom: 48px;
 }
 
 .logoGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem 2.5rem;
-  margin-top: 1.5rem;
   align-items: center;
+  gap: 28px 36px;
+  max-width: 1100px;
+  margin-top: 24px;
 }
 
 .logoItem {
@@ -97,32 +64,26 @@
   display: block;
   width: 160px;
   height: 70px;
-  transition: opacity 0.2s ease;
+  flex: 0 0 160px;
+  overflow: hidden;
 }
 
-.logoItem:hover {
-  opacity: 0.7;
-}
-
-@media (max-width: 600px) {
-  .logoGrid {
-    gap: 1.5rem;
-  }
-
-  .logoItem {
-    width: 120px;
-    height: 55px;
-  }
+.logoItem img {
+  object-fit: contain !important;
 }
 
 .inlineLink {
-  color: var(--maroon);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(var(--maroon-rgb), 0.35);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  color: #900000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.inlineLink:hover {
-  color: var(--maroon-dark);
-  border-color: var(--maroon-dark);
+@media (max-width: 1000px) {
+  .aboutContainer { padding: 50px 24px 60px; }
+  .pageTitle { font-size: 44px; line-height: 48px; }
+  .sectionTitle { font-size: 32px; line-height: 38px; }
+  .bodyText,
+  .bodyList li { font-size: 22px; line-height: 28px; }
+  .logoGrid { gap: 20px 24px; }
+  .logoItem { width: 120px; height: 55px; flex-basis: 120px; }
 }

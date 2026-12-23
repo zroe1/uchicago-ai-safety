@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 
 export const metadata = {
   title: "Research - AI Safety Group @ UChicago XLab",
@@ -72,7 +71,6 @@ const otherAreas = [
 export default function Research() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
       <div className={styles.researchContainer}>
       <header className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>Research</h1>
