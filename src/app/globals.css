@@ -64,15 +64,16 @@
 }
 
 html,
-body {
-  background: #fff;
+body,
+main {
+  background: #fbfaf8;
   overflow-x: hidden;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background: #fff;
+  background: #fbfaf8;
   color: #000;
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;

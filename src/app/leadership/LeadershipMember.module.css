@@ -1,8 +1,8 @@
 .leaderContainer {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-direction: column;
-  text-align: center;
+  text-align: left;
 }
 
 .imgCircle {
@@ -36,41 +36,46 @@
 }
 
 .memberName {
-  font-family: var(--sans);
-  font-size: 1.2rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  line-height: 34px;
   font-weight: 600;
-  color: var(--ink);
-  margin: 1.1rem 0 0;
+  color: #000;
+  margin: 18px 0 0;
 }
 
 .memberRole {
-  font-family: var(--sans);
-  font-size: 0.82rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  line-height: 28px;
   font-weight: 400;
-  color: var(--maroon);
-  margin: 0.35rem 0 0;
+  color: #900000;
+  margin: 6px 0 0;
 }
 
 .memberEmail {
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  font-weight: var(--text-weight);
-  color: var(--faint);
-  margin: 0.35rem 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #000;
+  margin: 8px 0 0;
   word-break: break-all;
 }
 
 .bookingLink {
-  font-family: var(--sans);
-  font-size: 0.8rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
   font-weight: 400;
-  color: var(--maroon);
-  margin-top: 0.55rem;
-  text-decoration: none;
-  border-bottom: 1px solid var(--maroon-tint);
-  transition: border-color 0.15s ease;
+  color: #900000;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border: 0;
+  transition: opacity 0.15s ease;
 }
 
 .bookingLink:hover {
-  border-bottom-color: var(--maroon);
+  opacity: 0.75;
 }

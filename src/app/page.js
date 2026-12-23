@@ -2,6 +2,8 @@ import styles from "./page.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import MetrHorizons from "./MetrHorizons";
+import NeuralBackground from "./ornaments/NeuralBackground";
+import { ICAL_URL } from "./events/calendarConfig";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -34,7 +36,7 @@ const programs = [
 const risks = [
   [
     "Misuse",
-    "Malicious actors increasingly have access to powerful models with advanced cyber, bio, and nuclear capabilities.",
+    "Malicious actors increasingly have access to powerful models with advanced cyberwarfare and biological capabilities.",
   ],
   [
     "Loss of control",
@@ -42,25 +44,122 @@ const risks = [
   ],
   [
     "Power concentration",
-    "Groups that control powerful AI might accrue extreme power in society and rob ordinary people of their voices.",
+    "Groups that control powerful AI might accrue extreme power in society.",
   ],
   [
     "Cascading risks",
-    "AI is already creating geopolitical tensions and discontent across society. This could create unpredictable ripple-on effects.",
+    "The geopolitical tensions and societal discontent caused by AI couldcreate unpredictable ripple-on effects.",
   ],
 ];
 
-export default function Home() {
+export const revalidate = 300;
+
+function unfoldIcs(value) {
+  return value.replace(/\r\n[ \t]/g, "");
+}
+
+function decodeIcsText(value = "") {
+  return value
+    .replace(/\\n/gi, "\n")
+    .replace(/\\,/g, ",")
+    .replace(/\\;/g, ";")
+    .replace(/\\\\/g, "\\")
+    .trim();
+}
+
+function parseIcsDate(value) {
+  if (!value) return null;
+  const cleaned = value.replace(/^;[^:]*:/, "").replace(/^.*:/, "");
+  if (/^\d{8}T/.test(cleaned)) {
+    const match = cleaned.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?Z?$/);
+    if (!match) return null;
+    const [, year, month, day, hour, minute, second = "0"] = match;
+    return cleaned.endsWith("Z")
+      ? new Date(Date.UTC(+year, +month - 1, +day, +hour, +minute, +second))
+      : new Date(+year, +month - 1, +day, +hour, +minute, +second);
+  }
+  const match = cleaned.match(/^(\d{4})(\d{2})(\d{2})$/);
+  return match ? new Date(+match[1], +match[2] - 1, +match[3]) : null;
+}
+
+function formatHomepageEventDate(start) {
+  if (!start) return "Date to be announced";
+  const allDay = start.getHours() === 0 && start.getMinutes() === 0;
+  if (allDay) {
+    return new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    }).format(start);
+  }
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(start);
+}
+
+async function getUpcomingEvents(limit = 3) {
+  try {
+    const response = await fetch(ICAL_URL, { next: { revalidate: 300 } });
+    if (!response.ok) return [];
+
+    const ics = unfoldIcs(await response.text());
+    const now = Date.now();
+    const events = [];
+
+    for (const block of ics.split("BEGIN:VEVENT").slice(1)) {
+      const lines = block.split(/\r?\n/);
+      const fields = {};
+      for (const line of lines) {
+        const separator = line.indexOf(":");
+        if (separator < 0) continue;
+        const key = line.slice(0, separator).split(";")[0];
+        fields[key] = line.slice(separator + 1);
+      }
+
+      const name = decodeIcsText(fields.SUMMARY);
+      const description = decodeIcsText(fields.DESCRIPTION);
+      const location = decodeIcsText(fields.LOCATION);
+      const start = parseIcsDate(fields.DTSTART);
+      if (!name || !start || start.getTime() < now) continue;
+
+      const excludedText = `${name} ${description}`.toLowerCase();
+      if (
+        fields.RRULE ||
+        /\b(office hours?|coworking|co-working|weekly|recurring)\b/i.test(excludedText)
+      ) continue;
+
+      const calendarLinks = [...description.matchAll(/https?:\/\/[^\s"'<>,]+/g)]
+        .map((match) => match[0].replace(/[)>.,]+$/, ""));
+      const href = calendarLinks.find((link) => link.includes("luma.com")) || calendarLinks[0] || "/events";
+
+      events.push({
+        name,
+        date: formatHomepageEventDate(start),
+        location,
+        href,
+        startMs: start.getTime(),
+      });
+    }
+
+    events.sort((a, b) => a.startMs - b.startMs);
+    return events.slice(0, limit);
+  } catch (error) {
+    console.error("Unable to load upcoming events:", error);
+    return [];
+  }
+}
+
+export default async function Home() {
+  const upcomingEvents = await getUpcomingEvents(3);
+
   return (
     <>
       <section className={styles.hero} id="home">
-        <Image
-          src="/network.jpg"
-          alt=""
-          fill
-          priority
-          className={styles.heroNetwork}
-        />
+        <NeuralBackground transparent clearWidth={1180} />
         <div className={styles.heroFade} />
         <Image
           src="/wordmark.png"
@@ -69,6 +168,13 @@ export default function Home() {
           height={380}
           priority
           className={styles.heroWordmark}
+        />
+        <Image
+          src="/network.jpg"
+          alt=""
+          fill
+          priority
+          className={styles.heroNetwork}
         />
         <p className={styles.heroMission}>
           We work to reduce risks from advanced AI and ensure its development is in
@@ -151,27 +257,27 @@ export default function Home() {
       <section className={styles.events} id="events">
         <h2>Upcoming events</h2>
         <div className={styles.eventList}>
-          <Link href="/events" className={styles.eventLink}>
-            <span>
-              Q&amp;A with Aryan Bhatt (Redwood Research)
-              <b aria-hidden="true"> ↗</b>
-            </span>
-            <small>7pm, Thu 12 Nov @ MCP 201</small>
-          </Link>
-          <Link href="/events" className={styles.eventLink}>
-            <span>
-              AI Safety Careers: Where You Fit In
-              <b aria-hidden="true"> ↗</b>
-            </span>
-            <small>6pm, Mon 30 Nov @ ERC 401</small>
-          </Link>
-          <Link href="/events" className={styles.eventLink}>
-            <span>
-              End of Quarter Social
-              <b aria-hidden="true"> ↗</b>
-            </span>
-            <small>7.30pm, Fri 4 Dec</small>
-          </Link>
+          {upcomingEvents.length > 0 ? (
+            upcomingEvents.map((event) => (
+              <Link
+                key={`${event.name}-${event.startMs}`}
+                href={event.href}
+                target={event.href.startsWith("http") ? "_blank" : undefined}
+                rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className={styles.eventLink}
+              >
+                <span>
+                  {event.name}
+                  <b aria-hidden="true"> ↗</b>
+                </span>
+                <small>
+                  {event.date}{event.location ? ` @ ${event.location}` : ""}
+                </small>
+              </Link>
+            ))
+          ) : (
+            <p className={styles.eventEmpty}>No upcoming events are currently scheduled.</p>
+          )}
         </div>
         <Link href="/events" className={styles.browseEvents}>
           Browse all events
@@ -240,18 +346,18 @@ export default function Home() {
           quick chat with our student organizers.
         </p>
         <div className={styles.involvementLinks}>
-          <span>
+          <a href="https://lists.uchicago.edu/web/info/aisafety" target="_blank" rel="noopener noreferrer">
             Sign up to our mailing list <b aria-hidden="true">↗</b>
-          </span>
-          <span>
+          </a>
+          <a href="https://join.slack.com/t/xlab-uchicago/shared_invite/zt-47zdem4lv-vncDwWYv3WTBCHvK8ZgN8Q" target="_blank" rel="noopener noreferrer">
             Join our Slack <b aria-hidden="true">↗</b>
-          </span>
-          <span>
-            Meet with a student organizer <b aria-hidden="true">↗</b>
-          </span>
-          <span>
+          </a>
+          <Link href="/leadership">
+            Meet with a student advisor <b aria-hidden="true">↗</b>
+          </Link>
+          <a href="mailto:julianhuang@uchicago.edu">
             Email us <b aria-hidden="true">↗</b>
-          </span>
+          </a>
         </div>
       </section>
     </>

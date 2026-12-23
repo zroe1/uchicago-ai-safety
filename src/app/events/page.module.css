@@ -1,12 +1,14 @@
 .pageWrap {
+  min-height: 100vh;
   position: relative;
   overflow: clip;
+  background: #fbfaf8;
 }
 
 .eventsContainer {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 3.5rem var(--page-pad) 2rem;
+  max-width: none;
+  margin: 0;
+  padding: 80px 82px 60px;
 }
 
 .pageHeader {
@@ -27,20 +29,20 @@
 }
 
 .pageTitle {
-  font-family: var(--sans);
-  font-size: clamp(2.2rem, 4vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -1px;
+  color: #000;
   margin: 0;
 }
 
 .pageLede {
-  font-family: var(--sans);
-  font-size: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  line-height: 1.75;
-  color: var(--muted);
+  line-height: 34px;
+  color: #000;
   max-width: 44rem;
   margin: 1.2rem 0 0;
 }
@@ -62,12 +64,12 @@
 }
 
 .sectionTitle {
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--faint);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 42px;
+  line-height: 48px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #000;
   margin: 0 0 0.5rem;
 }
 
@@ -84,10 +86,10 @@
 }
 
 .eventDate {
-  font-family: var(--sans);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.82rem;
   font-weight: 400;
-  color: var(--faint);
+  color: #000;
   margin: 0.3rem 0 0;
 }
 
@@ -96,20 +98,21 @@
 }
 
 .eventName {
-  font-family: var(--sans);
-  font-size: 1.35rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  line-height: 42px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #000;
   margin: 0;
 }
 
 .eventDescription {
-  font-family: var(--sans);
-  font-size: 0.92rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  line-height: 34px;
   font-weight: var(--text-weight);
-  line-height: 1.75;
-  color: var(--muted);
+  color: #000;
   margin: 0.7rem 0 0;
   max-width: 60ch;
 }
@@ -129,10 +132,10 @@
 }
 
 .eventLocation {
-  font-family: var(--sans);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.82rem;
   font-weight: 500;
-  color: var(--maroon);
+  color: #000;
   margin: 0.4rem 0 0;
 }
 
@@ -189,6 +192,33 @@
 
 .learnMoreLink:hover {
   opacity: 0.72;
+}
+
+@media (max-width: 1000px) {
+  .eventsContainer {
+    padding: 50px 24px 60px;
+  }
+
+  .pageTitle {
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .pageLede,
+  .eventDescription {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .sectionTitle {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .eventName {
+    font-size: 28px;
+    line-height: 34px;
+  }
 }
 
 @media (max-width: 640px) {

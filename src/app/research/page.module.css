@@ -1,14 +1,15 @@
+/* Homepage-style layout */
 .pageWrap {
-  position: relative;
-  overflow: clip;
+  min-height: 100vh;
+  background: #fbfaf8;
 }
 
 .researchContainer {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 3.5rem var(--page-pad) 2rem;
+  max-width: none;
+  margin: 0;
+  padding: 80px 82px 60px;
+  background: #fbfaf8;
 }
-
 
 .pageHeader {
   position: relative;
@@ -28,30 +29,31 @@
 }
 
 .pageTitle {
-  font-family: var(--sans);
-  font-size: clamp(2.2rem, 4vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -1px;
+  color: #000;
   margin: 0;
 }
 
 .intro {
-  font-family: var(--sans);
-  font-size: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  line-height: 1.75;
-  color: var(--muted);
+  line-height: 34px;
+  color: #000;
   max-width: 48rem;
   margin: 0 0 2rem;
 }
 
 .areaCard {
-  border: 1px solid var(--hairline-dark);
-  border-radius: var(--radius);
+  max-width: 1100px;
+  border: 0;
+  border-radius: 0;
+  background: #d9d9d9;
   padding: 1.6rem 1.8rem;
   margin-bottom: 1rem;
-  background: var(--paper);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -61,29 +63,29 @@
 }
 
 .areaTitle {
-  font-family: var(--sans);
-  font-size: 1.35rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 42px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #000;
   margin: 0 0 0.6rem;
 }
 
 .areaDescription {
-  font-family: var(--sans);
-  font-size: 0.92rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
   line-height: 1.75;
-  color: var(--muted);
+  color: #000;
   margin: 0;
 }
 
 .pageLede {
-  font-family: var(--sans);
-  font-size: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  line-height: 1.75;
-  color: var(--muted);
+  line-height: 34px;
+  color: #000;
   max-width: 44rem;
   margin: 1.2rem 0 0;
 }
@@ -115,11 +117,11 @@
 .paperCard {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--hairline-dark);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
   text-decoration: none;
-  background: var(--paper);
+  background: #d9d9d9;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -146,9 +148,9 @@
 .paperTitle {
   padding: 0.9rem 1rem 1rem;
   font-family: var(--sans);
-  font-size: 0.85rem;
+  font-size: 18px;
   font-weight: 400;
-  color: var(--ink);
+  color: #000;
   line-height: 1.5;
 }
 
@@ -168,11 +170,11 @@
 }
 
 .otherTitle {
-  font-family: var(--sans);
-  font-size: 1.35rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 42px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #000;
   margin: 0 0 1rem;
 }
 
@@ -186,11 +188,11 @@
 }
 
 .otherItem {
-  font-family: var(--sans);
-  font-size: 0.9rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 28px;
   font-weight: var(--text-weight);
-  line-height: 1.6;
-  color: var(--muted);
+  line-height: 34px;
+  color: #000;
   padding: 0.55rem 0 0.55rem 1.4rem;
   position: relative;
   border-bottom: 1px solid var(--hairline);
@@ -204,6 +206,17 @@
   width: 12px;
   height: 1px;
   background: var(--maroon);
+}
+
+@media (max-width: 1000px) {
+  .researchContainer { padding: 50px 24px 60px; }
+  .pageTitle { font-size: 44px; line-height: 48px; }
+  .pageLede,
+  .intro,
+  .areaDescription,
+  .otherItem { font-size: 22px; line-height: 28px; }
+  .areaTitle,
+  .otherTitle { font-size: 32px; line-height: 38px; }
 }
 
 @media (max-width: 640px) {

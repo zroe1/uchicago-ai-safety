@@ -1,7 +1,6 @@
 import React from "react";
 import FellowshipCard from "./FellowshipCard";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 
 export const metadata = {
   title: "Fellowships - AI Safety Group @ UChicago XLab",
@@ -51,7 +50,6 @@ const fellowships = [
 export default function Fellowships() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
       <div className={styles.fellowshipsContainer}>
         <header className={styles.pageHeader}>
           <h1 className={styles.pageTitle}>Fellowships</h1>
