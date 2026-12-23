@@ -303,12 +303,22 @@
 }
 
 @media screen and (max-width: 1000px) {
-  .desktopNav {
+  .homeHeader {
+    height: 760px;
+  }
+
+  .homeHeader .container {
+    height: 90px;
+    padding: 24px;
+  }
+
+  .homeHeader .desktopNav {
     display: none;
   }
 
-  .mobileMenuButton {
-    display: flex;
+  .homeMark {
+    width: 62px;
+    height: 62px;
   }
 
   .logo {
@@ -320,4 +330,100 @@
   .logoName {
     display: none;
   }
+}
+
+.homeHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 940px;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.homeHeader .container {
+  max-width: none;
+  width: 100%;
+  height: 130px;
+  padding: 52px 82px 0;
+  box-sizing: border-box;
+  align-items: flex-start;
+  pointer-events: auto;
+}
+
+.homeMark {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.homeHeader .desktopNav {
+  display: block;
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.homeHeader .navList {
+  gap: 44px;
+  height: 78px;
+  align-items: flex-start;
+  padding-top: 23px;
+}
+
+.homeHeader .navItem {
+  height: auto;
+}
+
+.homeHeader .navLink,
+.homeHeader .programsButton {
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  color: #000;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.homeHeader .navLinkActive {
+  font-weight: 700;
+  color: #000;
+}
+
+.homeHeader .dropdown {
+  top: 38px;
+  left: 65px;
+  transform: none;
+  width: 348px;
+  min-width: 348px;
+  box-sizing: border-box;
+  padding: 8px 12px 10px;
+  background: #d9d9d9;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+.homeHeader .dropdownLink {
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.08;
+  color: #000;
+  padding: 2px 0;
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 1200px) {
+  .homeHeader { height: 760px; }
+  .homeHeader .container { height: 90px; padding: 24px; }
+  .homeHeader .desktopNav { display: none; }
+  .homeMark { width: 62px; height: 62px; }
 }

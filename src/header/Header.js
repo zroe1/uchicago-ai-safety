@@ -7,28 +7,29 @@ import styles from "./Header.module.css";
 import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
-  { label: "About Us", href: "/about-us" },
-  { label: "Research", href: "/research" },
-  {
-    label: "Fellowships",
-    href: "/fellowships",
-    children: [
-      { label: "AI Safety Fundamentals", href: "/ai-safety-fundamentals" },
-      { label: "Policy & Governance", href: "/policy-governance" },
-      { label: "Economics of Transformative AI", href: "/economics-of-transformative-ai" },
-      { label: "Strategy & Forecasting", href: "/strategy-group" },
-    ],
-  },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about-us" },
+  { label: "Programs", href: "/fellowships", disclosure: true },
   { label: "Events", href: "/events" },
-  { label: "Leadership", href: "/leadership" },
+  { label: "Resources", href: "/research" },
+];
+
+const programs = [
+  { label: "Fellowships", href: "/fellowships" },
+  { label: "Reading Groups", href: "/ai-safety-fundamentals" },
+  { label: "Working Groups", href: "/strategy-group" },
+  { label: "Writing Groups", href: "/get-involved" },
+  { label: "Summer Research Fellowship", href: "/research" },
 ];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProgramsOpen, setIsProgramsOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setIsProgramsOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -46,7 +47,10 @@ const Header = () => {
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setIsMenuOpen(false);
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        setIsProgramsOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -58,60 +62,64 @@ const Header = () => {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className={`${styles.header} ${pathname === '/' ? styles.homeHeader : ''}`}>
         <div className={styles.container}>
-          <Link href="/" className={styles.logoContainer}>
-            <Image
-              src="/lockup1_red.png"
-              alt="AI Safety Group @ UChicago"
-              width={1731}
-              height={380}
-              priority
-              className={`${styles.logo} ${styles.logoLight}`}
-            />
-            <Image
-              src="/lockup1_white.png"
-              alt="AI Safety Group @ UChicago"
-              width={1731}
-              height={379}
-              priority
-              className={`${styles.logo} ${styles.logoDark}`}
-            />
+          <Link href="/" className={styles.logoContainer} aria-label="AI Safety Group at UChicago XLab">
+            {pathname === '/' ? (
+              <Image src="/mark.png" alt="" width={561} height={561} priority className={styles.homeMark} />
+            ) : (
+              <>
+                <Image
+                  src="/lockup1_red.png"
+                  alt="AI Safety Group @ UChicago"
+                  width={1731}
+                  height={380}
+                  priority
+                  className={`${styles.logo} ${styles.logoLight}`}
+                />
+                <Image
+                  src="/lockup1_white.png"
+                  alt="AI Safety Group @ UChicago"
+                  width={1731}
+                  height={379}
+                  priority
+                  className={`${styles.logo} ${styles.logoDark}`}
+                />
+              </>
+            )}
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
             <ul className={styles.navList}>
               {navItems.map((item) => (
-                <li
-                  key={item.label}
-                  className={`${styles.navItem} ${item.children ? styles.dropdownParent : ""}`}>
-                  <Link
-                    href={item.href}
-                    className={`${styles.navLink} ${isActive(item) ? styles.navLinkActive : ""}`}>
-                    {item.label}
-                    {item.children && <span className={styles.caret}>▾</span>}
-                  </Link>
-                  {item.children && (
-                    <ul className={styles.dropdown}>
-                      {item.children.map((child) => (
-                        <li key={child.label}>
-                          <Link href={child.href} className={styles.dropdownLink}>
-                            {child.label}
-                          </Link>
+                <li key={item.label} className={styles.navItem}>
+                  {item.disclosure ? (
+                    <button
+                      type="button"
+                      className={`${styles.navLink} ${styles.programsButton}`}
+                      aria-expanded={isProgramsOpen}
+                      aria-controls="programs-menu"
+                      onClick={() => setIsProgramsOpen((open) => !open)}>
+                      {item.label}
+                    </button>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={`${styles.navLink} ${pathname === item.href ? styles.navLinkActive : ''}`}>
+                      {item.label}
+                    </Link>
+                  )}
+                  {item.disclosure && isProgramsOpen && (
+                    <ul id="programs-menu" className={styles.dropdown}>
+                      {programs.map((program) => (
+                        <li key={program.label}>
+                          <Link href={program.href} className={styles.dropdownLink}>{program.label}</Link>
                         </li>
                       ))}
                     </ul>
                   )}
                 </li>
               ))}
-              <li className={styles.navItem}>
-                <Link href="/get-involved" className={styles.ctaLink}>
-                  Get Involved <span aria-hidden="true">→</span>
-                </Link>
-              </li>
-              <li className={styles.navItem}>
-                <ThemeToggle />
-              </li>
             </ul>
           </nav>
 
@@ -137,12 +145,12 @@ const Header = () => {
                 <Link href={item.href} className={styles.mobileNavLink}>
                   {item.label}
                 </Link>
-                {item.children && (
+                {item.disclosure && isProgramsOpen && (
                   <ul className={styles.mobileSubList}>
-                    {item.children.map((child) => (
-                      <li key={child.label}>
-                        <Link href={child.href} className={styles.mobileSubLink}>
-                          {child.label}
+                    {programs.map((program) => (
+                      <li key={program.label}>
+                        <Link href={program.href} className={styles.mobileSubLink}>
+                          {program.label}
                         </Link>
                       </li>
                     ))}
