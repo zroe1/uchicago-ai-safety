@@ -276,6 +276,37 @@
   }
 }
 
+main .heroBanner {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px, 5.7vw, 82px);
+  top: 350px;
+  width: min(760px, calc(100% - 2 * clamp(24px, 5.7vw, 82px)));
+  height: auto;
+}
+
+@media screen and (min-width: 1201px) {
+  main .heroCtas {
+    left: auto;
+    right: clamp(24px, 5.7vw, 82px);
+    width: 300px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  main .heroBanner {
+    left: var(--page-pad);
+    top: clamp(150px, 18vw, 210px);
+    width: min(760px, calc(100% - 2 * var(--page-pad)));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  main .heroBanner {
+    top: clamp(210px, 62vw, 245px);
+  }
+}
+
 @media screen and (max-width: 1000px) {
   .hero { height: 760px; }
   .heroNetwork { height: 500px; }
@@ -1165,8 +1196,9 @@
   }
 
   main .heroMission {
-    bottom: 135px;
-    font-size: clamp(1.4rem, 6vw, 1.8rem);
+    bottom: 115px;
+    font-size: clamp(1.15rem, 5vw, 1.4rem);
+    line-height: 1.25;
   }
 
   main .heroCtas {
@@ -1401,5 +1433,35 @@ main .photo1 {
   .involvement h2 {
     font-size: 38px;
     line-height: 42px;
+  }
+}
+
+@media screen and (min-width: 1201px) {
+  main .heroWordmark {
+    left: clamp(24px, 5.7vw, 82px);
+    width: clamp(500px, 53vw, 900px);
+    max-width: calc(100% - 2 * clamp(24px, 5.7vw, 82px));
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  main .heroWordmark {
+    left: var(--page-pad);
+    top: clamp(220px, 31vw, 340px);
+    width: clamp(300px, 56vw, 680px);
+    max-width: calc(100% - 2 * var(--page-pad));
+  }
+
+  main .heroCtas {
+    width: calc(100% - 2 * var(--page-pad));
+  }
+
+  main .heroCtas a {
+    flex: 0 1 180px;
+    width: 180px;
+    max-width: calc((100% - 0.75rem) / 2);
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

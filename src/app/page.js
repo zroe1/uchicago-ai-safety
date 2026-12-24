@@ -40,7 +40,7 @@ const risks = [
   ],
   [
     "Loss of control",
-    "Powerful AI models could break containment and autonomously inflict damages, as illustrated by the HuggingFace incident.",
+    "AI models could break containment and autonomously inflict damages, as illustrated by the HuggingFace incident.",
   ],
   [
     "Power concentration",
@@ -161,14 +161,22 @@ export default async function Home() {
       <section className={styles.hero} id="home">
         <NeuralBackground transparent clearWidth={1180} />
         <div className={styles.heroFade} />
-        <Image
-          src="/wordmark.png"
-          alt="AI Safety Group at UChicago XLab"
-          width={1731}
-          height={380}
-          priority
-          className={styles.heroWordmark}
-        />
+        <svg
+          className={styles.heroBanner}
+          viewBox="0 0 820 380"
+          role="img"
+          aria-labelledby="hero-banner-title"
+        >
+          <title id="hero-banner-title">
+            AI Safety Group at UChicago XLab. We work to reduce risks from advanced AI and ensure its development is in the interest of humanity.
+          </title>
+          <image href="/wordmark.png" x="0" y="0" width="800" height="175" />
+          <g fill="#1a1815" fontFamily="Roboto, Arial, Helvetica, sans-serif" fontSize="42" fontWeight="400">
+            <text x="0" y="260">We work to reduce risks from advanced AI</text>
+            <text x="0" y="308">and ensure its development is in the</text>
+            <text x="0" y="356">interest of humanity.</text>
+          </g>
+        </svg>
         <Image
           src="/network.jpg"
           alt=""
@@ -176,10 +184,6 @@ export default async function Home() {
           priority
           className={styles.heroNetwork}
         />
-        <p className={styles.heroMission}>
-          We work to reduce risks from advanced AI and ensure its development is in
-          the interest of humanity.
-        </p>
         <div className={styles.heroCtas}>
           <Link href="/about-us" className={styles.heroCta}>
             Learn more
