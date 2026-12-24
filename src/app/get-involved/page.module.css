@@ -103,7 +103,12 @@
 }
 
 .actionButton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 14rem;
+  min-height: 2.5rem;
   margin-top: 0.4rem;
   font-family: var(--sans);
   font-size: 0.875rem;
@@ -112,7 +117,8 @@
   background: transparent;
   border: 1px solid var(--maroon);
   border-radius: 999px;
-  padding: 0.55rem 1.5rem;
+  padding: 0.55rem 0.75rem;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;

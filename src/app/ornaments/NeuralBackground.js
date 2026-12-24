@@ -274,6 +274,7 @@ export default function NeuralBackground({ transparent = false, clearWidth = 860
       raf = window.requestAnimationFrame(frame);
     }
 
+    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     const resizeObserver = new ResizeObserver(onResize);
@@ -288,6 +289,7 @@ export default function NeuralBackground({ transparent = false, clearWidth = 860
     return () => {
       window.cancelAnimationFrame(raf);
       clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       resizeObserver.disconnect();
@@ -299,7 +301,7 @@ export default function NeuralBackground({ transparent = false, clearWidth = 860
     <canvas
       ref={canvasRef}
       className={`${styles.canvas} ${transparent ? styles.side : ""}`}
-      style={{ "--page-clear": `${clearWidth}px` }}
+      style={{ "--page-clear": `min(${clearWidth}px, 82vw)` }}
       aria-hidden="true"
     />
   );
