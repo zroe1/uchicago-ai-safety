@@ -69,6 +69,7 @@
 }
 
 .logoItem img {
+  display: block;
   object-fit: contain !important;
 }
 

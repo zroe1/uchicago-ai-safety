@@ -2,7 +2,7 @@
   height: 498px;
   background: #900000;
   color: #fff;
-  font-family: Arial, sans-serif;
+  font-family: var(--sans);
 }
 
 .inner {
@@ -18,8 +18,9 @@
 }
 
 .footerWordmark {
-  width: 402px;
-  height: 88px;
+  width: 480px;
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -41,6 +42,11 @@
   line-height: 36px;
   color: #fff;
   text-decoration: underline;
+  transition: opacity 0.2s ease;
+}
+
+.footerNav a:hover {
+  opacity: 0.72;
 }
 
 @media screen and (max-width: 1000px) {
@@ -60,7 +66,7 @@
   }
 
   .footerWordmark {
-    width: 300px;
+    width: 340px;
     height: auto;
   }
 

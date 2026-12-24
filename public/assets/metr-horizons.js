@@ -27,7 +27,7 @@ select{border:1px solid #c7c2be;max-width:100%;padding:5px 8px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .intro{margin:10px 0 19px;max-width:72ch;color:#000;font-size:clamp(17px,1.55cqw,20px)}
 .legend{gap:8px 21px;font-size:16px;color:#000}
-.tip{position:absolute;background:white;color:#000;border:1px solid #cfc6c4;border-top:3px solid var(--red);padding:13px 15px;width:min(325px,98%);pointer-events:none;font-size:15px;box-shadow:0 5px 14px #3014000c}
+.plot{position:relative;max-width:100%}.tip{position:absolute;background:white;color:#000;border:1px solid #cfc6c4;border-top:3px solid var(--red);padding:13px 15px;width:min(325px,98%);pointer-events:none;font-size:15px;box-shadow:0 5px 14px #3014000c}
 .tip strong{font-size:18px}.date{font-size:14px;color:var(--muted);margin-top:2px}
 .value{font:600 25px Arial,Helvetica,sans-serif;color:#000;white-space:nowrap}
 .lens{width:110px;height:59px;background:#faf6f5;flex-shrink:0}
@@ -42,13 +42,13 @@ th,td{padding:7px 12px 7px 0;border-bottom:1px solid #eee;white-space:nowrap}
 @container(max-width:640px){.controls{gap:8px}button{padding:7px 10px}.legend{font-size:12px;gap:12px}.intro{margin-bottom:12px}.bottom{gap:8px}.bottom select{width:100%}.tip{padding:9px 11px}.tip strong{font-size:15px}.reading{margin:4px 0}.value{font-size:20px}.lens{height:45px;width:92px}.hint{font-size:13px}}
 </style>
 <figure aria-label="METR task-completion time horizons">
-<header><h3>Length of software tasks AI can complete</h3>
+<header><h3>How long can AI work independently?</h3>
 <div class="controls">
 <div class="group" role="group" aria-label="Predicted success rate">
 <button data-p="50" aria-pressed="true">50% success</button><button data-p="80" aria-pressed="false">80%</button></div>
 <select id="scale" aria-label="Vertical scale"><option value="linear">Linear scale</option><option value="log" selected>Log scale</option></select>
 </div></header>
-<p class="intro">Each dot represents one model. The vertical axis shows how long a human expert would take on tasks the model is predicted to solve <b id="rate">50%</b> of the time.</p>
+<p class="intro">Each dot is a model. The vertical axis shows the duration of tasks, measured by how long an expert human would take, that the model is estimated to complete successfully <b id="rate">50%</b> of the time.</p>
 <div class="bottom" style="border:0;padding:0">
 <div class="legend"><span><i class="line"></i>Record at release</span><span><i class="dot"></i>Other models</span></div>
 <select id="range" aria-label="Zoom to release period"><option value="2019">All years</option><option value="2023">2023 onwards</option><option value="2025">2025 onwards</option><option value="2026">2026 only</option></select></div>

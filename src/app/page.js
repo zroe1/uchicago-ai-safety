@@ -285,7 +285,12 @@ export default async function Home() {
       </section>
 
       <section className={styles.community}>
-        <div className={styles.photoStrip}>
+        <div
+          className={styles.photoStrip}
+          role="region"
+          aria-label="Community photos"
+          tabIndex={0}
+        >
           {[1, 2, 3, 4].map((n) => (
             <Image
               key={n}

@@ -421,6 +421,38 @@
   color: #000;
 }
 
+.eventLink {
+  max-width: 100%;
+  transition: color 0.2s ease;
+}
+
+.eventLink:hover,
+.eventLink:focus-visible {
+  color: var(--maroon);
+}
+
+.eventLink b {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.eventLink:hover b,
+.eventLink:focus-visible b {
+  transform: translate(3px, -2px);
+}
+
+.moreRisks,
+.applyLink,
+.browseEvents {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.moreRisks:hover,
+.applyLink:hover,
+.browseEvents:hover {
+  color: var(--maroon);
+}
+
 /* Homepage-wide smaller text scale */
 .heroMission {
   font-size: 34px;
@@ -473,6 +505,338 @@
   line-height: 48px;
 }
 
+/* Responsive layout for the mockup-based homepage styles above. */
+@media screen and (max-width: 1200px) {
+  .hero {
+    height: clamp(600px, 92svh, 760px);
+  }
+
+  .heroNetwork {
+    height: min(500px, 65vw);
+  }
+
+  .heroFade {
+    top: min(500px, 65vw);
+    height: 280px;
+  }
+
+  .heroWordmark {
+    left: var(--page-pad);
+    top: clamp(230px, 36vw, 390px);
+    width: min(68vw, 680px);
+    max-width: calc(100% - 2 * var(--page-pad));
+  }
+
+  .heroMission {
+    left: var(--page-pad);
+    top: auto;
+    bottom: 150px;
+    width: min(660px, calc(100% - 2 * var(--page-pad)));
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    line-height: 1.18;
+  }
+
+  .heroCtas {
+    left: var(--page-pad);
+    top: auto;
+    bottom: 54px;
+    width: auto;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .heroCta,
+  .heroCtaDark {
+    height: auto;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .capabilities,
+  .risks,
+  .programs,
+  .events {
+    height: auto;
+    min-height: 0;
+    padding: clamp(2.75rem, 6vw, 5rem) var(--page-pad);
+  }
+
+  .capabilities,
+  .risks,
+  .programs,
+  .events,
+  .community {
+    overflow: hidden;
+  }
+
+  .capabilitiesTitle,
+  .risksTitle,
+  .programsTitle,
+  .events h2,
+  .communityTitle,
+  .involvement h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.08;
+  }
+
+  .capabilitiesCopy,
+  .programsIntro,
+  .riskItem p,
+  .moreRisks,
+  .programCard p,
+  .applyLink,
+  .eventLink span,
+  .eventLink small,
+  .browseEvents,
+  .involvement p,
+  .involvementLinks a,
+  .involvementLinks span {
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+    line-height: 1.5;
+  }
+
+  .capabilitiesCopy,
+  .programsIntro,
+  .riskItem p,
+  .involvement p {
+    width: auto;
+    max-width: 68ch;
+  }
+
+  .capabilitiesTitle br,
+  .risksTitle br,
+  .programsTitle br,
+  .communityTitle br,
+  .involvement h2 br {
+    display: none;
+  }
+
+  .riskGrid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .riskItem h3,
+  .programCard h3,
+  .eventLink b {
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    line-height: 1.25;
+  }
+
+  .moreRisks {
+    float: none;
+    display: inline-block;
+    margin: 1.5rem 0 0;
+  }
+
+  .watermark {
+    left: auto;
+    right: -20rem;
+    top: 8rem;
+    width: min(80vw, 900px);
+    height: auto;
+  }
+
+  .programStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .programCard {
+    min-height: 230px;
+    padding: 1.25rem;
+  }
+
+  .programCard h3 {
+    font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  }
+
+  .programCard p {
+    font-size: 1rem;
+  }
+
+  .applyLink {
+    margin: 1.5rem 0 0 auto;
+  }
+
+  .events h2 {
+    margin-bottom: 1.75rem;
+  }
+
+  .eventList {
+    gap: 1.25rem;
+  }
+
+  .eventLink {
+    width: 100%;
+  }
+
+  .eventLink span {
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .eventLink b {
+    font-size: 1em;
+  }
+
+  .eventLink small {
+    font-size: 0.95rem;
+  }
+
+  .browseEvents {
+    position: static;
+    display: inline-block;
+    margin-top: 1.75rem;
+  }
+
+  .community {
+    height: auto;
+    padding-bottom: 2.5rem;
+  }
+
+  .photoStrip {
+    height: auto;
+    min-height: 280px;
+    gap: 1rem;
+    padding: 1rem 0 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+  }
+
+  .photoStrip:active {
+    cursor: grabbing;
+  }
+
+  .photo1,
+  .photo2,
+  .photo3,
+  .photo4 {
+    width: min(72vw, 420px);
+    height: 280px;
+    margin-left: 0;
+    scroll-snap-align: center;
+  }
+
+  .photo1 {
+    margin-left: var(--page-pad);
+  }
+
+  .photo4 {
+    margin-right: var(--page-pad);
+  }
+
+  .communityTitle {
+    margin: 1.5rem var(--page-pad) 0;
+  }
+
+  .logoGrid {
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 1.5rem;
+    margin: 2.5rem var(--page-pad) 1rem;
+  }
+
+  .orgLogo {
+    width: 100%;
+    max-width: 220px;
+    max-height: 90px;
+  }
+
+  .involvement {
+    height: auto;
+    min-height: 0;
+    padding: clamp(2.75rem, 6vw, 5rem) var(--page-pad);
+  }
+
+  .involvement p {
+    margin-top: 1.5rem;
+  }
+
+  .involvementLinks {
+    margin-top: 1.5rem;
+  }
+
+  .involvementLinks a,
+  .involvementLinks span {
+    height: auto;
+    min-height: 2.5rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .hero {
+    height: 620px;
+  }
+
+  .heroNetwork {
+    height: 310px;
+  }
+
+  .heroFade {
+    top: 260px;
+    height: 250px;
+  }
+
+  .heroWordmark {
+    top: 245px;
+    width: calc(100% - 2 * var(--page-pad));
+  }
+
+  .heroMission {
+    bottom: 135px;
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+
+  .heroCtas {
+    bottom: 40px;
+  }
+
+  .heroCta,
+  .heroCtaDark {
+    font-size: 0.9rem;
+  }
+
+  .capabilitiesTitle,
+  .risksTitle,
+  .programsTitle,
+  .events h2,
+  .communityTitle,
+  .involvement h2 {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
+  .riskGrid,
+  .programStrip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .programCard {
+    min-height: 0;
+  }
+
+  .logoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .involvementLinks b {
+    margin-left: 0.35rem;
+  }
+}
+
 @media screen and (max-width: 1000px) {
   .hero { height: 760px; }
   .heroNetwork { height: 500px; }
@@ -516,6 +880,396 @@
     font-size: 38px;
     line-height: 42px;
   }
+}
+
+@media screen and (max-width: 1200px) {
+  main .hero {
+    height: clamp(600px, 92svh, 760px);
+  }
+
+  main .heroNetwork {
+    height: min(500px, 65vw);
+  }
+
+  main .heroFade {
+    top: min(500px, 65vw);
+    height: 280px;
+  }
+
+  main .heroWordmark {
+    left: var(--page-pad);
+    top: clamp(230px, 36vw, 390px);
+    width: min(68vw, 680px);
+    max-width: calc(100% - 2 * var(--page-pad));
+  }
+
+  main .heroMission {
+    left: var(--page-pad);
+    top: auto;
+    bottom: 150px;
+    width: calc(100% - 2 * var(--page-pad));
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    line-height: 1.18;
+  }
+
+  main .heroCtas {
+    left: var(--page-pad);
+    top: auto;
+    bottom: 54px;
+    width: auto;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  main .heroCta,
+  main .heroCtaDark {
+    height: auto;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  main .capabilities,
+  main .risks,
+  main .programs,
+  main .events {
+    height: auto;
+    min-height: 0;
+    padding: clamp(2.75rem, 6vw, 5rem) var(--page-pad);
+  }
+
+  main .capabilitiesTitle,
+  main .risksTitle,
+  main .programsTitle,
+  main .events h2,
+  main .communityTitle,
+  main .involvement h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.08;
+  }
+
+  main .capabilitiesCopy,
+  main .programsIntro,
+  main .riskItem p,
+  main .moreRisks,
+  main .programCard p,
+  main .applyLink,
+  main .eventLink span,
+  main .eventLink small,
+  main .browseEvents,
+  main .involvement p,
+  main .involvementLinks a,
+  main .involvementLinks span {
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+    line-height: 1.5;
+  }
+
+  main .capabilitiesCopy,
+  main .programsIntro,
+  main .riskItem p,
+  main .involvement p {
+    width: auto;
+    max-width: 68ch;
+  }
+
+  main .capabilitiesTitle br,
+  main .risksTitle br,
+  main .programsTitle br,
+  main .communityTitle br,
+  main .involvement h2 br {
+    display: none;
+  }
+
+  main .riskGrid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  main .riskItem h3,
+  main .programCard h3,
+  main .eventLink b {
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    line-height: 1.25;
+  }
+
+  main .moreRisks {
+    float: none;
+    display: inline-block;
+    margin: 1.5rem 0 0;
+  }
+
+  main .watermark {
+    left: auto;
+    right: -20rem;
+    top: 8rem;
+    width: min(80vw, 900px);
+    height: auto;
+  }
+
+  main .programStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  main .programCard {
+    min-height: 230px;
+    padding: 1.25rem;
+  }
+
+  main .programCard h3 {
+    font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  }
+
+  main .programCard p {
+    font-size: 1rem;
+  }
+
+  main .applyLink {
+    margin: 1.5rem 0 0 auto;
+  }
+
+  main .events h2 {
+    margin-bottom: 1.75rem;
+  }
+
+  main .eventList {
+    gap: 1.25rem;
+  }
+
+  main .eventLink {
+    width: 100%;
+  }
+
+  main .eventLink span {
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  main .eventLink b {
+    font-size: 1em;
+  }
+
+  main .eventLink small {
+    font-size: 0.95rem;
+  }
+
+  main .browseEvents {
+    position: static;
+    display: inline-block;
+    margin-top: 1.75rem;
+  }
+
+  main .community {
+    height: auto;
+    padding-bottom: 2.5rem;
+  }
+
+  main .photoStrip {
+    height: auto;
+    min-height: 280px;
+    gap: 1rem;
+    padding: 1rem 0 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+  }
+
+  main .photoStrip:active {
+    cursor: grabbing;
+  }
+
+  main .photo1,
+  main .photo2,
+  main .photo3,
+  main .photo4 {
+    width: min(72vw, 420px);
+    height: 280px;
+    margin-left: 0;
+    scroll-snap-align: center;
+  }
+
+  main .photo1 {
+    margin-left: var(--page-pad);
+  }
+
+  main .photo4 {
+    margin-right: var(--page-pad);
+  }
+
+  main .communityTitle {
+    margin: 1.5rem var(--page-pad) 0;
+  }
+
+  main .logoGrid {
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 1.5rem;
+    margin: 2.5rem var(--page-pad) 1rem;
+  }
+
+  main .orgLogo {
+    width: 100%;
+    max-width: 220px;
+    max-height: 90px;
+  }
+
+  main .involvement {
+    height: auto;
+    min-height: 0;
+    padding: clamp(2.75rem, 6vw, 5rem) var(--page-pad);
+  }
+
+  main .involvement p {
+    margin-top: 1.5rem;
+  }
+
+  main .involvementLinks {
+    margin-top: 1.5rem;
+  }
+
+  main .involvementLinks a,
+  main .involvementLinks span {
+    height: auto;
+    min-height: 2.5rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  main .hero {
+    height: 620px;
+  }
+
+  main .heroNetwork {
+    height: 310px;
+  }
+
+  main .heroFade {
+    top: 260px;
+    height: 250px;
+  }
+
+  main .heroWordmark {
+    top: 245px;
+    width: calc(100% - 2 * var(--page-pad));
+  }
+
+  main .heroMission {
+    bottom: 135px;
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+
+  main .heroCtas {
+    bottom: 40px;
+  }
+
+  main .heroCta,
+  main .heroCtaDark {
+    font-size: 0.9rem;
+  }
+
+  main .capabilitiesTitle,
+  main .risksTitle,
+  main .programsTitle,
+  main .events h2,
+  main .communityTitle,
+  main .involvement h2 {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
+  main .riskGrid,
+  main .programStrip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main .programCard {
+    min-height: 0;
+  }
+
+  main .logoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .involvementLinks b {
+    margin-left: 0.35rem;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  main .capabilitiesTitle br,
+  main .risksTitle br,
+  main .programsTitle br,
+  main .communityTitle br,
+  main .involvement h2 br {
+    display: initial;
+  }
+}
+
+main .heroMission,
+main .heroCta,
+main .heroCtaDark,
+main .capabilitiesCopy,
+main .riskItem h3,
+main .riskItem p,
+main .moreRisks,
+main .programsIntro,
+main .programCard h3,
+main .programCard p,
+main .applyLink,
+main .eventLink span,
+main .eventLink small,
+main .browseEvents,
+main .involvement p,
+main .involvementLinks a,
+main .eventEmpty {
+  font-family: var(--sans);
+}
+
+main .photoStrip {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+main .photoStrip:active {
+  cursor: grabbing;
+}
+
+.photo1,
+.photo2,
+.photo3,
+.photo4 {
+  scroll-snap-align: center;
+}
+
+main .photo1 {
+  margin-left: var(--page-pad);
+}
+
+.photoStrip::-webkit-scrollbar {
+  height: 8px;
+}
+
+.photoStrip::-webkit-scrollbar-track {
+  background: rgba(26, 24, 21, 0.08);
+}
+
+.photoStrip::-webkit-scrollbar-thumb {
+  background: var(--maroon);
 }
 
 @media screen and (max-width: 640px) {
