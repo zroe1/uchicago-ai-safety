@@ -122,7 +122,7 @@ const weeklyReadings = [
 export default function EconomicsOfTransformativeAI() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
+      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.fellowshipContainer}>
         <header className={styles.pageHeader}>
           

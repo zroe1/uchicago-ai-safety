@@ -190,7 +190,7 @@ const weeklyContent = [
 export default function StrategyGroup() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
+      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.strategyContainer}>
       <header className={styles.pageHeader}>
         

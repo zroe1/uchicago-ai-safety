@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import styles from "./NeuralBackground.module.css";
 
-export default function NeuralBackground({ transparent = false, clearWidth = 860 }) {
+export default function NeuralBackground({ transparent = false, clearWidth = 860, viewport = false }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function NeuralBackground({ transparent = false, clearWidth = 860
     let palette = readPalette();
 
     function build() {
-      const rect = canvas.parentElement.getBoundingClientRect();
+      const rect = (viewport ? canvas : canvas.parentElement).getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = rect.width;
       height = rect.height;
@@ -295,12 +295,12 @@ export default function NeuralBackground({ transparent = false, clearWidth = 860
       resizeObserver.disconnect();
       themeObserver.disconnect();
     };
-  }, [transparent]);
+  }, [transparent, viewport]);
 
   return (
     <canvas
       ref={canvasRef}
-      className={`${styles.canvas} ${transparent ? styles.side : ""}`}
+      className={`${styles.canvas} ${transparent ? styles.side : ""} ${viewport ? styles.viewport : ""}`}
       style={{ "--page-clear": `min(${clearWidth}px, 82vw)` }}
       aria-hidden="true"
     />
