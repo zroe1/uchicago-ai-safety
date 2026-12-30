@@ -262,13 +262,14 @@
 }
 
 .eventLink small {
-  font-size: var(--fs-small);
+  font-size: 0.875rem; /* secondary line: quieter than the event name */
   font-style: italic;
   color: var(--muted);
 }
 
 .eventLink b {
   display: inline-block;
+  margin-left: 0.3em;
   font-weight: 400;
   color: var(--maroon);
   transition: transform 0.2s ease;
@@ -342,28 +343,44 @@
   color: #fff;
 }
 
+/* A short vertical list (as on the ais-preview design): one link per row,
+ * hairline between rows, arrow pinned to the right edge. */
+/* Keep the paragraph to a readable measure, left-aligned to the column. */
+.involvement > p {
+  max-width: 40em;
+  margin-left: max(0px, calc((100% - var(--content-max)) / 2));
+  margin-right: 0;
+}
+
 .involvementLinks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-direction: column;
+  max-width: 26rem;
   margin-top: 2.5rem;
+  margin-left: max(0px, calc((100% - var(--content-max)) / 2));
+  margin-right: 0;
   border-top: 1.5px solid #fff;
 }
 
 .involvementLinks a {
-  padding: 1rem 1.5rem 1rem 0;
-  border-bottom: 1px solid #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   color: #fff;
   font-weight: 500;
   text-decoration: none;
+  transition: padding-left 0.2s ease;
 }
 
 .involvementLinks a:hover {
-  text-decoration: underline;
+  padding-left: 0.4rem;
 }
 
 .involvementLinks b {
   font-weight: 400;
-  margin-left: 0.35rem;
 }
 
 /* --- Responsive --- */

@@ -80,12 +80,12 @@ function timeParts(date) {
 export function formatEventDay(start, end) {
   if (!start) return "Date TBD";
   const first = dayFormat.format(start.date);
-  if (start.allDay && end?.allDay) {
-    // iCal all-day DTEND is exclusive.
-    const last = dayFormat.format(new Date(end.date.getTime() - 86400000));
-    if (last !== first) return `${first} – ${last}`;
-  }
-  return first;
+  if (!end) return first;
+  // iCal all-day DTEND is exclusive, so step back a day.
+  const lastDate = start.allDay && end.allDay ? new Date(end.date.getTime() - 86400000) : end.date;
+  const last = dayFormat.format(lastDate);
+  // Multi-day (incl. overnight timed events like a retreat): show the range.
+  return last !== first ? `${first} – ${last}` : first;
 }
 
 /** "6–7:30 PM", "11 AM–1 PM", or "6 PM" when there's no end. Empty for all-day events. */
