@@ -1,6 +1,5 @@
 import React from "react";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 
 export const metadata = {
   title: "Strategy and Forecasting - AI Safety Group @ UChicago XLab",
@@ -190,7 +189,6 @@ const weeklyContent = [
 export default function StrategyGroup() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.strategyContainer}>
       <header className={styles.pageHeader}>
         

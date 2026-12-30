@@ -1,6 +1,5 @@
 import React from "react";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 
 export const metadata = {
   title: "XLab AI Safety Fundamentals",
@@ -331,7 +330,6 @@ const weeklyReadings = [
 export default function Fellowship() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.fellowshipContainer}>
       <header className={styles.pageHeader}>
         

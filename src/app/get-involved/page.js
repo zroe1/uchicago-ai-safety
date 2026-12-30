@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
 import LeadershipApplyButton from "./LeadershipApplyButton";
 
 export const metadata = {
@@ -14,7 +13,6 @@ export const metadata = {
 export default function GetInvolved() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} />
       <div className={styles.getInvolvedContainer}>
       <header className={styles.pageHeader}>
         
