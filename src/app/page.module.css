@@ -231,27 +231,20 @@
 /* Risks read like a printed index: one per row, Garamond title on the
  * left, explanation on the right, hairlines between rows. */
 .riskGrid {
-  margin-top: 2.5rem;
-  border-top: 1.5px solid var(--ink);
-}
-
-.riskItem {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0.5rem 3rem;
-  align-items: baseline;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--hairline);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) clamp(40px, 7vw, 120px);
+  margin-top: clamp(40px, 5vw, 64px);
 }
 
 .riskItem h3 {
-  margin: 0;
-  font-size: var(--fs-h3);
-  line-height: 1.15;
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
 }
 
 .riskItem p {
-  max-width: 36em;
+  max-width: 30em;
   margin: 0;
   font-size: var(--fs-lede);
   line-height: var(--lh-body);
@@ -447,7 +440,7 @@
 }
 
 @media screen and (max-width: 640px) {
-  .riskItem {
+  .riskGrid {
     grid-template-columns: 1fr;
   }
 
