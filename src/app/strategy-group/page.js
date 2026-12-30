@@ -207,7 +207,7 @@ export default function StrategyGroup() {
       <div className={styles.weeklyContent}>
         {weeklyContent.map((week, index) => (
           <section key={index} className={styles.weekSection}>
-            <p className={styles.weekNum}>Week {String(week.week).padStart(2, "0")}</p>
+            <p className={styles.weekNum}>Week {week.week}</p>
             <h2 className={styles.weekTitle}>{week.title}</h2>
             <p className={styles.weekDescription}>{week.description}</p>
             {week.content.length > 0 ? (

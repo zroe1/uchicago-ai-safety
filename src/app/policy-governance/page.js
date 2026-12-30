@@ -673,7 +673,7 @@ export default function PolicyGovernance() {
         <div className={styles.weeklyReadings}>
           {sessions.map((session, index) => (
             <section key={index} className={styles.weekSection}>
-              <p className={styles.weekNum}>Session {String(session.session).padStart(2, "0")}</p>
+              <p className={styles.weekNum}>Session {session.session}</p>
               <h2 className={styles.weekTitle}>{session.title}</h2>
               <p className={styles.weekDescription}>{session.description}</p>
               {session.groups.map((group, groupIndex) => (

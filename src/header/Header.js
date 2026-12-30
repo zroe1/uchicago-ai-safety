@@ -11,7 +11,7 @@ const navItems = [
   { label: "About", href: "/about-us" },
   { label: "Programs", href: "/fellowships", disclosure: true },
   { label: "Events", href: "/events" },
-  { label: "Resources", href: "/research" },
+  { label: "Research", href: "/research" },
   { label: "Team", href: "/leadership" },
 ];
 

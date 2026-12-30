@@ -235,7 +235,7 @@ export default async function Home() {
                 </span>
                 <small>
                   <time>{event.day}</time>
-                  {event.details && <> · {event.details}</>}
+                  {event.details && <em>{event.details}</em>}
                 </small>
               </Link>
             ))
