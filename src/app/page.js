@@ -304,7 +304,7 @@ export default async function Home() {
       </section>
 
       <section className={styles.involvement} id="get-involved">
-        <LossLandscape interactive={false} tone="maroon" />
+        <LossLandscape interactive={false} tone="maroon" fade="left" />
         <h2>
           Get involved and help 
           make AI go well.
