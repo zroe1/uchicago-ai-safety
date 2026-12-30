@@ -1,8 +1,8 @@
 "use client";
 // Gradient-descent background (style guide 06 → "Gradient descent"):
 // thin level curves of a random loss landscape — a bowl with one deep goal
-// basin, a couple of small traps and some bumps — with the lowest curves
-// tinted maroon. On interactive surfaces a maroon ball descends with momentum
+// basin, a couple of small traps and some bumps — in one flat line color.
+// On interactive surfaces a maroon ball descends with momentum
 // (overshooting and swinging) from a random start; click anywhere in the
 // upper part of the section to drop a new one.
 import { useEffect, useRef } from "react";
@@ -168,13 +168,12 @@ export default function LossLandscape({
       const dark = document.documentElement.dataset.theme === "dark";
       const maroon = root.getPropertyValue("--maroon-rgb").trim() || "128,0,0";
       if (tone === "maroon") {
-        return { background: null, line: [255, 255, 255], alpha: 0.13, tint: 0, maroon };
+        return { background: null, line: [255, 255, 255], alpha: 0.13, maroon };
       }
       return {
         background: root.getPropertyValue("--paper").trim() || (dark ? "#171412" : "#fbfaf8"),
         line: dark ? [174, 168, 160] : [120, 114, 106],
         alpha: dark ? 0.32 : 0.3,
-        tint: 1,
         maroon,
       };
     };
@@ -260,19 +259,17 @@ export default function LossLandscape({
       }
 
       // Draw level curves once into an offscreen canvas. Levels are spaced
-      // quadratically so they crowd toward low ground; the lowest are maroon.
+      // quadratically so they crowd toward low ground.
       contours = document.createElement("canvas");
       contours.width = canvas.width;
       contours.height = canvas.height;
       const off = contours.getContext("2d");
       off.setTransform(dpr, 0, 0, dpr, 0, 0);
       off.lineWidth = 1;
-      const maroon = palette.maroon.split(",").map(Number);
+      // One flat line color for every level: no tinting toward the minimum.
+      off.strokeStyle = `rgba(${palette.line.join(",")},${palette.alpha})`;
       for (let k = 1; k < LEVELS; k++) {
         const level = lo + (hi - lo) * (k / LEVELS) ** 2;
-        const warmth = palette.tint * (1 - k / LEVELS) ** 2;
-        const rgb = palette.line.map((c, n) => Math.round(c + (maroon[n] - c) * warmth * 0.85));
-        off.strokeStyle = `rgba(${rgb.join(",")},${palette.alpha + 0.2 * warmth})`;
         off.beginPath();
         for (const [a, b] of contourSegments(field, cols, rows, level)) {
           off.moveTo(a[0], a[1]);
@@ -308,22 +305,14 @@ export default function LossLandscape({
       const bx = path[k - 1][0] + (path[k][0] - path[k - 1][0]) * t;
       const by = path[k - 1][1] + (path[k][1] - path[k - 1][1]) * t;
 
-      // Trail fades out behind the ball.
-      ctx.lineWidth = 2.5;
+      // Flat maroon trail, drawn as one stroke.
+      ctx.lineWidth = 2;
       ctx.lineCap = "round";
-      for (let n = 1; n < k; n++) {
-        const behind = travelled - cumLen[n];
-        const a = reducedMotion ? 0.7 : Math.max(0, 0.75 * (1 - behind / 450));
-        if (a <= 0) continue;
-        ctx.strokeStyle = `rgba(${palette.maroon},${a})`;
-        ctx.beginPath();
-        ctx.moveTo(path[n - 1][0], path[n - 1][1]);
-        ctx.lineTo(path[n][0], path[n][1]);
-        ctx.stroke();
-      }
-      ctx.strokeStyle = `rgba(${palette.maroon},0.75)`;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = `rgb(${palette.maroon})`;
       ctx.beginPath();
-      ctx.moveTo(path[k - 1][0], path[k - 1][1]);
+      ctx.moveTo(path[0][0], path[0][1]);
+      for (let n = 1; n < k; n++) ctx.lineTo(path[n][0], path[n][1]);
       ctx.lineTo(bx, by);
       ctx.stroke();
 
