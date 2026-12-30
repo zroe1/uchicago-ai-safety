@@ -99,7 +99,7 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: 500;
-  color: var(--ink); /* names: ink */
+  color: var(--muted); /* names: gray */
   margin: 0 0 6px;
 }
 
@@ -108,7 +108,7 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: 400;
-  color: var(--muted); /* roles: gray. Maroon is only for links. */
+  color: var(--ink); /* roles: ink. Maroon is only for links. */
   margin: 0;
 }
 
@@ -172,7 +172,7 @@
   font-family: var(--sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  color: var(--ink); font-weight: var(--text-weight); }
+  color: var(--muted); font-weight: var(--text-weight); }
 
 .teamColumn {
   display: flex;
