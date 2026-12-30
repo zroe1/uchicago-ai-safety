@@ -14,14 +14,14 @@ function duration(m) {
 }
 const template = `
 <style>
-:host{display:block; color:#000;--red:#900000;--muted:#000;font:18px/1.36 Arial,Helvetica,sans-serif;background:#fff;container-type:inline-size}
+:host{display:block; color:var(--ink,#1a1815);--red:#800000;--muted:var(--muted,#56524b);font:300 15px/1.5 var(--sans,Roboto,sans-serif);background:transparent;container-type:inline-size}
 *{box-sizing:border-box}figure,p{margin:0}a{color:inherit;text-underline-offset:3px}
 header,.controls,.bottom,.legend,.group,.reading{display:flex;align-items:center;flex-wrap:wrap}
 header,.bottom,.reading{justify-content:space-between;gap:12px}
-h3{font:400 clamp(24px,2.5cqw,34px)/1.2 Arial,Helvetica,sans-serif;margin:0}
+h3{font:500 clamp(24px,2.2cqw,30px)/1.1 var(--serif,'EB Garamond',serif);letter-spacing:-.02em;margin:0}
 .controls{gap:14px}.group{gap:0;border:1px solid #c7c2be}
-button,select{border:0;border-radius:0;background:#fff;color:#272323;cursor:pointer;font:inherit;font-size:15px;padding:8px 13px;min-height:36px}
-button:hover,select:hover{background:#f4eeee}
+button,select{border:0;border-radius:0;background:transparent;color:var(--ink,#1a1815);cursor:pointer;font:inherit;font-size:15px;padding:8px 13px;min-height:36px}
+button:hover,select:hover{background:var(--fog,#f0f0ec)}
 button[aria-pressed=true]{background:var(--red);color:white}
 select{border:1px solid #c7c2be;max-width:100%;padding:5px 8px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -29,8 +29,8 @@ select{border:1px solid #c7c2be;max-width:100%;padding:5px 8px}
 .legend{gap:8px 21px;font-size:16px;color:#000}
 .plot{position:relative;max-width:100%}.tip{position:absolute;background:white;color:#000;border:1px solid #cfc6c4;border-top:3px solid var(--red);padding:13px 15px;width:min(325px,98%);pointer-events:none;font-size:15px;box-shadow:0 5px 14px #3014000c}
 .tip strong{font-size:18px}.date{font-size:14px;color:var(--muted);margin-top:2px}
-.value{font:600 25px Arial,Helvetica,sans-serif;color:#000;white-space:nowrap}
-.lens{width:110px;height:59px;background:#faf6f5;flex-shrink:0}
+.value{font:500 22px var(--sans,Roboto,sans-serif);color:var(--ink,#1a1815);white-space:nowrap}
+.lens{width:110px;height:59px;background:transparent;flex-shrink:0}
 .warning{color:var(--red);font-size:13px;margin-top:5px}
 .bottom{margin-top:8px;border-bottom:1px solid #ddd8d5;padding-bottom:15px}
 .hint{font-size:15px;color:#000}
@@ -75,7 +75,7 @@ class MetrHorizons extends HTMLElement {
   let rate=50, dots=[], pinned=false, active=null, W,H, x,y, bottom,left,right,top;
   const key=()=> 'p'+rate, val=d=>d[key()+'_min'];
   const ci=(d,k)=>duration(d[k+'_low_min'])+' – '+duration(d[k+'_high_min']);
-  const red='#900000',gray='#000';
+  const red='#800000',gray='#1a1815';
   const line=(x1,y1,x2,y2,stroke,dash='')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${stroke}" stroke-dasharray="${dash||'none'}"/>`;
   const text=(x,y,t,a='start',c=gray,size=15)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${size}">${t}</text>`;
   $('tbody').innerHTML=data.map(d=>`<tr><td>${d.model}</td><td>${labelDate(d)}</td>${['p50','p80'].map(k=>`<td>${duration(d[k+'_min'])} (${ci(d,k)})</td>`).join('')}<td>${d.suite}</td></tr>`).join('');
@@ -100,7 +100,7 @@ class MetrHorizons extends HTMLElement {
    let s='';
    if(rate===50){
     const b=y(960);
-    s+=`<rect x="${left}" y="${top}" width="${right-left}" height="${b-top}" fill="#faf0ee"/>`;
+    s+=`<rect x="${left}" y="${top}" width="${right-left}" height="${b-top}" fill="none"/>`;
     s+=text(left+5,Math.max(15,b-8),'Unreliable above 16 hr','start',red,12);
    }
    const yt=log?[1/60,5/60,.5,1,2,5,10,20,30,60,90,120,180,240,480,720,960]:
@@ -109,7 +109,7 @@ class MetrHorizons extends HTMLElement {
    for(const v of yt.slice().reverse()){
     if(v<low||v>high||y(v)-prev<33)continue;
     const yy=y(v);prev=yy;
-    s+=line(left,yy,right,yy,v===960?'#be8e85':'#e8e5e3',v===960?'4 4':'');
+    s+=line(left,yy,right,yy,v===960?'#800000':'#e8e5e3',v===960?'4 4':'');
     s+=text(left-10,yy+4,v===0?'0':duration(v).replace(/(\d+) hr 30 min/,'$1.5 hr'),'end',gray,small?13:15);
    }
    s+=line(left,top,left,bottom,'#756f69')+line(left,bottom,right,bottom,'#756f69');
@@ -145,12 +145,12 @@ class MetrHorizons extends HTMLElement {
    const v=val(d),k=key();
    const warn=v>960?'Unreliable above 16 hr':d[k+'_high_min']>960?'Interval extends beyond 16 hr':'';
    const lo=Math.min(bottom,y(d[k+'_low_min'])),hi=Math.max(top,y(d[k+'_high_min']));
-   $('.focus').innerHTML=line(left,p.y,p.x,p.y,'#b49b95','3 4')+line(p.x,p.y,p.x,bottom,'#b49b95','3 4')+
+   $('.focus').innerHTML=line(left,p.y,p.x,p.y,'#8d8779','3 4')+line(p.x,p.y,p.x,bottom,'#8d8779','3 4')+
     line(p.x,lo,p.x,hi,red)+line(p.x-4,lo,p.x+4,lo,red)+line(p.x-4,hi,p.x+4,hi,red)+
-    `<circle cx="${p.x}" cy="${p.y}" r="14" fill="#90000022"/><circle cx="${p.x}" cy="${p.y}" r="8" fill="${red}" stroke="white" stroke-width="2"/>`;
+    `<circle cx="${p.x}" cy="${p.y}" r="14" fill="none"/><circle cx="${p.x}" cy="${p.y}" r="8" fill="${red}" stroke="white" stroke-width="2"/>`;
    const z=3, xx=q=>55+z*(q.x-p.x), yy=q=>30+z*(q.y-p.y);
-   const lens=`<svg class="lens" viewBox="0 0 110 60" aria-hidden="true">${line(55,0,55,60,'#dfceca')+line(0,30,110,30,'#dfceca')}
-    <polyline points="${dots.filter(q=>q.best).map(q=>xx(q)+','+yy(q)).join(' ')}" fill="none" stroke="#b78080" stroke-width="1.4"/>
+   const lens=`<svg class="lens" viewBox="0 0 110 60" aria-hidden="true">${line(55,0,55,60,'#ddd8cf')+line(0,30,110,30,'#ddd8cf')}
+    <polyline points="${dots.filter(q=>q.best).map(q=>xx(q)+','+yy(q)).join(' ')}" fill="none" stroke="#8d8779" stroke-width="1.4"/>
     ${dots.filter(q=>q!==p).map(q=>`<circle cx="${xx(q)}" cy="${yy(q)}" r="3.6" fill="${q.best?red:'white'}" stroke="${red}"/>`).join('')}
     <circle cx="55" cy="30" r="6" fill="${red}" stroke="white" stroke-width="1.5"/>${text(5,13,'3×','start',red,11)}</svg>`;
    tip.innerHTML=`<strong>${d.model}</strong><div class="date">${labelDate(d)} · TH ${d.suite}${pinned?' · Pinned':''}</div>

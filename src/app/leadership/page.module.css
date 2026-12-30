@@ -2,13 +2,14 @@
   position: relative;
   min-height: 100vh;
   overflow: clip;
-  background: #fbfaf8;
+  background: var(--paper);
 }
 
 .leadershipContainer {
-  max-width: none;
-  margin: 0;
-  padding: 80px 82px 60px;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) var(--page-pad) 96px;
 }
 
 .pageHeader {
@@ -20,31 +21,31 @@
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--maroon);
   margin: 0 0 0.9rem;
 }
 
 .pageTitle {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 64px;
-  line-height: 64px;
-  letter-spacing: -1px;
-  color: #000;
+  color: var(--ink);
   margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
 }
 
 .pageLede {
-  font-family: Arial, Helvetica, sans-serif;
-  max-width: 1100px;
-  color: #000;
-  font-size: 28px;
-  line-height: 34px;
-  margin: 1.2rem 0 0;
-}
+  font-family: var(--sans);
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 1.2rem 0 0; font-weight: var(--text-weight); }
 
 .inlineLink {
   color: var(--maroon);
@@ -63,11 +64,13 @@
 }
 
 .sectionTitle {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 42px;
-  line-height: 48px;
-  color: #000;
+  color: var(--ink);
   margin: 0 0 1.8rem;
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .leaderGrid {
@@ -85,7 +88,7 @@
 .simpleCard {
   background: transparent;
   border: 0;
-  border-top: 1px solid #ddd8cf;
+  border-top: 1px solid var(--hairline);
   border-radius: 0;
   padding: 22px 0 18px;
   transition: border-color 0.2s ease;
@@ -96,41 +99,40 @@
 }
 
 .simpleName {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
-  line-height: 34px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 600;
-  color: #000;
+  color: var(--muted);
   margin: 0 0 6px;
 }
 
 .simpleRole {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 22px;
-  line-height: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 400;
-  color: #900000;
+  color: var(--maroon);
   margin: 0;
 }
 
 .simpleEmail {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 18px;
-  line-height: 24px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 400;
-  color: #000;
+  color: var(--muted);
   margin: 8px 0 0;
 }
 
 .simpleBooking {
   display: inline-block;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 18px;
-  line-height: 24px;
-  color: #900000;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--maroon);
   margin-top: 8px;
-  text-decoration: underline;
-}
+  text-decoration: underline; font-weight: var(--text-weight); }
 
 .teamGrid {
   display: grid;
@@ -142,7 +144,7 @@
 
 .teamCard {
   border: 0;
-  border-top: 1px solid #ddd8cf;
+  border-top: 1px solid var(--hairline);
   border-radius: 0;
   background: transparent;
   padding: 22px 0 18px;
@@ -156,14 +158,15 @@
 }
 
 .teamName {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 600;
-  color: #000;
+  color: var(--muted);
   margin: 0 0 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--hairline);
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .teamGroup + .teamGroup {
@@ -174,11 +177,10 @@
   list-style: none;
   padding: 0;
   margin: 6px 0 0;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 22px;
-  line-height: 28px;
-  color: #000;
-}
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted); font-weight: var(--text-weight); }
 
 .teamColumn {
   display: flex;
@@ -188,11 +190,23 @@
 }
 
 @media (max-width: 1000px) {
-  .leadershipContainer { padding: 50px 24px 60px; }
-  .pageTitle { font-size: 44px; line-height: 48px; }
-  .pageLede { font-size: 22px; line-height: 28px; }
+  .leadershipContainer { padding: 48px var(--page-pad) 72px; }
+  .pageTitle {
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+}
+  .pageLede { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--text-weight); }
   .sectionTitle,
-  .teamName { font-size: 32px; line-height: 38px; }
+  .teamName {
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 }
 
 @media (max-width: 760px) {

@@ -26,7 +26,7 @@ export default function AboutUs() {
     <div className={styles.pageWrap}>
       <div className={styles.aboutContainer}>
         <header className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>About Us</h1>
+        <h1 className={styles.pageTitle}>About us</h1>
       </header>
 
       <section className={styles.section}>

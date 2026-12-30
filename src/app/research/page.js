@@ -135,7 +135,7 @@ export default function Research() {
       </div>
 
       <section className={styles.papersSection}>
-        <h2 className={styles.otherTitle}>Publications &amp; Working Papers</h2>
+        <h2 className={styles.otherTitle}>Publications &amp; working papers</h2>
         <div className={styles.papersGrid}>
           {papers.map((paper) => (
             <a

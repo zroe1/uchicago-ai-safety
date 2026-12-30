@@ -18,7 +18,7 @@ const fellowships = [
   {
     name: "Policy and Governance",
     description:
-      "This fellowship covers the foundations of AI governance, including existing policy frameworks, the differing stances of the US, China, and the EU, threats to democratic institutions posed by AI, the dynamics of international competition, impacts on labor and the economy, and data privacy. At the program's conclusion, fellows draft and defend eir own policy briefs.",
+      "This fellowship covers the foundations of AI governance, including existing policy frameworks, the differing stances of the US, China, and the EU, threats to democratic institutions posed by AI, the dynamics of international competition, impacts on labor and the economy, and data privacy. At the program's conclusion, fellows draft and defend their own policy briefs.",
     syllabusHref: "/policy-governance",
   },
   {

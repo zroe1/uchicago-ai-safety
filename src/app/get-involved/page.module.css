@@ -18,21 +18,22 @@
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--maroon);
   margin: 0 0 0.9rem;
 }
 
 .pageTitle {
-  font-family: var(--sans);
-  font-size: clamp(2.2rem, 4vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
 }
 
 .section {
@@ -47,12 +48,13 @@
 }
 
 .sectionTitle {
-  font-family: var(--sans);
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
   color: var(--ink);
   margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .sectionText {
@@ -93,7 +95,7 @@
 .inlineLink {
   color: var(--maroon);
   text-decoration: none;
-  border-bottom: 1px solid rgba(var(--maroon-rgb), 0.35);
+  border-bottom: 1px solid var(--hairline);
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -116,7 +118,7 @@
   color: var(--maroon);
   background: transparent;
   border: 1px solid var(--maroon);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.55rem 0.75rem;
   text-align: center;
   text-decoration: none;

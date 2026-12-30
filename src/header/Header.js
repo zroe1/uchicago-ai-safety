@@ -66,7 +66,8 @@ const Header = () => {
       <header className={`${styles.header} ${pathname === '/' ? styles.homeHeader : styles.interiorHeader}`}>
         <div className={styles.container}>
           <Link href="/" className={styles.logoContainer} aria-label="AI Safety Group at UChicago XLab">
-            <Image src="/mark.png" alt="" width={561} height={561} priority className={styles.homeMark} />
+            <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
+            <Image src="/wordmark-footer.png" alt="" width={1731} height={379} priority className={`${styles.lockup} ${styles.logoDark}`} />
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">

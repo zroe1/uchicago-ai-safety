@@ -18,11 +18,11 @@ export default function GetInvolved() {
       <div className={styles.getInvolvedContainer}>
       <header className={styles.pageHeader}>
         
-        <h1 className={styles.pageTitle}>Get Involved</h1>
+        <h1 className={styles.pageTitle}>Get involved</h1>
       </header>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Apply for Fellowships</h2>
+        <h2 className={styles.sectionTitle}>Apply for fellowships</h2>
         <p className={styles.sectionText}>
           Our fellowships are quarter-long reading and discussion groups spanning alignment
           fundamentals, policy and governance, economics, strategy and forecasting, and AI
@@ -35,7 +35,7 @@ export default function GetInvolved() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Apply for Working Groups</h2>
+        <h2 className={styles.sectionTitle}>Apply for working groups</h2>
         <p className={styles.sectionText}>
           Our working groups offer research opportunities for technical, strategic, and governance
           dimensions of AI safety. Applications open at the start of each quarter; join the mailing
@@ -56,7 +56,7 @@ export default function GetInvolved() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Apply for Leadership</h2>
+        <h2 className={styles.sectionTitle}>Apply for leadership</h2>
         <p className={styles.sectionText}>
           Applications for leadership are currently closed. Please reach out to us directly if you
           want to get involved! See an{" "}
@@ -73,7 +73,7 @@ export default function GetInvolved() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Join Our Slack</h2>
+        <h2 className={styles.sectionTitle}>Join our Slack</h2>
         <p className={styles.sectionText}>
           Our Slack is where we share opportunities, discuss the latest in AI safety, and coordinate programming. Come say hi!
         </p>
@@ -87,7 +87,7 @@ export default function GetInvolved() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Join Our Mailing List</h2>
+        <h2 className={styles.sectionTitle}>Join our mailing list</h2>
         <p className={styles.sectionText}>
           Our mailing list is the best way to stay updated on our events, opportunities, and the latest in AI Safety. 
         </p>
@@ -101,7 +101,7 @@ export default function GetInvolved() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Contact Us</h2>
+        <h2 className={styles.sectionTitle}>Contact us</h2>
         <p className={styles.sectionText}>
           Have questions or want to learn more? Don&#39;t hesitate to reach out to us directly. You
           can find our contact information on the{" "}

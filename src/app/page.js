@@ -48,7 +48,7 @@ const risks = [
   ],
   [
     "Cascading risks",
-    "The geopolitical tensions and societal discontent caused by AI couldcreate unpredictable ripple-on effects.",
+    "The geopolitical tensions and societal discontent caused by AI could create unpredictable ripple-on effects.",
   ],
 ];
 
@@ -159,45 +159,37 @@ export default async function Home() {
   return (
     <>
       <section className={styles.hero} id="home">
-        <NeuralBackground transparent clearWidth={1180} />
-        <div className={styles.heroFade} />
-        <svg
-          className={styles.heroBanner}
-          viewBox="0 0 820 380"
-          role="img"
-          aria-labelledby="hero-banner-title"
-        >
-          <title id="hero-banner-title">
-            AI Safety Group at UChicago XLab. We work to reduce risks from advanced AI and ensure its development is in the interest of humanity.
-          </title>
-          <image href="/wordmark.png" x="0" y="0" width="800" height="175" />
-          <g fill="#1a1815" fontFamily="Roboto, Arial, Helvetica, sans-serif" fontSize="42" fontWeight="400">
-            <text x="0" y="260">We work to reduce risks from advanced AI</text>
-            <text x="0" y="308">and ensure its development is in the</text>
-            <text x="0" y="356">interest of humanity.</text>
-          </g>
-        </svg>
-        <Image
-          src="/network.jpg"
-          alt=""
-          fill
-          priority
-          className={styles.heroNetwork}
-        />
-        <div className={styles.heroCtas}>
-          <Link href="/about-us" className={styles.heroCta}>
-            Learn more
-          </Link>
-          <Link href="/get-involved" className={styles.heroCtaDark}>
-            Get involved
-          </Link>
+        <div className={styles.heroArt} aria-hidden="true">
+          <NeuralBackground transparent clearWidth={0} />
+        </div>
+        <div className={styles.heroInner}>
+          <h1 className="visually-hidden">AI Safety Group @ UChicago XLab</h1>
+          <Image
+            src="/wordmark.png"
+            alt="AI Safety Group at UChicago XLab"
+            width={1731}
+            height={380}
+            priority
+            className={styles.heroLockup}
+          />
+          <p className={styles.heroMission}>
+            We work to reduce risks from advanced AI and ensure its development
+            is in the interest of humanity.
+          </p>
+          <div className={styles.heroCtas}>
+            <Link href="/get-involved" className={styles.heroCtaPrimary}>
+              Get involved
+            </Link>
+            <Link href="/about-us" className={styles.heroCtaSecondary}>
+              Learn more
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className={styles.capabilities} id="resources">
         <h2 className={styles.capabilitiesTitle}>
-          Transformative AI could
-          <br />
+          Transformative AI could 
           arrive soon...
         </h2>
         <p className={styles.capabilitiesCopy}>
@@ -211,8 +203,7 @@ export default async function Home() {
 
       <section className={styles.risks}>
         <h2 className={styles.risksTitle}>
-          ...but the world is not
-          <br />
+          ...but the world is not 
           prepared for its risks
         </h2>
         <div className={styles.riskGrid}>
@@ -237,8 +228,7 @@ export default async function Home() {
           className={styles.watermark}
         />
         <h2 className={styles.programsTitle}>
-          We help UChicago students gain the
-          <br />
+          We help UChicago students gain the 
           skills needed to make AI go well
         </h2>
         <p className={styles.programsIntro}>
@@ -323,10 +313,8 @@ export default async function Home() {
           ))}
         </div>
         <h2 className={styles.communityTitle}>
-          Our students go on to work
-          <br />
-          with leading AI safety
-          <br />
+          Our students go on to work 
+          with leading AI safety 
           organizations
         </h2>
         <div className={styles.logoGrid}>
@@ -345,8 +333,7 @@ export default async function Home() {
 
       <section className={styles.involvement} id="get-involved">
         <h2>
-          Get involved and help
-          <br />
+          Get involved and help 
           make AI go well.
         </h2>
         <p>

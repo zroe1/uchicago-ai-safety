@@ -36,39 +36,39 @@
 }
 
 .memberName {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
-  line-height: 34px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 600;
-  color: #000;
+  color: var(--muted);
   margin: 18px 0 0;
 }
 
 .memberRole {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 22px;
-  line-height: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 400;
-  color: #900000;
+  color: var(--maroon);
   margin: 6px 0 0;
 }
 
 .memberEmail {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 18px;
-  line-height: 24px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 400;
-  color: #000;
+  color: var(--muted);
   margin: 8px 0 0;
   word-break: break-all;
 }
 
 .bookingLink {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 18px;
-  line-height: 24px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: 400;
-  color: #900000;
+  color: var(--maroon);
   margin-top: 8px;
   text-decoration: underline;
   text-underline-offset: 3px;

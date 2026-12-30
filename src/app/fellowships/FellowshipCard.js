@@ -13,11 +13,11 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
       <div className={styles.cardFooter}>
         {syllabusHref?.startsWith("/") ? (
           <Link href={syllabusHref} className={styles.syllabusLink}>
-            View Syllabus <span aria-hidden="true">→</span>
+            View syllabus <span aria-hidden="true">→</span>
           </Link>
         ) : syllabusHref ? (
           <a href={syllabusHref} target="_blank" rel="noopener noreferrer" className={styles.syllabusLink}>
-            View Syllabus <span aria-hidden="true">→</span>
+            View syllabus <span aria-hidden="true">→</span>
           </a>
         ) : (
           <Link href="/coming-soon" className={styles.comingSoonLink}>

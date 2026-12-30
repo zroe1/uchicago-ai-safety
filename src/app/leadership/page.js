@@ -103,7 +103,7 @@ export default function LeadershipPage() {
       </header>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Executive Board</h2>
+        <h2 className={styles.sectionTitle}>Executive board</h2>
         <div className={styles.leaderGrid}>
           {executiveBoard.map((member) => (
             <LeadershipMember key={member.memberName} {...member} />

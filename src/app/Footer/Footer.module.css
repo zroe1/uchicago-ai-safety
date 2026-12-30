@@ -1,82 +1,66 @@
+/* White on black with the white lockup (guide 02 backgrounds / 04 logos).
+ * Black rather than maroon so it doesn't merge with the homepage's maroon
+ * "Get involved" band directly above it. */
 .footer {
-  height: 498px;
-  background: #900000;
+  background: #000;
   color: #fff;
   font-family: var(--sans);
 }
 
 .inner {
-  height: 498px;
   box-sizing: border-box;
-  padding: 76px 72px 0;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: 56px var(--page-pad) 64px;
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
 }
 
 .brandBlock {
-  width: 530px;
+  max-width: 420px;
 }
 
+/* Clear space: at least the height of the lockup's second line. */
 .footerWordmark {
-  width: 480px;
+  display: block;
+  width: 260px;
   max-width: 100%;
   height: auto;
-  object-fit: contain;
 }
 
 .brandBlock p {
-  margin: 28px 0 0;
-  font-size: 32px;
-  line-height: 36px;
+  margin: 1.75rem 0 0;
+  font-size: var(--fs-small);
+  font-weight: 300;
+  line-height: var(--lh-body);
+  color: #fff;
 }
 
 .footerNav {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding-right: 8px;
+  gap: 0.5rem;
 }
 
 .footerNav a {
-  font-size: 32px;
-  line-height: 36px;
+  font-size: var(--fs-small);
   color: #fff;
-  text-decoration: underline;
-  transition: opacity 0.2s ease;
+  text-decoration: none;
 }
 
 .footerNav a:hover {
-  opacity: 0.72;
+  text-decoration: underline;
 }
 
-@media screen and (max-width: 1000px) {
-  .footer,
+@media screen and (max-width: 700px) {
   .inner {
-    height: auto;
-    min-height: 500px;
-  }
-
-  .inner {
-    padding: 50px 24px;
     flex-direction: column;
-  }
-
-  .brandBlock {
-    width: auto;
-  }
-
-  .footerWordmark {
-    width: 340px;
-    height: auto;
-  }
-
-  .brandBlock p {
-    font-size: 24px;
-    line-height: 30px;
   }
 
   .footerNav {
     align-items: flex-start;
-    margin-top: 50px;
   }
 }

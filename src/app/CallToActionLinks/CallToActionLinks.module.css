@@ -10,9 +10,9 @@
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--maroon);
   margin: 0;
@@ -51,7 +51,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--hairline-dark);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.6rem 1.7rem 1.5rem;
   text-decoration: none;
   background: var(--paper);
@@ -61,7 +61,7 @@
 .card:hover {
   border-color: var(--maroon);
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(var(--ink-rgb), 0.06);
+  box-shadow: none;
 }
 
 .cardTitle {
