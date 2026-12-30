@@ -88,12 +88,20 @@ export function formatEventDay(start, end) {
   return last !== first ? `${first} – ${last}` : first;
 }
 
-/** "6–7:30 PM", "11 AM–1 PM", or "6 PM" when there's no end. Empty for all-day events. */
+const weekdayShort = new Intl.DateTimeFormat("en-US", { timeZone: EVENT_TIME_ZONE, weekday: "short" });
+
+/**
+ * "6–7:30 PM", "11 AM–1 PM", or "6 PM" when there's no end. Empty for all-day events.
+ * Events that end on a later day name the days: "Fri 5 PM – Mon 10 AM".
+ */
 export function formatEventTime(start, end) {
   if (!start || start.allDay) return "";
   const a = timeParts(start.date);
   if (!end || end.allDay || end.date <= start.date) return `${a.clock} ${a.period}`;
   const b = timeParts(end.date);
+  if (dayFormat.format(start.date) !== dayFormat.format(end.date)) {
+    return `${weekdayShort.format(start.date)} ${a.clock} ${a.period} – ${weekdayShort.format(end.date)} ${b.clock} ${b.period}`;
+  }
   return a.period === b.period
     ? `${a.clock}–${b.clock} ${b.period}`
     : `${a.clock} ${a.period}–${b.clock} ${b.period}`;
