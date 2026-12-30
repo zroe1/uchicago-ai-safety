@@ -347,7 +347,7 @@ export default function LossLandscape({
 
     const inReach = (e) => {
       const r = host.getBoundingClientRect();
-      return (e.clientY - r.top) / r.height <= REACH;
+      return (e.clientY - r.top) / r.height <= (window.innerWidth > 700 ? 0.88 : REACH);
     };
     const onPointerMove = (e) => host.classList.toggle(styles.outOfReach, !inReach(e));
     const onClick = (e) => {
