@@ -127,8 +127,8 @@
 }
 
 .actionButton:hover {
-  background-color: var(--maroon);
-  color: var(--paper);
+  background-color: var(--maroon-fill);
+  color: #fff;
 }
 
 .applyMessage {

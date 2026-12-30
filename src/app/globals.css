@@ -7,6 +7,8 @@
   --ink: #1a1815;
   --ink-rgb: 26, 24, 21;
   --muted: #56524b;
+  /* Solid maroon for filled blocks under white text; same in both themes. */
+  --maroon-fill: #800000;
   --faint: #8d8779;
   --hairline: #ddd8cf;
   --hairline-dark: #ddd8cf;

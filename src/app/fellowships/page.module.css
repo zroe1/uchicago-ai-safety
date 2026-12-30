@@ -69,6 +69,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  align-self: start; /* hover area ends with the content */
   background: transparent;
 }
 
@@ -86,8 +87,7 @@
   font-weight: var(--text-weight);
   line-height: var(--lh-body);
   color: var(--muted);
-  margin: 0 0 1.5rem;
-  flex: 1;
+  margin: 0 0 1.25rem;
   transition: color 0.2s ease;
 }
 
@@ -100,7 +100,7 @@
 .comingSoon {
   font-family: var(--sans);
   font-size: var(--fs-body);
-  color: var(--faint);
+  color: var(--muted);
 }
 
 .applyButton {
@@ -121,8 +121,8 @@
 }
 
 .applyButton:hover {
-  background-color: var(--maroon);
-  color: var(--paper);
+  background-color: var(--maroon-fill);
+  color: #fff;
 }
 
 .applyMessage {

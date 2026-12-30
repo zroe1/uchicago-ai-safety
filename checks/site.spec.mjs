@@ -1,0 +1,358 @@
+// Site coverage checks. Every test runs in four projects (see playwright.config.mjs):
+// desktop-light, desktop-dark, phone-light, phone-dark.
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+// ---- Pages: every src/app/**/page.js becomes a route ----------------------
+const appDir = path.join(process.cwd(), "src", "app");
+function findRoutes(dir, base = "") {
+  const routes = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory() && !entry.name.startsWith("_") && !entry.name.startsWith("[")) {
+      routes.push(...findRoutes(path.join(dir, entry.name), `${base}/${entry.name}`));
+    } else if (entry.name === "page.js") {
+      routes.push(base || "/");
+    }
+  }
+  return routes;
+}
+const ROUTES = findRoutes(appDir).sort();
+
+// Thresholds
+const MIN_FONT_PX = 14; // nothing smaller than this anywhere
+const MIN_CONTRAST = 4.5; // WCAG AA, normal text
+const MIN_CONTRAST_LARGE = 3; // WCAG AA, large text (>= 24px, or >= 18.66px bold)
+const MIN_TAP_PX = 24; // WCAG 2.2 AA target size, for nav controls on phones
+
+// ---- Helpers ----------------------------------------------------------------
+
+/** Load a page, collect console/page errors, wait for fonts and lazy images. */
+async function open(page, route) {
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+  page.on("console", (msg) => {
+    if (msg.type() !== "error") return;
+    // Ignore failed loads of third-party resources (calendar, embeds, analytics);
+    // those depend on the network, not on the site.
+    const src = msg.location()?.url ?? "";
+    if (/Failed to load resource/.test(msg.text()) && src && !/^https?:\/\/localhost[:/]/.test(src)) return;
+    errors.push(`console: ${msg.text()}`);
+  });
+  const response = await page.goto(route, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  // Scroll through the page so lazy images load, then back to the top.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState("networkidle").catch(() => {});
+  // Let entrance animations/transitions finish so opacity is final.
+  await page.waitForTimeout(800);
+  return { response, errors };
+}
+
+/** Runs in the browser: per visible text element, font size and contrast. */
+function auditText() {
+  function parse(c) {
+    let m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) {
+      const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    }
+    m = c.match(/^color\(srgb ([^)]+)\)$/);
+    if (m) {
+      const p = m[1].split(/[\s/]+/).filter(Boolean).map(Number);
+      return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 };
+    }
+    return null; // other color spaces: skip rather than guess
+  }
+  const over = (top, bottom) => ({
+    r: top.r * top.a + bottom.r * (1 - top.a),
+    g: top.g * top.a + bottom.g * (1 - top.a),
+    b: top.b * top.a + bottom.b * (1 - top.a),
+    a: 1,
+  });
+  const lum = ({ r, g, b }) => {
+    const f = (v) => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const ratio = (a, b) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
+  // Effective background behind an element; null if it sits on an image/gradient.
+  function background(el) {
+    const layers = [];
+    for (let n = el; n; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.backgroundImage !== "none") return null;
+      const c = parse(s.backgroundColor);
+      if (c && c.a > 0) {
+        layers.push(c);
+        if (c.a >= 1) break;
+      }
+    }
+    let bg = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = layers.length - 1; i >= 0; i--) bg = over(layers[i], bg);
+    return bg;
+  }
+
+  const seen = new Set();
+  const results = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const el = node.parentElement;
+    if (!el || seen.has(el) || !node.textContent.trim()) continue;
+    seen.add(el);
+    if (el.closest("script, style, noscript, svg, canvas")) continue;
+    const s = getComputedStyle(el);
+    if (s.visibility === "hidden" || s.display === "none") continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 1 || rect.height <= 1) continue; // visually-hidden, collapsed
+    let opacity = 1;
+    for (let n = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+    if (opacity < 0.05) continue; // not shown (closed menus etc.)
+
+    const size = parseFloat(s.fontSize);
+    const bold = Number(s.fontWeight) >= 700;
+    const large = size >= 24 || (bold && size >= 18.66);
+    const text = node.textContent.trim().slice(0, 60);
+    const where = `${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.split(/\s+/)[0] : ""}`;
+
+    const fg = parse(s.color);
+    const bg = background(el);
+    let contrast = null;
+    if (fg && bg) contrast = ratio(over({ ...fg, a: fg.a * opacity }, bg), bg);
+    results.push({ text, where, size, large, contrast });
+  }
+  return results;
+}
+
+// ---- Per-page checks ---------------------------------------------------------
+
+for (const route of ROUTES) {
+  test.describe(`page ${route}`, () => {
+    test("loads without errors", async ({ page }) => {
+      const { response, errors } = await open(page, route);
+      expect(response?.status(), "HTTP status").toBeLessThan(400);
+      expect(errors, "console / runtime errors").toEqual([]);
+    });
+
+    test("no horizontal overflow", async ({ page }) => {
+      await open(page, route);
+      const { viewport, widest } = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        let widest = null;
+        for (const el of document.body.querySelectorAll("*")) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.right <= vw + 1) continue;
+          // Ignore things clipped by an ancestor with overflow hidden/clip.
+          let clipped = false;
+          for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+            const o = getComputedStyle(n).overflowX;
+            if (o === "hidden" || o === "clip" || o === "auto" || o === "scroll") {
+              clipped = true;
+              break;
+            }
+          }
+          if (!clipped && (!widest || r.right > widest.right)) {
+            widest = { right: Math.round(r.right), tag: el.tagName, cls: String(el.className).slice(0, 60) };
+          }
+        }
+        return { viewport: vw, widest };
+      });
+      expect(widest, `element sticks out past the ${viewport}px viewport`).toBeNull();
+      const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scroll, "page scroll width").toBeLessThanOrEqual(viewport + 1);
+    });
+
+    test(`text is at least ${MIN_FONT_PX}px and meets contrast`, async ({ page }) => {
+      await open(page, route);
+      const items = await page.evaluate(auditText);
+      expect(items.length, "found text to audit").toBeGreaterThan(0);
+
+      const tooSmall = items.filter((i) => i.size < MIN_FONT_PX).map((i) => `${i.size}px ${i.where}: "${i.text}"`);
+      expect(tooSmall, `text under ${MIN_FONT_PX}px`).toEqual([]);
+
+      const lowContrast = items
+        .filter((i) => i.contrast !== null && i.contrast < (i.large ? MIN_CONTRAST_LARGE : MIN_CONTRAST))
+        .map((i) => `${i.contrast.toFixed(2)}:1 ${i.where}: "${i.text}"`);
+      expect(lowContrast, "text below WCAG AA contrast").toEqual([]);
+    });
+
+    test("images load and have alt text", async ({ page }) => {
+      await open(page, route);
+      const problems = await page.evaluate(async () => {
+        const imgs = [...document.images].filter(
+          (img) => new URL(img.currentSrc || img.src, location.href).origin === location.origin
+        );
+        // Lazy and hidden (e.g. dark-mode-only) images may not have been fetched yet.
+        await Promise.all(
+          imgs.map((img) => {
+            img.loading = "eager";
+            return img.decode().catch(() => {});
+          })
+        );
+        return imgs.flatMap((img) => {
+            const out = [];
+            const name = img.getAttribute("src");
+            if (!img.complete || img.naturalWidth === 0) out.push(`broken: ${name}`);
+            if (!img.hasAttribute("alt")) out.push(`no alt attribute: ${name}`);
+          return out;
+        });
+      });
+      expect(problems).toEqual([]);
+    });
+
+    test("theme matches the system setting", async ({ page }, info) => {
+      await open(page, route);
+      const wantDark = info.project.name.endsWith("dark");
+      const { theme, bgLum, fgLum } = await page.evaluate(() => {
+        const toLum = (c) => {
+          const [r, g, b] = c.match(/[\d.]+/g).map(Number);
+          return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        };
+        const s = getComputedStyle(document.body);
+        return { theme: document.documentElement.dataset.theme, bgLum: toLum(s.backgroundColor), fgLum: toLum(s.color) };
+      });
+      expect(theme).toBe(wantDark ? "dark" : "light");
+      if (wantDark) {
+        expect(bgLum, "dark background").toBeLessThan(0.2);
+        expect(fgLum, "light text").toBeGreaterThan(0.7);
+      } else {
+        expect(bgLum, "light background").toBeGreaterThan(0.8);
+        expect(fgLum, "dark text").toBeLessThan(0.3);
+      }
+    });
+
+    if (route !== "/") {
+      test("header logo sits inside the header (no line through it)", async ({ page }) => {
+        await open(page, route);
+        const header = page.locator("header").first();
+        const logo = header.locator("img").locator("visible=true").first();
+        await expect(logo).toBeVisible();
+        const h = await header.boundingBox();
+        const l = await logo.boundingBox();
+        expect(l.y, "logo top").toBeGreaterThanOrEqual(h.y);
+        expect(l.y + l.height, "logo bottom").toBeLessThanOrEqual(h.y + h.height);
+      });
+    }
+  });
+}
+
+// ---- Site-wide checks ----------------------------------------------------------
+
+test("hover styles only on clickable things", async ({ page }, info) => {
+  test.skip(info.project.name.startsWith("phone"), "hover is a pointer-device concern");
+  const problems = [];
+  for (const route of ROUTES) {
+    await open(page, route);
+    const found = await page.evaluate(() => {
+      const interactive = "a[href], button, label, summary, select, input, textarea, [role=button], [tabindex]";
+      const out = [];
+      const rules = [];
+      const collect = (list) => {
+        for (const r of list) {
+          if (r.selectorText) rules.push(r.selectorText);
+          else if (r.cssRules) collect(r.cssRules); // @media, @supports
+        }
+      };
+      for (const sheet of document.styleSheets) {
+        try {
+          collect(sheet.cssRules);
+        } catch {
+          /* cross-origin sheet */
+        }
+      }
+      for (const selectorText of rules) {
+        for (const sel of selectorText.split(/,(?![^(]*\))/)) {
+          const i = sel.indexOf(":hover");
+          if (i < 0) continue;
+          const target = sel.slice(0, i).trim();
+          if (!target) continue;
+          let els;
+          try {
+            els = document.querySelectorAll(target);
+          } catch {
+            continue;
+          }
+          for (const el of els) {
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            if (el.matches(interactive) || el.closest(interactive) || el.querySelector(interactive)) continue;
+            out.push(`${sel.trim()} → <${el.tagName.toLowerCase()} class="${String(el.className).slice(0, 50)}">`);
+          }
+        }
+      }
+      return [...new Set(out)];
+    });
+    problems.push(...found.map((f) => `${route}: ${f}`));
+  }
+  expect(problems, "elements with hover styles but nothing to click").toEqual([]);
+});
+
+test("internal links resolve", async ({ page, request }, info) => {
+  test.skip(info.project.name !== "desktop-light", "only needs to run once");
+  const links = new Map();
+  for (const route of ROUTES) {
+    await page.goto(route, { waitUntil: "load" });
+    const hrefs = await page.$$eval("a[href]", (as) =>
+      as.map((a) => a.getAttribute("href")).filter((h) => h.startsWith("/") && !h.startsWith("//"))
+    );
+    for (const h of hrefs) if (!links.has(h.split("#")[0])) links.set(h.split("#")[0], route);
+  }
+  const broken = [];
+  for (const [href, from] of links) {
+    const res = await request.get(href);
+    if (res.status() >= 400) broken.push(`${href} (linked from ${from}) → ${res.status()}`);
+  }
+  expect(broken).toEqual([]);
+});
+
+test("theme toggle switches and remembers the theme", async ({ page }, info) => {
+  // The toggle lives in the phone menu; desktop follows the system setting.
+  test.skip(!info.project.name.startsWith("phone"), "toggle is only in the phone menu");
+  await open(page, "/");
+  const before = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.getByRole("button", { name: "Toggle menu" }).click();
+  await page.getByRole("switch", { name: "Toggle dark mode" }).or(page.getByRole("button", { name: "Toggle dark mode" })).first().click();
+  const after = await page.evaluate(() => document.documentElement.dataset.theme);
+  expect(after).not.toBe(before);
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
+});
+
+test("navigation works for this screen size", async ({ page }, info) => {
+  await open(page, "/about-us");
+  const menuButton = page.getByRole("button", { name: "Toggle menu" });
+  if (info.project.name.startsWith("phone")) {
+    await expect(menuButton).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeHidden();
+    await menuButton.click();
+    const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+    await expect(nav).toBeVisible();
+    const targets = nav.locator("a, button");
+    const count = await targets.count();
+    expect(count).toBeGreaterThan(3);
+    const small = [];
+    for (let i = 0; i < count; i++) {
+      const t = targets.nth(i);
+      if (!(await t.isVisible())) continue;
+      const box = await t.boundingBox();
+      if (box.height < MIN_TAP_PX) small.push(`"${(await t.innerText()).trim()}" is ${Math.round(box.height)}px tall`);
+    }
+    expect(small, `menu items under ${MIN_TAP_PX}px tall`).toEqual([]);
+  } else {
+    await expect(menuButton).toBeHidden();
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  }
+});

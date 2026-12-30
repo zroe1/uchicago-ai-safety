@@ -193,13 +193,6 @@ export default async function Home() {
       </section>
 
       <section className={styles.programs} id="programs">
-        <Image
-          src="/watermark.png"
-          alt=""
-          width={561}
-          height={561}
-          className={styles.watermark}
-        />
         <h2 className={styles.programsTitle}>
           We help UChicago students gain the 
           skills needed to make AI go well

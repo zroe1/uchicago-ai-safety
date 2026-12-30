@@ -162,7 +162,7 @@
 /* The one solid block on the page: the thing to act on. */
 .heroCtaPrimary {
   padding: 0.7rem 1.35rem;
-  background: var(--maroon);
+  background: var(--maroon-fill);
   color: #fff;
   text-decoration: none;
 }
@@ -282,10 +282,6 @@
 }
 
 /* The background mark is internal-facing only (guide 04). */
-.watermark {
-  display: none;
-}
-
 /* --- Events --- */
 .eventList {
   margin-top: 2rem;
@@ -377,7 +373,7 @@
 
 /* --- Get involved: white on solid maroon --- */
 .involvement {
-  background: var(--maroon);
+  background: var(--maroon-fill);
   overflow: hidden;
 }
 
