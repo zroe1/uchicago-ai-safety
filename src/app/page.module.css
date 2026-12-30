@@ -200,7 +200,6 @@
   border-top: 1px solid var(--hairline);
 }
 
-.riskGrid,
 .programStrip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -208,13 +207,11 @@
   margin-top: 2.5rem;
 }
 
-.riskItem,
 .programCard {
   border-top: 1.5px solid var(--ink);
   padding-top: 1rem;
 }
 
-.riskItem h3,
 .programCard h3 {
   margin: 0;
   font-family: var(--sans);
@@ -224,10 +221,39 @@
   line-height: 1.3;
 }
 
-.riskItem p,
 .programCard p {
   margin: 0.5rem 0 0;
   font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+/* Risks read like a printed index: one per row, Garamond title on the
+ * left, explanation on the right, hairlines between rows. */
+.riskGrid {
+  margin-top: 2.5rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.riskItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.5rem 3rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.riskItem h3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+}
+
+.riskItem p {
+  max-width: 36em;
+  margin: 0;
+  font-size: var(--fs-lede);
   line-height: var(--lh-body);
   color: var(--muted);
 }
@@ -414,7 +440,6 @@
 
 /* --- Responsive --- */
 @media screen and (max-width: 1000px) {
-  .riskGrid,
   .programStrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -422,7 +447,10 @@
 }
 
 @media screen and (max-width: 640px) {
-  .riskGrid,
+  .riskItem {
+    grid-template-columns: 1fr;
+  }
+
   .programStrip {
     grid-template-columns: 1fr;
   }
