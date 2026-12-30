@@ -90,7 +90,7 @@
 
 .eventDate {
   font-family: var(--sans);
-  font-size: 0.82rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: var(--ink);
   margin: 0.3rem 0 0;
@@ -136,7 +136,7 @@
 
 .eventLocation {
   font-family: var(--sans);
-  font-size: 0.82rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--ink);
   margin: 0.4rem 0 0;
@@ -186,7 +186,7 @@
   display: inline-block;
   margin-top: 0.9rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--maroon);
   text-decoration: none;

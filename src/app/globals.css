@@ -38,8 +38,8 @@
   --fs-item: 1.0625rem;                         /* 17px     Roboto Medium item titles */
   --fs-lede: 1.125rem;                          /* 18px */
   --fs-body: 1rem;                              /* 16px */
-  --fs-small: 0.875rem;                         /* 14px */
-  --fs-label: 0.75rem;                          /* 12px caps labels */
+  --fs-small: 1rem;                             /* 16px: nothing below body size */
+  --fs-label: 1rem;                             /* 16px caps labels: never below body size */
   --lh-tight: 1.02;
   --lh-body: 1.6;
 }

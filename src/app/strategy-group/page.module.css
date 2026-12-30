@@ -136,7 +136,7 @@
 
 .noContent {
   font-family: var(--sans);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   font-style: italic;
   color: var(--faint);

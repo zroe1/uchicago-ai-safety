@@ -126,7 +126,7 @@
 
 .optionalTag {
   font-family: var(--sans);
-  font-size: 0.62rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -139,7 +139,7 @@
 
 .timeFrame {
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   font-style: italic;
   color: var(--maroon);
@@ -157,7 +157,7 @@
 
 .noReadings {
   font-family: var(--sans);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   font-style: italic;
   color: var(--maroon);

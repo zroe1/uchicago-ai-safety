@@ -90,7 +90,7 @@
 
 .text {
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   line-height: 1.75;
   color: var(--muted);
@@ -101,7 +101,7 @@
   display: inline-block;
   margin-top: 1.8rem;
   font-family: var(--sans);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--maroon);
   text-decoration: none;

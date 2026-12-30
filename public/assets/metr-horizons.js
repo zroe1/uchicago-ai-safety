@@ -14,30 +14,30 @@ function duration(m) {
 }
 const template = `
 <style>
-:host{display:block; color:var(--ink,#1a1815);--red:#800000;--muted:var(--muted,#56524b);font:300 15px/1.5 var(--sans,Roboto,sans-serif);background:transparent;container-type:inline-size}
+:host{display:block;--c-ink:var(--ink,#1a1815);--c-muted:var(--muted,#56524b);--c-grid:var(--hairline,#ddd8cf);--c-axis:var(--faint,#8d8779);--c-paper:var(--paper,#fbfaf8);--red:var(--maroon,#800000);color:var(--c-ink);font:300 15px/1.5 var(--sans,Roboto,sans-serif);background:transparent;container-type:inline-size}
 *{box-sizing:border-box}figure,p{margin:0}a{color:inherit;text-underline-offset:3px}
 header,.controls,.bottom,.legend,.group,.reading{display:flex;align-items:center;flex-wrap:wrap}
 header,.bottom,.reading{justify-content:space-between;gap:12px}
 h3{font:500 clamp(24px,2.2cqw,30px)/1.1 var(--serif,'EB Garamond',serif);letter-spacing:-.02em;margin:0}
-.controls{gap:14px}.group{gap:0;border:1px solid #c7c2be}
+.controls{gap:14px}.group{gap:0;border:1px solid var(--c-axis)}
 button,select{border:0;border-radius:0;background:transparent;color:var(--ink,#1a1815);cursor:pointer;font:inherit;font-size:15px;padding:8px 13px;min-height:36px}
 button:hover,select:hover{background:var(--fog,#f0f0ec)}
 button[aria-pressed=true]{background:var(--red);color:white}
-select{border:1px solid #c7c2be;max-width:100%;padding:5px 8px}
+select{border:1px solid var(--c-axis);max-width:100%;padding:5px 8px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.intro{margin:10px 0 19px;max-width:72ch;color:#000;font-size:clamp(17px,1.55cqw,20px)}
-.legend{gap:8px 21px;font-size:16px;color:#000}
-.plot{position:relative;max-width:100%}.tip{position:absolute;background:white;color:#000;border:1px solid #cfc6c4;border-top:3px solid var(--red);padding:13px 15px;width:min(325px,98%);pointer-events:none;font-size:15px;box-shadow:0 5px 14px #3014000c}
+.intro{margin:10px 0 19px;max-width:72ch;color:var(--c-muted);font-size:clamp(17px,1.55cqw,20px)}
+.legend{gap:8px 21px;font-size:16px;color:var(--c-ink)}
+.plot{position:relative;max-width:100%}.tip{position:absolute;background:var(--c-paper);color:var(--c-ink);border:1px solid var(--c-grid);border-top:3px solid var(--red);padding:13px 15px;width:min(325px,98%);pointer-events:none;font-size:15px;box-shadow:0 5px 14px #3014000c}
 .tip strong{font-size:18px}.date{font-size:14px;color:var(--muted);margin-top:2px}
 .value{font:500 22px var(--sans,Roboto,sans-serif);color:var(--ink,#1a1815);white-space:nowrap}
 .lens{width:110px;height:59px;background:transparent;flex-shrink:0}
 .warning{color:var(--red);font-size:13px;margin-top:5px}
-.bottom{margin-top:8px;border-bottom:1px solid #ddd8d5;padding-bottom:15px}
-.hint{font-size:15px;color:#000}
-figcaption{margin-top:12px;color:#000;font-size:15px;line-height:1.5}
+.bottom{margin-top:8px;border-bottom:1px solid var(--c-grid);padding-bottom:15px}
+.hint{font-size:15px;color:var(--c-muted)}
+figcaption{margin-top:12px;color:var(--c-muted);font-size:15px;line-height:1.5}
 details{margin-top:8px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:fit-content}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
-th,td{padding:7px 12px 7px 0;border-bottom:1px solid #eee;white-space:nowrap}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--c-grid);white-space:nowrap}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @container(max-width:640px){.controls{gap:8px}button{padding:7px 10px}.legend{font-size:12px;gap:12px}.intro{margin-bottom:12px}.bottom{gap:8px}.bottom select{width:100%}.tip{padding:9px 11px}.tip strong{font-size:15px}.reading{margin:4px 0}.value{font-size:20px}.lens{height:45px;width:92px}.hint{font-size:13px}}
 </style>
@@ -75,9 +75,9 @@ class MetrHorizons extends HTMLElement {
   let rate=50, dots=[], pinned=false, active=null, W,H, x,y, bottom,left,right,top;
   const key=()=> 'p'+rate, val=d=>d[key()+'_min'];
   const ci=(d,k)=>duration(d[k+'_low_min'])+' – '+duration(d[k+'_high_min']);
-  const red='#800000',gray='#1a1815';
-  const line=(x1,y1,x2,y2,stroke,dash='')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${stroke}" stroke-dasharray="${dash||'none'}"/>`;
-  const text=(x,y,t,a='start',c=gray,size=15)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${size}">${t}</text>`;
+  const red='var(--red)',gray='var(--c-ink)';
+  const line=(x1,y1,x2,y2,stroke,dash='')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" style="stroke:${stroke}" stroke-dasharray="${dash||'none'}"/>`;
+  const text=(x,y,t,a='start',c=gray,size=15)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}" font-size="${size}">${t}</text>`;
   $('tbody').innerHTML=data.map(d=>`<tr><td>${d.model}</td><td>${labelDate(d)}</td>${['p50','p80'].map(k=>`<td>${duration(d[k+'_min'])} (${ci(d,k)})</td>`).join('')}<td>${d.suite}</td></tr>`).join('');
   function draw(){
    W=Math.round(plot.clientWidth); if(W<100)return;
@@ -109,10 +109,10 @@ class MetrHorizons extends HTMLElement {
    for(const v of yt.slice().reverse()){
     if(v<low||v>high||y(v)-prev<33)continue;
     const yy=y(v);prev=yy;
-    s+=line(left,yy,right,yy,v===960?'#800000':'#e8e5e3',v===960?'4 4':'');
+    s+=line(left,yy,right,yy,v===960?'var(--red)':'var(--c-grid)',v===960?'4 4':'');
     s+=text(left-10,yy+4,v===0?'0':duration(v).replace(/(\d+) hr 30 min/,'$1.5 hr'),'end',gray,small?13:15);
    }
-   s+=line(left,top,left,bottom,'#756f69')+line(left,bottom,right,bottom,'#756f69');
+   s+=line(left,top,left,bottom,'var(--c-axis)')+line(left,bottom,right,bottom,'var(--c-axis)');
    const ticks=[];
    if(start===2026||start===2025){
     for(let m=0;m<=(2026-start)*12+3;m+=start===2026?1:small?6:3){
@@ -120,16 +120,16 @@ class MetrHorizons extends HTMLElement {
     }
    }else for(let yr=2026;yr>=start;yr-=small&&start===2019?2:1)ticks.push([Date.UTC(yr,0,1),yr]);
    for(const [t,l] of ticks)s+=line(x(t),bottom,x(t),bottom+5,gray)+text(x(t),bottom+22,l,'middle',gray,small?13:15);
-   s+=text((left+right)/2,H-8,start===2026?'Model release date · 2026':'Model release date','middle','#413c39',15);
-   s+=`<polyline points="${dots.filter(p=>p.best).map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="${red}" stroke-width="2" stroke-linejoin="round"/>`;
+   s+=text((left+right)/2,H-8,start===2026?'Model release date · 2026':'Model release date','middle','var(--c-muted)',15);
+   s+=`<polyline points="${dots.filter(p=>p.best).map(p=>p.x+','+p.y).join(' ')}" fill="none" style="stroke:${red}" stroke-width="2" stroke-linejoin="round"/>`;
    for(const p of dots){
-    s+=`<circle data-id="${p.d.id}" cx="${p.x}" cy="${p.y}" r="${small?4.1:5.2}" fill="${p.best?red:'white'}" stroke="${p.best?'white':red}" stroke-width="1.6"/>`;
+    s+=`<circle data-id="${p.d.id}" cx="${p.x}" cy="${p.y}" r="${small?4.1:5.2}" style="fill:${p.best?red:'var(--c-paper)'};stroke:${p.best?'var(--c-paper)':red}" stroke-width="1.6"/>`;
    }
    if(!small&&log&&start===2019){
     for(const [id,name] of [['gpt2','GPT-2'],['gpt_3_5_turbo_instruct','GPT-3.5'],['gpt_4','GPT-4'],['o3_inspect','o3'],['claude_mythos_preview_early_inspect','Mythos Preview (early)']]){
      const p=dots.find(z=>z.d.id===id);
      const last=p===dots.at(-1);if(last&&rate===80&&W<825)continue;
-     s+=text(last?p.x-12:p.x-4,last?p.y-9:p.y-15,name,last?'end':id==='gpt2'?'start':'end','#392321',15);
+     s+=text(last?p.x-12:p.x-4,last?p.y-9:p.y-15,name,last?'end':id==='gpt2'?'start':'end','var(--c-ink)',15);
     }
    }
    graph.innerHTML=s+'<g class="focus" pointer-events="none"></g>';
@@ -145,14 +145,14 @@ class MetrHorizons extends HTMLElement {
    const v=val(d),k=key();
    const warn=v>960?'Unreliable above 16 hr':d[k+'_high_min']>960?'Interval extends beyond 16 hr':'';
    const lo=Math.min(bottom,y(d[k+'_low_min'])),hi=Math.max(top,y(d[k+'_high_min']));
-   $('.focus').innerHTML=line(left,p.y,p.x,p.y,'#8d8779','3 4')+line(p.x,p.y,p.x,bottom,'#8d8779','3 4')+
+   $('.focus').innerHTML=line(left,p.y,p.x,p.y,'var(--c-axis)','3 4')+line(p.x,p.y,p.x,bottom,'var(--c-axis)','3 4')+
     line(p.x,lo,p.x,hi,red)+line(p.x-4,lo,p.x+4,lo,red)+line(p.x-4,hi,p.x+4,hi,red)+
-    `<circle cx="${p.x}" cy="${p.y}" r="14" fill="none"/><circle cx="${p.x}" cy="${p.y}" r="8" fill="${red}" stroke="white" stroke-width="2"/>`;
+    `<circle cx="${p.x}" cy="${p.y}" r="14" fill="none"/><circle cx="${p.x}" cy="${p.y}" r="8" style="fill:${red};stroke:var(--c-paper)" stroke-width="2"/>`;
    const z=3, xx=q=>55+z*(q.x-p.x), yy=q=>30+z*(q.y-p.y);
-   const lens=`<svg class="lens" viewBox="0 0 110 60" aria-hidden="true">${line(55,0,55,60,'#ddd8cf')+line(0,30,110,30,'#ddd8cf')}
-    <polyline points="${dots.filter(q=>q.best).map(q=>xx(q)+','+yy(q)).join(' ')}" fill="none" stroke="#8d8779" stroke-width="1.4"/>
-    ${dots.filter(q=>q!==p).map(q=>`<circle cx="${xx(q)}" cy="${yy(q)}" r="3.6" fill="${q.best?red:'white'}" stroke="${red}"/>`).join('')}
-    <circle cx="55" cy="30" r="6" fill="${red}" stroke="white" stroke-width="1.5"/>${text(5,13,'3×','start',red,11)}</svg>`;
+   const lens=`<svg class="lens" viewBox="0 0 110 60" aria-hidden="true">${line(55,0,55,60,'var(--c-grid)')+line(0,30,110,30,'var(--c-grid)')}
+    <polyline points="${dots.filter(q=>q.best).map(q=>xx(q)+','+yy(q)).join(' ')}" fill="none" style="stroke:var(--c-axis)" stroke-width="1.4"/>
+    ${dots.filter(q=>q!==p).map(q=>`<circle cx="${xx(q)}" cy="${yy(q)}" r="3.6" style="fill:${q.best?red:'var(--c-paper)'};stroke:${red}"/>`).join('')}
+    <circle cx="55" cy="30" r="6" style="fill:${red};stroke:var(--c-paper)" stroke-width="1.5"/>${text(5,13,'3×','start',red,11)}</svg>`;
    tip.innerHTML=`<strong>${d.model}</strong><div class="date">${labelDate(d)} · TH ${d.suite}${pinned?' · Pinned':''}</div>
     <div class="reading"><div><div class="value">${duration(v)}</div>${rate}% success</div>${lens}</div>
     95% CI &nbsp; ${ci(d,k)}${warn?'<div class="warning">'+warn+'</div>':''}`;

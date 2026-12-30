@@ -115,7 +115,7 @@
 
 .comingSoonLink {
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: var(--faint);
   text-decoration: none;

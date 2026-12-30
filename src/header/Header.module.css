@@ -92,7 +92,7 @@
 
 .navLink {
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: #000;
   text-decoration: none;
@@ -127,7 +127,7 @@
 
 .ctaLink {
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--maroon);
   text-decoration: none;
@@ -171,7 +171,7 @@
   display: block;
   padding: 0.7rem 1.1rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: var(--muted);
   text-decoration: none;
@@ -269,7 +269,7 @@
   display: block;
   padding: 0.4rem 0;
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   color: var(--muted);
   text-decoration: none;
 }

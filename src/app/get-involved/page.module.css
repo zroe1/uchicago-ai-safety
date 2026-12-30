@@ -59,7 +59,7 @@
 
 .sectionText {
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   line-height: 1.8;
   color: var(--muted);
@@ -74,7 +74,7 @@
 
 .bulletList li {
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   line-height: 1.8;
   color: var(--muted);
@@ -113,7 +113,7 @@
   min-height: 2.5rem;
   margin-top: 0.4rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--maroon);
   background: transparent;
@@ -133,7 +133,7 @@
 
 .applyMessage {
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   color: var(--muted);
   line-height: 1.65;
