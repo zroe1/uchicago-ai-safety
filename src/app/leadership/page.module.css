@@ -99,7 +99,7 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: 500;
-  color: var(--muted); /* names: gray */
+  color: var(--ink); /* card names: ink */
   margin: 0 0 6px;
 }
 
@@ -110,6 +110,12 @@
   font-weight: 400;
   color: var(--ink); /* roles: ink. Maroon is only for links. */
   margin: 0;
+}
+
+/* In cards the name leads, so the role steps back. In the team lists the
+   role is the heading (ink) and names are the entries (gray). */
+.simpleCard .simpleRole {
+  color: var(--muted);
 }
 
 .simpleEmail {
