@@ -336,6 +336,18 @@ test("navigation works for this screen size", async ({ page }, info) => {
   const menuButton = page.getByRole("button", { name: "Toggle menu" });
   if (info.project.name.startsWith("phone")) {
     await expect(menuButton).toBeVisible();
+    // The icon is three bars with no text, so check its contrast directly (WCAG non-text: 3:1).
+    const iconContrast = await menuButton.evaluate((btn) => {
+      const rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const lum = ([r, g, b]) => {
+        const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const bar = lum(rgb(getComputedStyle(btn.querySelector("span")).backgroundColor));
+      const page = lum(rgb(getComputedStyle(document.body).backgroundColor));
+      return (Math.max(bar, page) + 0.05) / (Math.min(bar, page) + 0.05);
+    });
+    expect(iconContrast, "menu icon contrast").toBeGreaterThanOrEqual(3);
     await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeHidden();
     await menuButton.click();
     const nav = page.getByRole("navigation", { name: "Mobile navigation" });

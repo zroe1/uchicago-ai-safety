@@ -204,7 +204,7 @@
   display: block;
   width: 24px;
   height: 2px;
-  background: #1a1815;
+  background: var(--ink);
   border-radius: 2px;
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
