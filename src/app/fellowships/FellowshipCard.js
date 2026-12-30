@@ -7,7 +7,7 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
   const [showMessage, setShowMessage] = useState(false);
 
   return (
-    <div className={styles.fellowshipCard}>
+    <div className={`${styles.fellowshipCard} ${syllabusHref ? styles.linked : ""}`}>
       <h2 className={styles.fellowshipName}>
         {syllabusHref?.startsWith("/") ? (
           <Link href={syllabusHref} className={styles.fellowshipNameLink}>
@@ -23,19 +23,6 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
       </h2>
       <p className={styles.fellowshipDescription}>{description}</p>
       <div className={styles.cardFooter}>
-        {syllabusHref?.startsWith("/") ? (
-          <Link href={syllabusHref} className={styles.syllabusLink}>
-            View syllabus <span aria-hidden="true">→</span>
-          </Link>
-        ) : syllabusHref ? (
-          <a href={syllabusHref} target="_blank" rel="noopener noreferrer" className={styles.syllabusLink}>
-            View syllabus <span aria-hidden="true">→</span>
-          </a>
-        ) : (
-          <Link href="/coming-soon" className={styles.comingSoonLink}>
-            {comingSoonText} <span aria-hidden="true">→</span>
-          </Link>
-        )}
         {applyHref ? (
           <a href={applyHref} target="_blank" rel="noopener noreferrer" className={styles.applyButton}>
             Apply
@@ -45,6 +32,7 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
             Apply
           </button>
         )}
+        {!syllabusHref && <span className={styles.comingSoon}>{comingSoonText}</span>}
       </div>
       {showMessage && (
         <p className={styles.applyMessage}>
