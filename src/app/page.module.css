@@ -109,25 +109,17 @@
   border-bottom: 1px solid var(--hairline);
 }
 
-/* Network art takes the right-hand side and stays lighter than the text. */
-.hero > .heroArt {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 62%;
-  max-width: none;
-  margin: 0;
-  pointer-events: none;
-  /* Thin the lines out toward the text instead of ending on a hard edge. */
-  mask-image: linear-gradient(90deg, transparent 0, #000 45%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%);
-}
-
 .hero > .heroInner {
   position: relative;
   z-index: 1;
   width: 100%;
+}
+
+/* The canvas is a direct child too; keep it out of the content column. */
+.hero > canvas,
+.involvement > canvas {
+  max-width: none;
+  margin: 0;
 }
 
 .heroLockup {
@@ -337,6 +329,12 @@
 /* --- Get involved: white on solid maroon --- */
 .involvement {
   background: var(--maroon);
+  overflow: hidden;
+}
+
+.involvement > :not(canvas) {
+  position: relative;
+  z-index: 1;
 }
 
 .involvement h2,
@@ -375,10 +373,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero > .heroArt {
-    width: 100%;
-    opacity: 0.3;
-  }
 }
 
 @media screen and (max-width: 640px) {

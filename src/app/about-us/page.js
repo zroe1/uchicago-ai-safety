@@ -10,8 +10,8 @@ const alumniOrgs = [
   { name: "Google DeepMind", src: "/DeepMind_new_logo.svg.png", href: "https://deepmind.google", invert: true },
   { name: "OpenAI", src: "/openai.png", href: "https://openai.com", invert: true },
   { name: "Redwood Research", src: "/redwood.png", href: "https://www.redwoodresearch.org", invert: true },
-  { name: "AI Futures Project", src: "/ai_futures_project_logo.jpg", href: "https://www.aifutures.org" },
-  { name: "Gray Swan", src: "/gray-swan-og-image.png", href: "https://www.grayswan.ai" },
+  { name: "AI Futures Project", src: "/ai_futures_project_logo.png", href: "https://www.aifutures.org", invertHue: true },
+  { name: "Gray Swan", src: "/gray-swan.png", href: "https://www.grayswan.ai", invert: true },
   { name: "Epoch AI", src: "/epoch.png", href: "https://epoch.ai", invert: true },
 ];
 
@@ -87,6 +87,7 @@ export default function AboutUs() {
                 alt={org.name}
                 width={160}
                 height={70}
+                className={org.invertHue ? "dark-invert-hue" : org.invert ? "dark-invert" : undefined}
                 style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
             </a>

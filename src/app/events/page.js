@@ -3,6 +3,7 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import EventsCalendar from "./EventsCalendar";
 import { GOOGLE_ADD_URL, ICAL_URL } from "./calendarConfig";
+import { parseIcsDateTime, formatEventDay, formatEventDetails } from "../ui/eventFormat";
 
 export const metadata = {
   title: "Events - AI Safety Group @ UChicago XLab",
@@ -16,7 +17,7 @@ function EventRow({ event }) {
       <p className={styles.eventDate}>{event.date}</p>
       <div className={styles.eventBody}>
         <h3 className={styles.eventName}>{event.name}</h3>
-        {event.location && <p className={styles.eventLocation}>{event.location}</p>}
+        {event.details && <p className={styles.eventLocation}>{event.details}</p>}
         {event.descriptionHtml ? (
           <div
             className={styles.eventDescription}
@@ -117,49 +118,6 @@ function decodeIcsText(value = "") {
     .trim();
 }
 
-function parseIcsDate(value) {
-  if (!value) return null;
-  const cleaned = value.replace(/^;[^:]*:/, "").replace(/^.*:/, "");
-  if (/^\d{8}T/.test(cleaned)) {
-    const match = cleaned.match(/^([0-9]{4})([0-9]{2})([0-9]{2})T([0-9]{2})([0-9]{2})([0-9]{2})?Z?$/);
-    if (!match) return null;
-    const [, year, month, day, hour, minute, second = "0"] = match;
-    const utc = cleaned.endsWith("Z");
-    return utc
-      ? new Date(Date.UTC(+year, +month - 1, +day, +hour, +minute, +second))
-      : new Date(+year, +month - 1, +day, +hour, +minute, +second);
-  }
-  const match = cleaned.match(/^([0-9]{4})([0-9]{2})([0-9]{2})$/);
-  return match ? new Date(+match[1], +match[2] - 1, +match[3]) : null;
-}
-
-function formatEventDate(start, end) {
-  if (!start) return "Date to be announced";
-  const startDate = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(start);
-  const allDay = start.getHours() === 0 && start.getMinutes() === 0;
-  if (allDay) {
-    if (end && end.getTime() > start.getTime()) {
-      const endDate = new Date(end.getTime() - 86400000);
-      if (endDate.toDateString() !== start.toDateString()) {
-        return `${startDate} – ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(endDate)}`;
-      }
-    }
-    return startDate;
-  }
-  const time = new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "long",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(start);
-  return time;
-}
-
 async function getNearestUpcomingEvent() {
   try {
     const response = await fetch(ICAL_URL, {
@@ -177,16 +135,19 @@ async function getNearestUpcomingEvent() {
       for (const line of lines) {
         const separator = line.indexOf(":");
         if (separator < 0) continue;
-        const key = line.slice(0, separator).split(";")[0];
+        const head = line.slice(0, separator);
+        const key = head.split(";")[0];
         fields[key] = line.slice(separator + 1);
+        // Keep TZID and other params for date fields.
+        if (key === "DTSTART" || key === "DTEND") fields[`${key}_RAW`] = line.slice(key.length + 1);
       }
 
       const title = decodeIcsText(fields.SUMMARY);
       const description = decodeIcsText(fields.DESCRIPTION);
       const location = decodeIcsText(fields.LOCATION);
-      const start = parseIcsDate(fields.DTSTART);
-      const end = parseIcsDate(fields.DTEND);
-      if (!title || !start || start.getTime() < now) continue;
+      const start = parseIcsDateTime(fields.DTSTART_RAW);
+      const end = parseIcsDateTime(fields.DTEND_RAW);
+      if (!title || !start || start.date.getTime() < now) continue;
 
       const excludedText = `${title} ${description}`.toLowerCase();
       if (
@@ -201,13 +162,13 @@ async function getNearestUpcomingEvent() {
         .replace(/<a\b([^>]*)>/gi, '<a$1 target="_blank" rel="noopener noreferrer">');
       events.push({
         name: title,
-        date: formatEventDate(start, end),
-        location,
+        date: formatEventDay(start, end),
+        details: formatEventDetails(start, end, location),
         description: description.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()
           || "Details for this event are available in the shared calendar.",
         descriptionHtml,
         href,
-        startMs: start.getTime(),
+        startMs: start.date.getTime(),
       });
     }
 

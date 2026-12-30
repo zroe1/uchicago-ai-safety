@@ -2,8 +2,9 @@ import styles from "./page.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import MetrHorizons from "./MetrHorizons";
-import NeuralBackground from "./ornaments/NeuralBackground";
+import LossLandscape from "./ornaments/LossLandscape";
 import { ICAL_URL } from "./events/calendarConfig";
+import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/eventFormat";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -67,40 +68,6 @@ function decodeIcsText(value = "") {
     .trim();
 }
 
-function parseIcsDate(value) {
-  if (!value) return null;
-  const cleaned = value.replace(/^;[^:]*:/, "").replace(/^.*:/, "");
-  if (/^\d{8}T/.test(cleaned)) {
-    const match = cleaned.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?Z?$/);
-    if (!match) return null;
-    const [, year, month, day, hour, minute, second = "0"] = match;
-    return cleaned.endsWith("Z")
-      ? new Date(Date.UTC(+year, +month - 1, +day, +hour, +minute, +second))
-      : new Date(+year, +month - 1, +day, +hour, +minute, +second);
-  }
-  const match = cleaned.match(/^(\d{4})(\d{2})(\d{2})$/);
-  return match ? new Date(+match[1], +match[2] - 1, +match[3]) : null;
-}
-
-function formatHomepageEventDate(start) {
-  if (!start) return "Date to be announced";
-  const allDay = start.getHours() === 0 && start.getMinutes() === 0;
-  if (allDay) {
-    return new Intl.DateTimeFormat("en-US", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-    }).format(start);
-  }
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(start);
-}
-
 async function getUpcomingEvents(limit = 3) {
   try {
     const response = await fetch(ICAL_URL, { next: { revalidate: 300 } });
@@ -116,15 +83,19 @@ async function getUpcomingEvents(limit = 3) {
       for (const line of lines) {
         const separator = line.indexOf(":");
         if (separator < 0) continue;
-        const key = line.slice(0, separator).split(";")[0];
+        const head = line.slice(0, separator);
+        const key = head.split(";")[0];
         fields[key] = line.slice(separator + 1);
+        // Keep TZID and other params for date fields.
+        if (key === "DTSTART" || key === "DTEND") fields[`${key}_RAW`] = line.slice(key.length + 1);
       }
 
       const name = decodeIcsText(fields.SUMMARY);
       const description = decodeIcsText(fields.DESCRIPTION);
       const location = decodeIcsText(fields.LOCATION);
-      const start = parseIcsDate(fields.DTSTART);
-      if (!name || !start || start.getTime() < now) continue;
+      const start = parseIcsDateTime(fields.DTSTART_RAW);
+      const end = parseIcsDateTime(fields.DTEND_RAW);
+      if (!name || !start || start.date.getTime() < now) continue;
 
       const excludedText = `${name} ${description}`.toLowerCase();
       if (
@@ -138,10 +109,10 @@ async function getUpcomingEvents(limit = 3) {
 
       events.push({
         name,
-        date: formatHomepageEventDate(start),
-        location,
+        day: formatEventDay(start, end),
+        details: formatEventDetails(start, end, location),
         href,
-        startMs: start.getTime(),
+        startMs: start.date.getTime(),
       });
     }
 
@@ -159,9 +130,7 @@ export default async function Home() {
   return (
     <>
       <section className={styles.hero} id="home">
-        <div className={styles.heroArt} aria-hidden="true">
-          <NeuralBackground transparent clearWidth={0} />
-        </div>
+        <LossLandscape />
         <div className={styles.heroInner}>
           <h1 className="visually-hidden">AI Safety Group @ UChicago XLab</h1>
           <Image
@@ -265,7 +234,8 @@ export default async function Home() {
                   <b aria-hidden="true"> ↗</b>
                 </span>
                 <small>
-                  {event.date}{event.location ? ` @ ${event.location}` : ""}
+                  <time>{event.day}</time>
+                  {event.details && <> · {event.details}</>}
                 </small>
               </Link>
             ))
@@ -325,13 +295,16 @@ export default async function Home() {
               alt="Partner AI safety organization"
               width={236}
               height={236}
-              className={styles.orgLogo}
+              className={`${styles.orgLogo} ${
+                n === 5 ? "dark-invert-hue" : n === 6 || n === 9 ? "" : "dark-invert"
+              }`}
             />
           ))}
         </div>
       </section>
 
       <section className={styles.involvement} id="get-involved">
+        <LossLandscape interactive={false} tone="maroon" fade="left" />
         <h2>
           Get involved and help 
           make AI go well.
