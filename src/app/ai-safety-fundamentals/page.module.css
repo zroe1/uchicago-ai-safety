@@ -127,13 +127,9 @@
 .optionalTag {
   font-family: var(--sans);
   font-size: var(--fs-body);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: var(--text-weight);
+  font-style: italic;
   color: var(--maroon);
-  border: 1px solid var(--hairline-dark);
-  border-radius: 0;
-  padding: 0.15rem 0.55rem;
   white-space: nowrap;
 }
 

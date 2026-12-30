@@ -359,7 +359,7 @@ export default function Fellowship() {
                         className={styles.readingLink}>
                         {reading.title}
                       </a>
-                      {reading.optional && <span className={styles.optionalTag}>Optional</span>}
+                      {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                       {reading.timeFrame && (
                         <span className={styles.timeFrame}>{reading.timeFrame}</span>
                       )}

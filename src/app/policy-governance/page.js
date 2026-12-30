@@ -693,7 +693,7 @@ export default function PolicyGovernance() {
                           {reading.timeFrame && (
                             <span className={styles.timeFrame}>{reading.timeFrame}</span>
                           )}
-                          {reading.optional && <span className={styles.optionalTag}>Optional</span>}
+                          {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                         </span>
                         <p className={styles.readingDescription}>{reading.description}</p>
                       </li>

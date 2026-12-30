@@ -161,7 +161,7 @@ export default function EconomicsOfTransformativeAI() {
                           className={styles.readingLink}>
                           {reading.title}
                         </a>
-                        {reading.optional && <span className={styles.optionalTag}>Optional</span>}
+                        {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                       </span>
                       <p className={styles.readingDescription}>{reading.description}</p>
                     </li>
