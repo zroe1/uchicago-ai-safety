@@ -98,8 +98,8 @@
   font-family: var(--sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  font-weight: 600;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--ink); /* names: ink */
   margin: 0 0 6px;
 }
 
@@ -108,7 +108,7 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: 400;
-  color: var(--maroon);
+  color: var(--muted); /* roles: gray. Maroon is only for links. */
   margin: 0;
 }
 
@@ -150,7 +150,7 @@
 }
 
 .teamName {
-  color: var(--muted);
+  color: var(--ink);
   margin: 0 0 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--hairline);
@@ -172,7 +172,7 @@
   font-family: var(--sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  color: var(--muted); font-weight: var(--text-weight); }
+  color: var(--ink); font-weight: var(--text-weight); }
 
 .teamColumn {
   display: flex;
