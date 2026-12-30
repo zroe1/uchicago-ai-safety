@@ -94,10 +94,6 @@
   transition: border-color 0.2s ease;
 }
 
-.simpleCard:hover {
-  border-color: var(--faint);
-}
-
 .simpleName {
   font-family: var(--sans);
   font-size: var(--fs-body);
@@ -151,10 +147,6 @@
   transition: border-color 0.2s ease;
   box-sizing: border-box;
   width: 100%;
-}
-
-.teamCard:hover {
-  border-color: var(--faint);
 }
 
 .teamName {

@@ -60,11 +60,6 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.areaCard:hover {
-  border-color: var(--maroon);
-  box-shadow: none;
-}
-
 .areaTitle {
   font-family: var(--serif);
   font-size: var(--fs-h3);
@@ -129,8 +124,6 @@
 }
 
 .paperCard:hover {
-  border-color: var(--maroon);
-  transform: translateY(-2px);
   box-shadow: none;
 }
 
@@ -244,6 +237,10 @@
 /* Thumbnails get a hairline frame; titles sit on paper below (guide 05). */
 .paperCard .paperImageWrapper {
   border: 1px solid var(--hairline);
+}
+
+.paperTitle {
+  transition: color 0.2s ease;
 }
 
 .paperCard:hover .paperTitle {
