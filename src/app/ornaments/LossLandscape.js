@@ -13,8 +13,8 @@ const LEVELS = 22; // number of contour levels
 // Region the intro ball's whole path must stay inside (fractions of w/h),
 // so it plays out on the right, clear of the hero text.
 const PATH_BOX = { x0: 0.5, x1: 0.98, y0: 0.2, y1: 0.5 };
-// Clicks below this fraction of the section height are ignored: the
-// canvas has faded out there (mask: 0.8 of a 105% canvas, minus slack).
+// Clicks below this fraction of the section height are ignored (the
+// landscape is kept clear of the bottom of the section).
 const REACH = 0.8 * 1.05 - 0.025 - 0.03;
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -130,13 +130,34 @@ function contourSegments(field, cols, rows, level) {
   return segs;
 }
 
+// Group segments into connected curves (segments sharing an endpoint).
+// Each curve is returned as a flat list of segment endpoints [a, b, a, b, …].
+function curves(segs) {
+  const parent = segs.map((_, n) => n);
+  const find = (n) => (parent[n] === n ? n : (parent[n] = find(parent[n])));
+  const byPoint = new Map();
+  segs.forEach((seg, n) => {
+    for (const [x, y] of seg) {
+      const key = `${Math.round(x * 100)},${Math.round(y * 100)}`;
+      if (byPoint.has(key)) parent[find(n)] = find(byPoint.get(key));
+      else byPoint.set(key, n);
+    }
+  });
+  const groups = new Map();
+  segs.forEach((seg, n) => {
+    const root = find(n);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(seg[0], seg[1]);
+  });
+  return groups.values();
+}
+
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 export default function LossLandscape({
   interactive = true,
   outcome = "random", // "random" | "stuck" (ball settles in a trap)
   tone = "paper", // "paper" | "maroon" (white lines on a maroon section)
-  fade = "down", // "down" | "left"
 }) {
   const canvasRef = useRef(null);
 
@@ -258,6 +279,23 @@ export default function LossLandscape({
         }
       }
 
+      // Curves that never reach the section's text (or its bottom edge) are
+      // drawn flat and whole. Only curves that would cross into text fade out
+      // as they approach it.
+      const canvasRect = canvas.getBoundingClientRect();
+      const pad = 28;
+      const clear = [{ x0: -Infinity, x1: Infinity, y0: height * 0.95, y1: Infinity }];
+      for (const el of host.querySelectorAll("h1, h2, h3, p, a, img, ul")) {
+        if (el.closest("header")) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        clear.push({
+          x0: r.left - canvasRect.left - pad,
+          x1: r.right - canvasRect.left + pad,
+          y0: r.top - canvasRect.top - pad,
+          y1: r.bottom - canvasRect.top + pad,
+        });
+      }
       // Draw level curves once into an offscreen canvas. Levels are spaced
       // quadratically so they crowd toward low ground.
       contours = document.createElement("canvas");
@@ -266,17 +304,48 @@ export default function LossLandscape({
       const off = contours.getContext("2d");
       off.setTransform(dpr, 0, 0, dpr, 0, 0);
       off.lineWidth = 1;
-      // One flat line color for every level: no tinting toward the minimum.
-      off.strokeStyle = `rgba(${palette.line.join(",")},${palette.alpha})`;
+      const FADE = 220; // px over which a text-bound curve fades out
+      const BUCKETS = 12;
+      const distToClear = (x, y) => {
+        let d = Infinity;
+        for (const z of clear) {
+          const dx = Math.max(z.x0 - x, 0, x - z.x1);
+          const dy = Math.max(z.y0 - y, 0, y - z.y1);
+          d = Math.min(d, Math.hypot(dx, dy));
+        }
+        return d;
+      };
+      const flat = new Path2D();
+      const faded = Array.from({ length: BUCKETS }, () => new Path2D());
       for (let k = 1; k < LEVELS; k++) {
         const level = lo + (hi - lo) * (k / LEVELS) ** 2;
-        off.beginPath();
-        for (const [a, b] of contourSegments(field, cols, rows, level)) {
-          off.moveTo(a[0], a[1]);
-          off.lineTo(b[0], b[1]);
+        for (const curve of curves(contourSegments(field, cols, rows, level))) {
+          const dists = [];
+          for (let n = 0; n < curve.length; n += 2) {
+            dists.push(distToClear((curve[n][0] + curve[n + 1][0]) / 2, (curve[n][1] + curve[n + 1][1]) / 2));
+          }
+          const touchesText = dists.some((d) => d === 0);
+          for (let n = 0; n < curve.length; n += 2) {
+            let target = flat;
+            if (touchesText) {
+              const t = Math.min(dists[n / 2], FADE) / FADE;
+              const bucket = Math.floor(t * t * (3 - 2 * t) * BUCKETS); // smoothstep
+              if (bucket === 0) continue; // inside or right next to text
+              if (bucket < BUCKETS) target = faded[bucket];
+            }
+            target.moveTo(curve[n][0], curve[n][1]);
+            target.lineTo(curve[n + 1][0], curve[n + 1][1]);
+          }
         }
-        off.stroke();
       }
+      const rgb = palette.line.join(",");
+      off.strokeStyle = `rgba(${rgb},${palette.alpha})`;
+      off.stroke(flat);
+      faded.forEach((path, bucket) => {
+        if (!bucket) return;
+        off.strokeStyle = `rgba(${rgb},${(palette.alpha * bucket) / BUCKETS})`;
+        off.stroke(path);
+      });
 
       // Keep an in-flight ball's progress across resizes.
       if (drop) {
@@ -399,7 +468,7 @@ export default function LossLandscape({
   return (
     <canvas
       ref={canvasRef}
-      className={`${styles.canvas} ${fade === "left" ? styles.fadeLeft : styles.fade}`}
+      className={styles.canvas}
       aria-hidden="true"
     />
   );
