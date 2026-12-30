@@ -8,7 +8,19 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
 
   return (
     <div className={styles.fellowshipCard}>
-      <h2 className={styles.fellowshipName}>{name}</h2>
+      <h2 className={styles.fellowshipName}>
+        {syllabusHref?.startsWith("/") ? (
+          <Link href={syllabusHref} className={styles.fellowshipNameLink}>
+            {name} <span aria-hidden="true">→</span>
+          </Link>
+        ) : syllabusHref ? (
+          <a href={syllabusHref} target="_blank" rel="noopener noreferrer" className={styles.fellowshipNameLink}>
+            {name} <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          name
+        )}
+      </h2>
       <p className={styles.fellowshipDescription}>{description}</p>
       <div className={styles.cardFooter}>
         {syllabusHref?.startsWith("/") ? (

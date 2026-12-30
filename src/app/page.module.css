@@ -233,6 +233,35 @@
 }
 
 /* --- Programs --- */
+/* Each program block is a link: title turns maroon and the arrow nudges. */
+.programCard {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.programCard h3 {
+  transition: color 0.2s ease;
+}
+
+.programCard b {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-weight: 400;
+  color: var(--maroon);
+  transition: transform 0.2s ease;
+}
+
+.programCard:hover h3,
+.programCard:focus-visible h3 {
+  color: var(--maroon);
+}
+
+.programCard:hover b,
+.programCard:focus-visible b {
+  transform: translateX(3px);
+}
+
 /* The background mark is internal-facing only (guide 04). */
 .watermark {
   display: none;

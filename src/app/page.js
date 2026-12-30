@@ -17,19 +17,23 @@ export const metadata = {
 const programs = [
   {
     title: "Intro Fellowships",
+    href: "/fellowships",
     text:
       "Guided weekly discussion groups introducing students to the basics of AI safety. Runs every quarter.",
   },
   {
     title: "Working Groups",
+    href: "/research",
     text: "Quarter-long research projects to tackle an open question in AI safety.",
   },
   {
     title: "Writing Room",
+    href: "/get-involved",
     text: "Focused writing sessions to hone your writing and communication skills.",
   },
   {
     title: "Reading Groups",
+    href: "/fellowships",
     text: "Advanced reading sessions focused on specific AI safety topics.",
   },
 ];
@@ -206,10 +210,13 @@ export default async function Home() {
         </p>
         <div className={styles.programStrip}>
           {programs.map((program) => (
-            <article className={styles.programCard} key={program.title}>
-              <h3>{program.title}</h3>
+            <Link href={program.href} className={styles.programCard} key={program.title}>
+              <h3>
+                {program.title}
+                <b aria-hidden="true"> →</b>
+              </h3>
               <p>{program.text}</p>
-            </article>
+            </Link>
           ))}
         </div>
         <Link href="/fellowships" className={styles.applyLink}>

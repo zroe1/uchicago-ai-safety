@@ -181,3 +181,28 @@
   .applyMessage { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--text-weight); }
   .fellowshipName { font-size: var(--fs-lede); line-height: var(--lh-body); font-weight: var(--text-weight); }
 }
+
+/* Program name links to its syllabus (same hover as homepage program links). */
+.fellowshipNameLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.fellowshipNameLink span {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.75em;
+  color: var(--maroon);
+  transition: transform 0.2s ease;
+}
+
+.fellowshipNameLink:hover,
+.fellowshipNameLink:focus-visible {
+  color: var(--maroon);
+}
+
+.fellowshipNameLink:hover span,
+.fellowshipNameLink:focus-visible span {
+  transform: translateX(3px);
+}
