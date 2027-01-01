@@ -31,7 +31,7 @@
 .sectionTitle {
   color: var(--ink);
   font-family: var(--serif);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-h3-serif);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -94,7 +94,7 @@
 }
   .sectionTitle {
   font-family: var(--serif);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-h3-serif);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.15;

@@ -34,8 +34,9 @@
   --text-weight: 400;
 
   /* Type scale (style guide 03). Garamond never below 24px. */
-  --fs-display: clamp(2.5rem, 4.4vw, 3.5rem);   /* 40–56px  page/hero headlines */
-  --fs-h2: clamp(1.875rem, 3vw, 2.5rem);        /* 30–40px  section headlines */
+  --fs-display: clamp(2.875rem, 5vw, 4rem);     /* 46–64px  page/hero headlines (Garamond runs small) */
+  --fs-h2: clamp(2.25rem, 3.6vw, 2.875rem);     /* 36–46px  section headlines */
+  --fs-h3-serif: 1.875rem;                      /* 30px     Garamond section titles on subpages */
   --fs-h3: 1.5625rem;                           /* 25px     Roboto Medium sub-heads */
   --fs-item: 1.0625rem;                         /* 17px     Roboto Medium item titles */
   --fs-lede: 1.125rem;                          /* 18px */
