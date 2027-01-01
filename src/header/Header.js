@@ -79,13 +79,20 @@ const Header = () => {
       logo.style.transform =
         `translate3d(${dx * (1 - p)}px, ${dy * (1 - p)}px, 0) scale(${s * (1 - p) + p})`;
     };
+    // Measures layout only (offsets ignore transforms), so the running
+    // animation is never switched off to measure; switching it off showed the
+    // small logo for a frame. Offsets are summed up to the (fixed) header.
+    let lastWidth = 0;
     const measure = () => {
-      logo.style.animation = "none";
-      logo.style.transform = "none";
-      const bar = headerRef.current.getBoundingClientRect();
-      const e = logo.getBoundingClientRect();
+      lastWidth = window.innerWidth;
       const h = hero.getBoundingClientRect();
-      const end = { top: e.top - bar.top, left: e.left, width: e.width };
+      const bar = headerRef.current;
+      let x = 0, y = 0;
+      for (let el = logo; el && el !== bar; el = el.offsetParent) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+      }
+      const end = { top: y, left: bar.getBoundingClientRect().left + x, width: logo.offsetWidth };
       const start = { top: h.top + window.scrollY, left: h.left, width: h.width };
       const m = { start, end, distance: Math.max(1, start.top - end.top) };
       morph.current = m;
@@ -94,9 +101,12 @@ const Header = () => {
       logo.style.setProperty("--morph-dy", `${dy}px`);
       logo.style.setProperty("--morph-s", `${s}`);
       logo.style.setProperty("--morph-d", `${m.distance}px`);
-      logo.style.animation = "";
-      logo.style.transform = "";
       draw();
+    };
+    // Phones resize the page's height whenever the browser bar shows or hides
+    // during a scroll; the logo's start and end only depend on the width.
+    const onResize = () => {
+      if (window.innerWidth !== lastWidth) measure();
     };
     measure();
     setMorphReady(true);
@@ -105,12 +115,12 @@ const Header = () => {
       if (!compositor && !frame) frame = window.requestAnimationFrame(draw);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", onResize);
     window.addEventListener("load", measure);
     document.fonts?.ready.then(measure);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("load", measure);
       if (frame) window.cancelAnimationFrame(frame);
       document.body.classList.remove("logo-morph");

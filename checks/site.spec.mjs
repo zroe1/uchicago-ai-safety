@@ -432,6 +432,53 @@ for (const route of ["/", "/fellowships"]) {
   });
 }
 
+// ---- Homepage logo: the hero lockup shrinks into the header --------------------
+
+test("homepage logo follows the hero lockup into the header without jumping", async ({ page }) => {
+  await open(page, "/");
+  const rects = () =>
+    page.evaluate(() => {
+      const a = document.querySelector("header a[aria-label]").getBoundingClientRect();
+      const h = document.querySelector("[data-hero-lockup]").getBoundingClientRect();
+      return { logo: { x: a.x, y: a.y, w: a.width }, hero: { x: h.x, y: h.y, w: h.width } };
+    });
+  const start = await rects();
+  // At the top, the header logo sits exactly on the hero lockup, at its size.
+  expect(Math.abs(start.logo.x - start.hero.x), "left at top").toBeLessThan(2);
+  expect(Math.abs(start.logo.y - start.hero.y), "top at top").toBeLessThan(2);
+  expect(Math.abs(start.logo.w - start.hero.w), "width at top").toBeLessThan(2);
+
+  // Part way, it rides up with the page (same top as the hero) while shrinking.
+  const distance = start.hero.y - (await page.locator("header").first().evaluate((h) => h.getBoundingClientRect().top));
+  let lastWidth = start.logo.w;
+  for (const f of [0.25, 0.5, 0.75]) {
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(distance * f));
+    await page.waitForTimeout(120);
+    const r = await rects();
+    expect(Math.abs(r.logo.y - r.hero.y), `top follows the page at ${f}`).toBeLessThan(3);
+    expect(r.logo.w, `shrinks at ${f}`).toBeLessThan(lastWidth);
+    lastWidth = r.logo.w;
+  }
+
+  // Phones change the page height when the browser bar shows or hides mid-scroll.
+  // That must not touch the logo: re-measuring there flashed the small logo.
+  const size = page.viewportSize();
+  await page.evaluate(() => {
+    window.__logoWrites = 0;
+    const a = document.querySelector("header a[aria-label]");
+    new MutationObserver(() => window.__logoWrites++).observe(a, { attributes: true, attributeFilter: ["style"] });
+  });
+  const before = await rects();
+  for (const dh of [-40, 30, -40, 0]) {
+    await page.setViewportSize({ width: size.width, height: size.height + dh });
+    await page.waitForTimeout(80);
+  }
+  expect(await page.evaluate(() => window.__logoWrites), "logo untouched by height-only resizes").toBe(0);
+  const after = await rects();
+  expect(Math.abs(after.logo.w - before.logo.w), "same size after the bar moves").toBeLessThan(2);
+  expect(Math.abs(after.logo.y - after.hero.y), "still on the page after the bar moves").toBeLessThan(3);
+});
+
 // ---- Fellowships page ---------------------------------------------------------
 
 const HIDDEN_FELLOWSHIPS = ["Strategy and Forecasting", "AI Security"];
