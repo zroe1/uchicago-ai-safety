@@ -52,7 +52,7 @@
 .inlineLink {
   color: var(--maroon);
   text-decoration: none;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--link-line);
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 

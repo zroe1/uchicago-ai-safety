@@ -76,7 +76,7 @@
   font-weight: 500;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--hairline);
+  text-decoration-color: var(--link-line);
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
@@ -176,7 +176,7 @@
 .heroCtaSecondary {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--hairline);
+  text-decoration-color: var(--link-line);
 }
 
 .heroCtaSecondary::after {
@@ -264,7 +264,11 @@
 }
 
 .programCard h3 {
-  transition: color 0.2s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .programCard b {

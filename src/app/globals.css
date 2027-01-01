@@ -143,6 +143,8 @@ b {
 }
 
 a {
+  /* Underline color for text links: dark enough to read as a link in both themes. */
+  --link-line: color-mix(in srgb, currentColor 55%, transparent);
   color: inherit;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
