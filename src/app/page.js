@@ -2,8 +2,10 @@ import styles from "./page.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import MetrHorizons from "./MetrHorizons";
-import NeuralBackground from "./ornaments/NeuralBackground";
+import LossLandscape from "./ornaments/LossLandscape";
 import { ICAL_URL } from "./events/calendarConfig";
+import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/eventFormat";
+import Arrow from "./ui/Arrow";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -16,21 +18,32 @@ export const metadata = {
 const programs = [
   {
     title: "Intro Fellowships",
+    href: "/fellowships",
     text:
       "Guided weekly discussion groups introducing students to the basics of AI safety. Runs every quarter.",
   },
   {
     title: "Working Groups",
+    href: "/working-groups",
     text: "Quarter-long research projects to tackle an open question in AI safety.",
   },
   {
     title: "Writing Room",
+    href: "/writing-room",
     text: "Focused writing sessions to hone your writing and communication skills.",
   },
   {
     title: "Reading Groups",
+    href: "/fellowships#reading-groups",
     text: "Advanced reading sessions focused on specific AI safety topics.",
   },
+];
+
+const photos = [
+  { src: "/photo-1.jpg", width: 3024, height: 4032, alt: "Students sharing a meal at an AI Safety Group dinner" },
+  { src: "/photo-2.jpg", width: 4096, height: 2731, alt: "Organizers carrying stacks of pizza boxes into an event" },
+  { src: "/photo-3.jpg", width: 3000, height: 2250, alt: "Students around a seminar table during a workshop" },
+  { src: "/photo-4.jpg", width: 4096, height: 3072, alt: "Audience listening to a talk in a lecture room" },
 ];
 
 const risks = [
@@ -48,7 +61,7 @@ const risks = [
   ],
   [
     "Cascading risks",
-    "The geopolitical tensions and societal discontent caused by AI couldcreate unpredictable ripple-on effects.",
+    "The geopolitical tensions and societal discontent caused by AI could create unpredictable ripple-on effects.",
   ],
 ];
 
@@ -67,40 +80,6 @@ function decodeIcsText(value = "") {
     .trim();
 }
 
-function parseIcsDate(value) {
-  if (!value) return null;
-  const cleaned = value.replace(/^;[^:]*:/, "").replace(/^.*:/, "");
-  if (/^\d{8}T/.test(cleaned)) {
-    const match = cleaned.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?Z?$/);
-    if (!match) return null;
-    const [, year, month, day, hour, minute, second = "0"] = match;
-    return cleaned.endsWith("Z")
-      ? new Date(Date.UTC(+year, +month - 1, +day, +hour, +minute, +second))
-      : new Date(+year, +month - 1, +day, +hour, +minute, +second);
-  }
-  const match = cleaned.match(/^(\d{4})(\d{2})(\d{2})$/);
-  return match ? new Date(+match[1], +match[2] - 1, +match[3]) : null;
-}
-
-function formatHomepageEventDate(start) {
-  if (!start) return "Date to be announced";
-  const allDay = start.getHours() === 0 && start.getMinutes() === 0;
-  if (allDay) {
-    return new Intl.DateTimeFormat("en-US", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-    }).format(start);
-  }
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(start);
-}
-
 async function getUpcomingEvents(limit = 3) {
   try {
     const response = await fetch(ICAL_URL, { next: { revalidate: 300 } });
@@ -116,15 +95,19 @@ async function getUpcomingEvents(limit = 3) {
       for (const line of lines) {
         const separator = line.indexOf(":");
         if (separator < 0) continue;
-        const key = line.slice(0, separator).split(";")[0];
+        const head = line.slice(0, separator);
+        const key = head.split(";")[0];
         fields[key] = line.slice(separator + 1);
+        // Keep TZID and other params for date fields.
+        if (key === "DTSTART" || key === "DTEND") fields[`${key}_RAW`] = line.slice(key.length + 1);
       }
 
       const name = decodeIcsText(fields.SUMMARY);
       const description = decodeIcsText(fields.DESCRIPTION);
       const location = decodeIcsText(fields.LOCATION);
-      const start = parseIcsDate(fields.DTSTART);
-      if (!name || !start || start.getTime() < now) continue;
+      const start = parseIcsDateTime(fields.DTSTART_RAW);
+      const end = parseIcsDateTime(fields.DTEND_RAW);
+      if (!name || !start || start.date.getTime() < now) continue;
 
       const excludedText = `${name} ${description}`.toLowerCase();
       if (
@@ -138,10 +121,10 @@ async function getUpcomingEvents(limit = 3) {
 
       events.push({
         name,
-        date: formatHomepageEventDate(start),
-        location,
+        day: formatEventDay(start, end),
+        details: formatEventDetails(start, end, location),
         href,
-        startMs: start.getTime(),
+        startMs: start.date.getTime(),
       });
     }
 
@@ -159,45 +142,36 @@ export default async function Home() {
   return (
     <>
       <section className={styles.hero} id="home">
-        <NeuralBackground transparent clearWidth={1180} />
-        <div className={styles.heroFade} />
-        <svg
-          className={styles.heroBanner}
-          viewBox="0 0 820 380"
-          role="img"
-          aria-labelledby="hero-banner-title"
-        >
-          <title id="hero-banner-title">
-            AI Safety Group at UChicago XLab. We work to reduce risks from advanced AI and ensure its development is in the interest of humanity.
-          </title>
-          <image href="/wordmark.png" x="0" y="0" width="800" height="175" />
-          <g fill="#1a1815" fontFamily="Roboto, Arial, Helvetica, sans-serif" fontSize="42" fontWeight="400">
-            <text x="0" y="260">We work to reduce risks from advanced AI</text>
-            <text x="0" y="308">and ensure its development is in the</text>
-            <text x="0" y="356">interest of humanity.</text>
-          </g>
-        </svg>
-        <Image
-          src="/network.jpg"
-          alt=""
-          fill
-          priority
-          className={styles.heroNetwork}
-        />
-        <div className={styles.heroCtas}>
-          <Link href="/about-us" className={styles.heroCta}>
-            Learn more
-          </Link>
-          <Link href="/get-involved" className={styles.heroCtaDark}>
-            Get involved
-          </Link>
+        <LossLandscape />
+        <div className={styles.heroInner}>
+          <h1 className="visually-hidden">AI Safety Group @ UChicago XLab</h1>
+          <Image
+            src="/wordmark.png"
+            alt="AI Safety Group at UChicago XLab"
+            width={1731}
+            height={380}
+            priority
+            className={styles.heroLockup}
+          />
+          <p className={styles.heroMission}>
+            We work to reduce risks from advanced AI and ensure its development
+            is in the interest of humanity.
+          </p>
+          <div className={styles.heroCtas}>
+            <Link href="/get-involved" className={styles.heroCtaPrimary}>
+              Get involved
+            </Link>
+            <Link href="/about-us" className={styles.heroCtaSecondary}>
+              Learn more
+              <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className={styles.capabilities} id="resources">
         <h2 className={styles.capabilitiesTitle}>
-          Transformative AI could
-          <br />
+          Transformative AI could 
           arrive soon...
         </h2>
         <p className={styles.capabilitiesCopy}>
@@ -211,8 +185,7 @@ export default async function Home() {
 
       <section className={styles.risks}>
         <h2 className={styles.risksTitle}>
-          ...but the world is not
-          <br />
+          ...but the world is not 
           prepared for its risks
         </h2>
         <div className={styles.riskGrid}>
@@ -225,20 +198,13 @@ export default async function Home() {
         </div>
         <Link href="/about-us" className={styles.moreRisks}>
           More on AI safety
+          <Arrow />
         </Link>
       </section>
 
       <section className={styles.programs} id="programs">
-        <Image
-          src="/watermark.png"
-          alt=""
-          width={561}
-          height={561}
-          className={styles.watermark}
-        />
         <h2 className={styles.programsTitle}>
-          We help UChicago students gain the
-          <br />
+          We help UChicago students gain the 
           skills needed to make AI go well
         </h2>
         <p className={styles.programsIntro}>
@@ -247,14 +213,18 @@ export default async function Home() {
         </p>
         <div className={styles.programStrip}>
           {programs.map((program) => (
-            <article className={styles.programCard} key={program.title}>
-              <h3>{program.title}</h3>
+            <Link href={program.href} className={styles.programCard} key={program.title}>
+              <h3>
+                {program.title}
+                <Arrow />
+              </h3>
               <p>{program.text}</p>
-            </article>
+            </Link>
           ))}
         </div>
         <Link href="/fellowships" className={styles.applyLink}>
           Apply to our programs
+          <Arrow />
         </Link>
       </section>
 
@@ -272,10 +242,11 @@ export default async function Home() {
               >
                 <span>
                   {event.name}
-                  <b aria-hidden="true"> ↗</b>
+                  <Arrow external />
                 </span>
                 <small>
-                  {event.date}{event.location ? ` @ ${event.location}` : ""}
+                  <time>{event.day}</time>
+                  {event.details && <em>{event.details}</em>}
                 </small>
               </Link>
             ))
@@ -285,48 +256,33 @@ export default async function Home() {
         </div>
         <Link href="/events" className={styles.browseEvents}>
           Browse all events
+          <Arrow />
         </Link>
       </section>
 
       <section className={styles.community}>
-        <div
-          className={styles.photoStrip}
-          role="region"
-          aria-label="Community photos"
-          tabIndex={0}
-        >
-          {[1, 2, 3, 4].map((n) => (
-            <Image
-              key={n}
-              src={`/photo-${n}.jpg`}
-              alt="UChicago AI Safety community activity"
-              width={
-                n === 1
-                  ? 3024
-                  : n === 2
-                  ? 4096
-                  : n === 3
-                  ? 3000
-                  : 4096
-              }
-              height={
-                n === 1
-                  ? 4032
-                  : n === 2
-                  ? 2731
-                  : n === 3
-                  ? 2250
-                  : 3072
-              }
-              className={styles[`photo${n}`]}
-            />
-          ))}
+        <div className={styles.photoStrip} role="region" aria-label="Community photos (hover or focus to pause)" tabIndex={0}>
+          <div className={styles.photoTrack}>
+            {/* Two copies of the set so the loop has no seam; the second is hidden from screen readers. */}
+            {[0, 1].map((copy) =>
+              photos.map((photo) => (
+                <Image
+                  key={`${copy}-${photo.src}`}
+                  src={photo.src}
+                  alt={copy ? "" : photo.alt}
+                  aria-hidden={copy ? "true" : undefined}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(max-width: 700px) 60vw, 480px"
+                  className={styles.photo}
+                />
+              ))
+            )}
+          </div>
         </div>
         <h2 className={styles.communityTitle}>
-          Our students go on to work
-          <br />
-          with leading AI safety
-          <br />
+          Our students go on to work 
+          with leading AI safety 
           organizations
         </h2>
         <div className={styles.logoGrid}>
@@ -337,16 +293,18 @@ export default async function Home() {
               alt="Partner AI safety organization"
               width={236}
               height={236}
-              className={styles.orgLogo}
+              className={`${styles.orgLogo} ${
+                n === 5 ? "dark-invert-hue" : n === 9 ? styles.grayscale : "dark-invert"
+              }`}
             />
           ))}
         </div>
       </section>
 
       <section className={styles.involvement} id="get-involved">
+        <LossLandscape interactive={false} tone="maroon" fade="left" />
         <h2>
-          Get involved and help
-          <br />
+          Get involved and help 
           make AI go well.
         </h2>
         <p>
@@ -356,16 +314,16 @@ export default async function Home() {
         </p>
         <div className={styles.involvementLinks}>
           <a href="https://lists.uchicago.edu/web/info/aisafety" target="_blank" rel="noopener noreferrer">
-            Sign up to our mailing list <b aria-hidden="true">↗</b>
+            Sign up to our mailing list <Arrow external />
           </a>
           <a href="https://join.slack.com/t/xlab-uchicago/shared_invite/zt-47zdem4lv-vncDwWYv3WTBCHvK8ZgN8Q" target="_blank" rel="noopener noreferrer">
-            Join our Slack <b aria-hidden="true">↗</b>
+            Join our Slack <Arrow external />
           </a>
           <Link href="/leadership">
-            Meet with a student advisor <b aria-hidden="true">↗</b>
+            Meet with a student advisor <Arrow />
           </Link>
           <a href="mailto:julianhuang@uchicago.edu">
-            Email us <b aria-hidden="true">↗</b>
+            Email us <Arrow external />
           </a>
         </div>
       </section>

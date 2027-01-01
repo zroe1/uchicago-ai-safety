@@ -1,5 +1,7 @@
 import styles from "./page.module.css";
 import LeadershipMember from "./LeadershipMember";
+import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Leadership Team - AI Safety Group @ UChicago XLab",
@@ -82,6 +84,7 @@ export default function LeadershipPage() {
     <div className={styles.pageWrap}>
       <div className={styles.leadershipContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
         
         <h1 className={styles.pageTitle}>Leadership</h1>
         <p className={styles.pageLede}>
@@ -103,7 +106,7 @@ export default function LeadershipPage() {
       </header>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Executive Board</h2>
+        <h2 className={styles.sectionTitle}>Executive board</h2>
         <div className={styles.leaderGrid}>
           {executiveBoard.map((member) => (
             <LeadershipMember key={member.memberName} {...member} />
@@ -187,7 +190,7 @@ export default function LeadershipPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${styles.inlineLink} ${styles.simpleBooking}`}>
-                  Book a meeting
+                  Book a meeting<Arrow external />
                 </a>
               )}
             </div>

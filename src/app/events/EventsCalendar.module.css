@@ -1,8 +1,8 @@
 .embedWrap {
   border: 1px solid var(--hairline-dark);
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
-  background: #fbfaf8;
+  background: var(--paper);
 }
 
 .embed {

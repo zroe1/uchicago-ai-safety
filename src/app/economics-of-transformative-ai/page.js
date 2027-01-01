@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Economics of Transformative AI - AI Safety Group @ UChicago XLab",
@@ -122,9 +122,9 @@ const weeklyReadings = [
 export default function EconomicsOfTransformativeAI() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.fellowshipContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
           
           <h1 className={styles.pageTitle}>Economics of Transformative AI</h1>
           <p className={styles.pageLede}>
@@ -148,7 +148,7 @@ export default function EconomicsOfTransformativeAI() {
         <div className={styles.weeklyReadings}>
           {weeklyReadings.map((week, index) => (
             <section key={index} className={styles.weekSection}>
-              <p className={styles.weekNum}>Week {String(week.week).padStart(2, "0")}</p>
+              <p className={styles.weekNum}>Week {week.week}</p>
               <h2 className={styles.weekTitle}>{week.title}</h2>
               <p className={styles.weekDescription}>{week.description}</p>
               {week.readings.length > 0 ? (
@@ -163,7 +163,7 @@ export default function EconomicsOfTransformativeAI() {
                           className={styles.readingLink}>
                           {reading.title}
                         </a>
-                        {reading.optional && <span className={styles.optionalTag}>Optional</span>}
+                        {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                       </span>
                       <p className={styles.readingDescription}>{reading.description}</p>
                     </li>

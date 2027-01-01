@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Strategy and Forecasting - AI Safety Group @ UChicago XLab",
@@ -190,9 +190,9 @@ const weeklyContent = [
 export default function StrategyGroup() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.strategyContainer}>
       <header className={styles.pageHeader}>
+        <PageContours />
         
         <h1 className={styles.pageTitle}>Strategy and Forecasting</h1>
         <p className={styles.pageLede}>
@@ -209,7 +209,7 @@ export default function StrategyGroup() {
       <div className={styles.weeklyContent}>
         {weeklyContent.map((week, index) => (
           <section key={index} className={styles.weekSection}>
-            <p className={styles.weekNum}>Week {String(week.week).padStart(2, "0")}</p>
+            <p className={styles.weekNum}>Week {week.week}</p>
             <h2 className={styles.weekTitle}>{week.title}</h2>
             <p className={styles.weekDescription}>{week.description}</p>
             {week.content.length > 0 ? (

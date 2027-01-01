@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "XLab AI Safety Fundamentals",
@@ -331,9 +331,9 @@ const weeklyReadings = [
 export default function Fellowship() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.fellowshipContainer}>
       <header className={styles.pageHeader}>
+        <PageContours />
         
         <h1 className={styles.pageTitle}>AI Safety Fundamentals</h1>
         <p className={styles.pageLede}>
@@ -346,7 +346,7 @@ export default function Fellowship() {
       <div className={styles.weeklyReadings}>
         {weeklyReadings.map((week, index) => (
           <section key={index} className={styles.weekSection}>
-            <p className={styles.weekNum}>Week {String(week.week).padStart(2, "0")}</p>
+            <p className={styles.weekNum}>Week {week.week}</p>
             <h2 className={styles.weekTitle}>{week.title}</h2>
             <p className={styles.weekDescription}>{week.description}</p>
             {week.readings.length > 0 ? (
@@ -361,7 +361,7 @@ export default function Fellowship() {
                         className={styles.readingLink}>
                         {reading.title}
                       </a>
-                      {reading.optional && <span className={styles.optionalTag}>Optional</span>}
+                      {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                       {reading.timeFrame && (
                         <span className={styles.timeFrame}>{reading.timeFrame}</span>
                       )}

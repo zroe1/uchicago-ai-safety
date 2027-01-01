@@ -13,6 +13,7 @@ export const serif = EB_Garamond({
 export const sans = Roboto({
   subsets: ["latin"],
   weight: ["300", "400", "500", "700"],
+  style: ["normal", "italic"],
   variable: "--font-sans",
   display: "swap",
 });

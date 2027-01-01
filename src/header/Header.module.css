@@ -92,7 +92,7 @@
 
 .navLink {
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: #000;
   text-decoration: none;
@@ -127,7 +127,7 @@
 
 .ctaLink {
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--maroon);
   text-decoration: none;
@@ -151,8 +151,8 @@
   padding: 0.65rem 0;
   margin: 0;
   border: 1px solid var(--hairline-dark);
-  border-radius: 6px;
-  box-shadow: 0 6px 16px rgba(var(--ink-rgb), 0.035);
+  border-radius: 0;
+  box-shadow: none;
   min-width: 230px;
   opacity: 0;
   visibility: hidden;
@@ -171,7 +171,7 @@
   display: block;
   padding: 0.7rem 1.1rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: var(--muted);
   text-decoration: none;
@@ -181,7 +181,7 @@
 
 .dropdownLink:hover {
   color: var(--maroon);
-  background-color: var(--maroon-tint);
+  background-color: transparent;
 }
 
 /* --- Mobile navigation --- */
@@ -204,7 +204,7 @@
   display: block;
   width: 24px;
   height: 2px;
-  background: #1a1815;
+  background: var(--ink);
   border-radius: 2px;
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
@@ -255,6 +255,20 @@
   padding: 0.85rem 0;
 }
 
+/* Dropdown toggles are <button>s: strip the browser's button look. */
+button.mobileNavLink {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+button.mobileNavLink[aria-expanded="true"] {
+  color: var(--maroon);
+}
+
 .mobileNavLink:hover {
   color: var(--maroon);
 }
@@ -269,7 +283,7 @@
   display: block;
   padding: 0.4rem 0;
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   color: var(--muted);
   text-decoration: none;
 }
@@ -320,230 +334,126 @@
   object-fit: contain;
 }
 
-@media screen and (min-width: 1201px) {
+@media screen and (min-width: 1001px) {
   .mobileNav {
     display: none;
   }
 }
 
-@media screen and (max-width: 1000px) {
-  .homeHeader {
-    height: 760px;
-  }
-
-  .homeHeader .container {
-    height: 90px;
-    padding: 24px;
-  }
-
-  .homeHeader .desktopNav {
-    display: none;
-  }
-
-  .homeMark {
-    width: 62px;
-    height: 62px;
-  }
-
-  .logo {
-    width: 210px;
-    height: auto;
-  }
-
-  .logoText,
-  .logoName {
-    display: none;
-  }
-}
-
-.homeHeader {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 940px;
-  background: transparent;
-  border: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  pointer-events: none;
-}
-
-.homeHeader .container {
-  max-width: none;
-  width: 100%;
-  height: 130px;
-  padding: 52px 82px 0;
-  box-sizing: border-box;
-  align-items: flex-start;
-  pointer-events: auto;
-}
-
-.homeMark {
-  width: 78px;
-  height: 78px;
+/* --- Home vs interior ---
+ * Interior pages: sticky bar with the official lockup and clear space around
+ * it (guide 04: at least the height of its second line; no rules through it).
+ * Home: the bar floats over the hero, which carries the large lockup itself.
+ */
+.lockup {
+  width: auto;
+  height: 40px;
   object-fit: contain;
 }
 
-.homeHeader .desktopNav {
-  display: block;
-  margin-left: auto;
-  margin-right: 8px;
+.header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.homeHeader .navList {
-  gap: 44px;
-  height: 78px;
-  align-items: flex-start;
-  padding-top: 23px;
+.container {
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  box-sizing: border-box;
 }
 
-.homeHeader .navItem {
-  height: auto;
+.header {
+  transition: transform 0.25s ease;
 }
 
-.homeHeader .navLink,
-.homeHeader .programsButton {
+.hidden {
+  transform: translateY(-100%);
+}
+
+/* Home: transparent over the hero at the top of the page; once scrolled, it
+   comes back as the normal solid bar with the logo. */
+.homeHeader {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.homeHeader:not(.scrolled) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.homeHeader:not(.scrolled) .logoContainer {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+
+.navLink,
+.programsButton {
   font-family: var(--sans);
-  font-size: 28px;
-  line-height: 1;
-  color: #000;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--ink);
   background: none;
   border: 0;
   padding: 0;
   cursor: pointer;
-  text-decoration: underline;
 }
 
-.homeHeader .navLinkActive {
-  font-weight: 700;
-  color: #000;
+.navLinkActive {
+  color: var(--maroon);
+  font-weight: 500;
 }
 
-.homeHeader .dropdown {
-  top: 38px;
-  left: 65px;
-  transform: none;
-  width: 348px;
-  min-width: 348px;
-  box-sizing: border-box;
-  padding: 8px 12px 10px;
-  background: #d9d9d9;
-  border: 0;
+.navList {
+  gap: 1.75rem;
+}
+
+.dropdown {
   border-radius: 0;
   box-shadow: none;
-  opacity: 1;
-  visibility: visible;
-}
-
-.homeHeader .dropdownLink {
-  font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1.08;
-  color: #000;
-  padding: 0.55rem 0.25rem;
-  text-decoration: underline;
-}
-
-.interiorHeader {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  height: 130px;
-  background: #fbfaf8;
-  border-bottom: 1px solid #ddd8cf;
-  backdrop-filter: none;
-}
-
-.interiorHeader .container {
-  max-width: none;
-  width: 100%;
-  height: 130px;
-  padding: 52px 82px 0;
-  box-sizing: border-box;
-  align-items: flex-start;
-}
-
-.interiorHeader .desktopNav {
-  display: block;
-  margin-left: auto;
-  margin-right: 8px;
-}
-
-.interiorHeader .navList {
-  gap: 44px;
-  height: 78px;
-  align-items: flex-start;
-  padding-top: 23px;
-}
-
-.interiorHeader .navItem { height: auto; }
-
-.interiorHeader .navLink,
-.interiorHeader .programsButton {
-  font-family: var(--sans);
-  font-size: 28px;
-  line-height: 1;
-  color: #000;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.interiorHeader .navLinkActive {
-  font-weight: 700;
-  color: #000;
-}
-
-.interiorHeader .dropdown {
-  top: 38px;
-  left: 65px;
-  transform: none;
-  width: 348px;
-  min-width: 348px;
-  box-sizing: border-box;
-  padding: 8px 12px 10px;
-  background: #d9d9d9;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.interiorHeader .dropdownLink {
-  font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1.08;
-  color: #000;
-  padding: 0.55rem 0.25rem;
-  text-decoration: underline;
-}
-
-.mobileNavLink {
-  background: none;
-  border: 0;
-  width: 100%;
-  cursor: pointer;
-}
-
-@media screen and (max-width: 1200px) {
-  .interiorHeader { height: 76px; }
-  .interiorHeader .container { height: 76px; padding: 12px 24px; align-items: center; }
-  .interiorHeader .desktopNav { display: none; }
-  .interiorHeader .homeMark { width: 48px; height: 48px; }
-}
-
-@media screen and (max-width: 1200px) {
-  .homeHeader { height: 760px; }
-  .homeHeader .container { height: 76px; padding: 12px 24px; align-items: center; }
-  .homeHeader .desktopNav { display: none; }
-  .homeMark { width: 48px; height: 48px; }
-  .mobileMenuButton { display: flex; }
 }
 
 @media screen and (max-width: 1000px) {
-  .homeHeader { height: 760px; }
-  .homeHeader .container { height: 76px; }
-  .mobileNav { top: 76px; }
+  .desktopNav {
+    display: none;
+  }
+
+  .mobileMenuButton {
+    display: flex;
+  }
+
+  .lockup {
+    height: 34px;
+  }
+}
+
+/* "Get involved" at the right end of the desktop menu: the one filled button,
+   solid maroon like the homepage call to action. */
+.navCta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--maroon-fill);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navCta:hover,
+.navCta:focus-visible,
+.navCtaActive {
+  background: var(--ink);
+  color: var(--paper);
 }

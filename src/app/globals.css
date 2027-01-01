@@ -6,26 +6,44 @@
   --paper-rgb: 251, 250, 248;
   --ink: #1a1815;
   --ink-rgb: 26, 24, 21;
-  --muted: #4a463f;
-  --faint: #7d776b;
-  --hairline: #eae7e1;
+  --muted: #56524b;
+  /* Solid maroon for filled blocks under white text; same in both themes. */
+  --maroon-fill: #800000;
+  --faint: #8d8779;
+  --hairline: #ddd8cf;
   --hairline-dark: #ddd8cf;
-  --maroon: #8b1724;
-  --maroon-rgb: 139, 23, 36;
-  --maroon-dark: #6d111c;
-  --maroon-tint: rgba(139, 23, 36, 0.05);
+  --fog: #f0f0ec;
+  /* Style guide: maroon is always solid #800000 — no tints. */
+  --maroon: #800000;
+  --maroon-rgb: 128, 0, 0;
+  --maroon-dark: #800000;
+  --maroon-tint: transparent;
 
   /* Layout */
-  --nav-height: 76px;
-  --page-pad: clamp(24px, 6vw, 64px);
+  --nav-height: 72px;
+  --page-pad: clamp(24px, 5vw, 64px);
+  --content-max: 1200px;
+  --measure: 68ch;
   --radius: 3px;
 
   /* Type */
   --serif: var(--font-serif), "EB Garamond", Georgia, "Times New Roman", serif;
-  --sans: var(--font-sans), "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --sans: var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Helvetica, Arial, sans-serif;
-  /* Weight for running sans text; nudged up in dark mode where thin strokes wash out. */
-  --text-weight: 350;
+  /* Body copy is Roboto Light (style guide 03); nudged up in dark mode. */
+  --text-weight: 400;
+
+  /* Type scale (style guide 03). Garamond never below 24px. */
+  --fs-display: clamp(2.5rem, 4.4vw, 3.5rem);   /* 40–56px  page/hero headlines */
+  --fs-h2: clamp(1.875rem, 3vw, 2.5rem);        /* 30–40px  section headlines */
+  --fs-h3: 1.5625rem;                           /* 25px     Roboto Medium sub-heads */
+  --fs-item: 1.0625rem;                         /* 17px     Roboto Medium item titles */
+  --fs-lede: 1.125rem;                          /* 18px */
+  --fs-body: 1rem;                              /* 16px */
+  --fs-small: 1rem;                             /* 16px: nothing below body size */
+  --fs-label: 1rem;                             /* 16px caps labels: never below body size */
+  --lh-tight: 1.02;
+  --lh-body: 1.6;
 }
 
 :root[data-theme="dark"] {
@@ -44,6 +62,7 @@
   --maroon-dark: #e08a84;
   --maroon-tint: rgba(208, 106, 99, 0.09);
 
+  --fog: #211d19;
   --text-weight: 400;
 }
 
@@ -66,16 +85,22 @@
 html,
 body,
 main {
-  background: #fbfaf8;
+  background: var(--paper);
+  /* clip, not hidden: hidden turns these into scroll containers, which
+     breaks the sticky header. */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background: #fbfaf8;
-  color: #000;
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: var(--text-weight);
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   display: flex;
@@ -96,7 +121,33 @@ h4,
 h5,
 h6 {
   font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+  color: var(--ink);
   text-wrap: balance;
+}
+
+/* Subheadings: Roboto Medium (never Light). Section headlines stay Garamond. */
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+}
+
+strong,
+b {
+  font-weight: 500;
+}
+
+a {
+  /* Underline color for text links: dark enough to read as a link in both themes. */
+  --link-line: color-mix(in srgb, currentColor 55%, transparent);
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 }
 
 p,
@@ -125,4 +176,62 @@ body.menu-open {
 .metr-horizons-host {
   display: block;
   width: 100%;
+}
+
+/* Shared building blocks (style guide 05/07) */
+.label {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+h1 {
+  margin: 0;
+}
+
+/* --- Link arrows (src/app/ui/Arrow.js) ---
+ * One template for every arrow on the site:
+ *   →  goes to another page on this site, and nudges right on hover
+ *   ↗  leaves the site (new tab, email), and nudges up-right on hover
+ * The arrow keeps one colour: maroon, or the link's own colour where a
+ * container sets --arrow-color: currentColor (white band, filled buttons).
+ * A card whose whole block is the link adds .arrow-host so hovering anywhere
+ * in it moves the arrow. */
+.arrow {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--arrow-color, var(--maroon));
+  transition: transform 0.2s ease;
+}
+
+a:hover .arrow,
+a:focus-visible .arrow,
+.arrow-host:hover .arrow,
+.arrow-host:focus-within .arrow {
+  transform: translateX(3px);
+}
+
+a:hover .arrow-ext,
+a:focus-visible .arrow-ext,
+.arrow-host:hover .arrow-ext,
+.arrow-host:focus-within .arrow-ext {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
 }

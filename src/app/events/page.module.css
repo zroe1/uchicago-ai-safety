@@ -2,13 +2,14 @@
   min-height: 100vh;
   position: relative;
   overflow: clip;
-  background: #fbfaf8;
+  background: var(--paper);
 }
 
 .eventsContainer {
-  max-width: none;
-  margin: 0;
-  padding: 80px 82px 60px;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) var(--page-pad) 96px;
 }
 
 .pageHeader {
@@ -20,29 +21,30 @@
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--maroon);
   margin: 0 0 0.9rem;
 }
 
 .pageTitle {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 64px;
-  line-height: 64px;
-  letter-spacing: -1px;
-  color: #000;
+  color: var(--ink);
   margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
 }
 
 .pageLede {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 34px;
-  color: #000;
+  line-height: var(--lh-body);
+  color: var(--muted);
   max-width: 44rem;
   margin: 1.2rem 0 0;
 }
@@ -50,7 +52,7 @@
 .inlineLink {
   color: var(--maroon);
   text-decoration: none;
-  border-bottom: 1px solid rgba(var(--maroon-rgb), 0.35);
+  border-bottom: 1px solid var(--link-line);
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -64,13 +66,14 @@
 }
 
 .sectionTitle {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 42px;
-  line-height: 48px;
-  letter-spacing: 0;
   text-transform: none;
-  color: #000;
+  color: var(--ink);
   margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .eventRow {
@@ -86,10 +89,10 @@
 }
 
 .eventDate {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.82rem;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: 400;
-  color: #000;
+  color: var(--ink);
   margin: 0.3rem 0 0;
 }
 
@@ -98,21 +101,21 @@
 }
 
 .eventName {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 36px;
-  line-height: 42px;
-  font-weight: 600;
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  font-weight: 500;
   letter-spacing: -0.01em;
-  color: #000;
+  color: var(--ink);
   margin: 0;
 }
 
 .eventDescription {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
-  line-height: 34px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: var(--text-weight);
-  color: #000;
+  color: var(--muted);
   margin: 0.7rem 0 0;
   max-width: 60ch;
 }
@@ -132,10 +135,10 @@
 }
 
 .eventLocation {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.82rem;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: 500;
-  color: #000;
+  color: var(--ink);
   margin: 0.4rem 0 0;
 }
 
@@ -150,7 +153,7 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--hairline);
-  border-radius: var(--radius);
+  border-radius: 0;
 }
 
 .registerLink {
@@ -166,24 +169,15 @@
   transition: opacity 0.2s ease;
 }
 
-.registerLink span {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
 .registerLink:hover {
   opacity: 0.8;
-}
-
-.registerLink:hover span {
-  transform: translateX(3px);
 }
 
 .learnMoreLink {
   display: inline-block;
   margin-top: 0.9rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--maroon);
   text-decoration: none;
@@ -196,29 +190,33 @@
 
 @media (max-width: 1000px) {
   .eventsContainer {
-    padding: 50px 24px 60px;
+    padding: 48px var(--page-pad) 72px;
   }
 
   .pageTitle {
-    font-size: 44px;
-    line-height: 48px;
-  }
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+}
 
   .pageLede,
   .eventDescription {
-    font-size: 22px;
-    line-height: 28px;
-  }
+    font-size: var(--fs-body);
+    line-height: var(--lh-body); font-weight: var(--text-weight); }
 
   .sectionTitle {
-    font-size: 32px;
-    line-height: 38px;
-  }
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 
   .eventName {
-    font-size: 28px;
-    line-height: 34px;
-  }
+    font-size: var(--fs-body);
+    line-height: var(--lh-body); font-weight: var(--text-weight); }
 }
 
 @media (max-width: 640px) {

@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
-import NeuralBackground from "@/app/ornaments/NeuralBackground";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Policy and Governance - AI Safety Group @ UChicago XLab",
@@ -657,9 +657,9 @@ const sessions = [
 export default function PolicyGovernance() {
   return (
     <div className={styles.pageWrap}>
-      <NeuralBackground transparent clearWidth={860} viewport />
       <div className={styles.fellowshipContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
           
           <h1 className={styles.pageTitle}>Policy and Governance</h1>
           <p className={styles.pageLede}>
@@ -675,7 +675,7 @@ export default function PolicyGovernance() {
         <div className={styles.weeklyReadings}>
           {sessions.map((session, index) => (
             <section key={index} className={styles.weekSection}>
-              <p className={styles.weekNum}>Session {String(session.session).padStart(2, "0")}</p>
+              <p className={styles.weekNum}>Session {session.session}</p>
               <h2 className={styles.weekTitle}>{session.title}</h2>
               <p className={styles.weekDescription}>{session.description}</p>
               {session.groups.map((group, groupIndex) => (
@@ -695,7 +695,7 @@ export default function PolicyGovernance() {
                           {reading.timeFrame && (
                             <span className={styles.timeFrame}>{reading.timeFrame}</span>
                           )}
-                          {reading.optional && <span className={styles.optionalTag}>Optional</span>}
+                          {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                         </span>
                         <p className={styles.readingDescription}>{reading.description}</p>
                       </li>

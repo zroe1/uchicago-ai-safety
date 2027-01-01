@@ -2,13 +2,14 @@
   position: relative;
   overflow: clip;
   min-height: 100vh;
-  background: #fbfaf8;
+  background: var(--paper);
 }
 
 .strategyContainer {
-  max-width: none;
-  margin: 0;
-  padding: 80px 82px 60px;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) var(--page-pad) 96px;
 }
 
 .pageHeader {
@@ -18,30 +19,31 @@
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--maroon);
   margin: 0 0 0.9rem;
 }
 
 .pageTitle {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 64px;
-  line-height: 64px;
-  letter-spacing: -1px;
-  color: #000;
+  color: var(--ink);
   margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
 }
 
 .pageLede {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 34px;
-  color: #000;
-  max-width: 1100px;
+  line-height: var(--lh-body);
+  color: var(--muted);
+  max-width: var(--measure);
   margin: 1.2rem 0 0;
 }
 
@@ -56,30 +58,31 @@
 }
 
 .weekNum {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.7rem;
+  font-family: var(--sans);
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #900000;
+  color: var(--maroon);
   margin: 0;
 }
 
 .weekTitle {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 42px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #000;
+  color: var(--ink);
   margin: 0.7rem 0 0;
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .weekDescription {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 22px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 28px;
-  color: #000;
+  line-height: var(--lh-body);
+  color: var(--muted);
   margin: 0.8rem 0 0;
   max-width: 60ch;
 }
@@ -100,12 +103,12 @@
 }
 
 .contentLink {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: 400;
-  color: #000;
+  color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid var(--hairline-dark);
+  border-bottom: 1px solid var(--link-line);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -115,25 +118,25 @@
 }
 
 .contentTitle {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
+  font-family: var(--sans);
+  font-size: var(--fs-item);
   font-weight: 500;
-  color: #000;
+  color: var(--ink);
 }
 
 .contentDescription {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 22px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 28px;
-  color: #000;
+  line-height: var(--lh-body);
+  color: var(--muted);
   margin: 0.5rem 0 0;
   max-width: 62ch;
 }
 
 .noContent {
   font-family: var(--sans);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   font-style: italic;
   color: var(--faint);
@@ -142,21 +145,26 @@
 
 @media (max-width: 1000px) {
   .strategyContainer {
-    padding: 50px 24px 60px;
+    padding: 48px var(--page-pad) 72px;
   }
 
   .pageTitle {
-    font-size: 44px;
-    line-height: 48px;
-  }
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+}
 
   .pageLede {
-    font-size: 22px;
-    line-height: 28px;
-  }
+    font-size: var(--fs-body);
+    line-height: var(--lh-body); font-weight: var(--text-weight); }
 
   .weekTitle {
-    font-size: 32px;
-    line-height: 38px;
-  }
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 }

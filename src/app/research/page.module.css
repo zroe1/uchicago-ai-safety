@@ -1,14 +1,15 @@
 /* Homepage-style layout */
 .pageWrap {
   min-height: 100vh;
-  background: #fbfaf8;
+  background: var(--paper);
 }
 
 .researchContainer {
-  max-width: none;
-  margin: 0;
-  padding: 80px 82px 60px;
-  background: #fbfaf8;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) var(--page-pad) 96px;
+  background: var(--paper);
 }
 
 .pageHeader {
@@ -20,72 +21,69 @@
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--maroon);
   margin: 0 0 0.9rem;
 }
 
 .pageTitle {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 64px;
-  line-height: 64px;
-  letter-spacing: -1px;
-  color: #000;
+  color: var(--ink);
   margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
 }
 
 .intro {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 34px;
-  color: #000;
+  line-height: var(--lh-body);
+  color: var(--muted);
   max-width: 48rem;
   margin: 0 0 2rem;
 }
 
 .areaCard {
-  max-width: 1100px;
+  max-width: var(--measure);
   border: 0;
   border-radius: 0;
-  background: #d9d9d9;
-  padding: 1.6rem 1.8rem;
-  margin-bottom: 1rem;
+  background: transparent;
+  border-top: 1.5px solid var(--ink);
+  padding: 1.1rem 0 0;
+  margin-bottom: 2.25rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.areaCard:hover {
-  border-color: var(--maroon);
-  box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.05);
-}
-
 .areaTitle {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 42px;
-  font-weight: 600;
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 500;
   letter-spacing: -0.01em;
-  color: #000;
+  color: var(--ink);
   margin: 0 0 0.6rem;
 }
 
 .areaDescription {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
   line-height: 1.75;
-  color: #000;
+  color: var(--muted);
   margin: 0;
 }
 
 .pageLede {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 34px;
-  color: #000;
+  line-height: var(--lh-body);
+  color: var(--muted);
   max-width: 44rem;
   margin: 1.2rem 0 0;
 }
@@ -93,7 +91,7 @@
 .inlineLink {
   color: var(--maroon);
   text-decoration: none;
-  border-bottom: 1px solid rgba(var(--maroon-rgb), 0.35);
+  border-bottom: 1px solid var(--link-line);
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -121,14 +119,12 @@
   border-radius: 0;
   overflow: hidden;
   text-decoration: none;
-  background: #d9d9d9;
+  background: transparent;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .paperCard:hover {
-  border-color: var(--maroon);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(var(--ink-rgb), 0.06);
+  box-shadow: none;
 }
 
 .paperImageWrapper {
@@ -146,16 +142,16 @@
 }
 
 .paperTitle {
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.75rem 0 0;
   font-family: var(--sans);
-  font-size: 18px;
-  font-weight: 400;
-  color: #000;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--ink);
   line-height: 1.5;
 }
 
 .paperCardNoLink {
-  color: var(--faint);
+  color: var(--muted);
   cursor: default;
 }
 
@@ -170,12 +166,13 @@
 }
 
 .otherTitle {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 42px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #000;
+  color: var(--ink);
   margin: 0 0 1rem;
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .otherList {
@@ -188,11 +185,11 @@
 }
 
 .otherItem {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: var(--text-weight);
-  line-height: 34px;
-  color: #000;
+  line-height: var(--lh-body);
+  color: var(--muted);
   padding: 0.55rem 0 0.55rem 1.4rem;
   position: relative;
   border-bottom: 1px solid var(--hairline);
@@ -209,18 +206,43 @@
 }
 
 @media (max-width: 1000px) {
-  .researchContainer { padding: 50px 24px 60px; }
-  .pageTitle { font-size: 44px; line-height: 48px; }
+  .researchContainer { padding: 48px var(--page-pad) 72px; }
+  .pageTitle {
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+}
   .pageLede,
   .intro,
   .areaDescription,
-  .otherItem { font-size: 22px; line-height: 28px; }
+  .otherItem { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--text-weight); }
   .areaTitle,
-  .otherTitle { font-size: 32px; line-height: 38px; }
+  .otherTitle {
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 }
 
 @media (max-width: 640px) {
   .otherList {
     grid-template-columns: 1fr;
   }
+}
+
+/* Thumbnails get a hairline frame; titles sit on paper below (guide 05). */
+.paperCard .paperImageWrapper {
+  border: 1px solid var(--hairline);
+}
+
+.paperTitle {
+  transition: color 0.2s ease;
+}
+
+.paperCard:hover .paperTitle {
+  color: var(--maroon);
 }

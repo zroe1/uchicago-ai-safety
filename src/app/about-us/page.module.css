@@ -1,47 +1,51 @@
 /* Homepage-style layout */
 .pageWrap {
   min-height: 100vh;
-  background: #fbfaf8;
+  background: var(--paper);
 }
 
 .aboutContainer {
-  max-width: none;
-  margin: 0;
-  padding: 80px 82px 60px;
-  background: #fbfaf8;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) var(--page-pad) 96px;
+  background: var(--paper);
 }
 
 .pageTitle {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 64px;
-  line-height: 64px;
-  letter-spacing: -1px;
-  color: #000;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
 }
 
 .sectionTitle,
 .bodyText,
 .bodyList li,
 .inlineLink {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
 }
 
 .sectionTitle {
-  font-size: 42px;
-  line-height: 48px;
-  color: #000;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .bodyText,
 .bodyList li {
-  max-width: 1100px;
-  font-size: 28px;
-  line-height: 34px;
-  color: #000;
-}
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted); font-weight: var(--text-weight); }
 
 .pageHeader {
-  border-bottom: 1px solid #ddd8cf;
+  border-bottom: 1px solid var(--hairline);
   padding-bottom: 32px;
   margin-bottom: 40px;
 }
@@ -55,7 +59,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 28px 36px;
-  max-width: 1100px;
+  max-width: var(--measure);
   margin-top: 24px;
 }
 
@@ -74,17 +78,29 @@
 }
 
 .inlineLink {
-  color: #900000;
+  color: var(--maroon);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 @media (max-width: 1000px) {
-  .aboutContainer { padding: 50px 24px 60px; }
-  .pageTitle { font-size: 44px; line-height: 48px; }
-  .sectionTitle { font-size: 32px; line-height: 38px; }
+  .aboutContainer { padding: 48px var(--page-pad) 72px; }
+  .pageTitle {
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+}
+  .sectionTitle {
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
   .bodyText,
-  .bodyList li { font-size: 22px; line-height: 28px; }
+  .bodyList li { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--text-weight); }
   .logoGrid { gap: 20px 24px; }
   .logoItem { width: 120px; height: 55px; flex-basis: 120px; }
 }
