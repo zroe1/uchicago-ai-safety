@@ -240,8 +240,11 @@
 
 .riskItem h3 {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  line-height: 1.1;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .riskItem p {
