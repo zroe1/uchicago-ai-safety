@@ -137,7 +137,6 @@
   max-width: 30em;
   margin: 2rem 0 0;
   font-family: var(--sans);
-  font-style: italic;
   font-weight: var(--text-weight);
   font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
   line-height: 1.45;
