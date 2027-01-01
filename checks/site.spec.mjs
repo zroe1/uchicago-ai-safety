@@ -368,3 +368,114 @@ test("navigation works for this screen size", async ({ page }, info) => {
     await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
   }
 });
+
+// ---- Header dropdowns ---------------------------------------------------------
+
+const MENUS = {
+  About: ["About us", "Team"],
+  Programs: ["Fellowships", "Reading Groups", "Working Groups", "Writing Room", "Summer Research Fellowship"],
+};
+
+test("header dropdowns show their sub-pages", async ({ page }, info) => {
+  await open(page, "/");
+  const phone = info.project.name.startsWith("phone");
+  if (phone) await page.getByRole("button", { name: "Toggle menu" }).click();
+  for (const [label, children] of Object.entries(MENUS)) {
+    if (phone) {
+      const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+      await nav.getByRole("button", { name: label, exact: true }).click();
+      for (const child of children) {
+        await expect(nav.getByRole("link", { name: child, exact: true })).toBeVisible();
+      }
+    } else {
+      const nav = page.getByRole("navigation", { name: "Main navigation" });
+      await nav.getByRole("link", { name: label, exact: true }).hover();
+      const menu = page.locator(`#${label.toLowerCase()}-menu`);
+      await expect(menu).toBeVisible();
+      for (const child of children) {
+        await expect(menu.getByRole("link", { name: child, exact: true })).toBeVisible();
+      }
+      await page.mouse.move(5, 500);
+    }
+  }
+  // Team is no longer a top-level item.
+  if (!phone) {
+    await expect(
+      page.getByRole("navigation", { name: "Main navigation" }).locator(":scope > ul > li > a", { hasText: /^Team$/ })
+    ).toHaveCount(0);
+  }
+});
+
+// ---- Header hides on scroll down and comes back on scroll up ------------------
+
+for (const route of ["/", "/fellowships"]) {
+  test(`header pops back on scroll up (${route})`, async ({ page }) => {
+    await open(page, route);
+    const top = () => page.locator("header").first().evaluate((h) => Math.round(h.getBoundingClientRect().top));
+    const height = await page.locator("header").first().evaluate((h) => h.offsetHeight);
+    expect(await top()).toBe(0);
+    await page.mouse.move(10, 400);
+    await page.mouse.wheel(0, 1200);
+    await expect.poll(top, { message: "hidden after scrolling down" }).toBeLessThanOrEqual(-height + 2);
+    await page.mouse.wheel(0, -200);
+    await expect.poll(top, { message: "visible again after scrolling up" }).toBe(0);
+    // Once it is back, the logo is showing (on the homepage it is hidden only at the very top).
+    const logoVisible = () =>
+      page.locator("header a[aria-label]").first().evaluate((a) => getComputedStyle(a).visibility !== "hidden");
+    await expect.poll(logoVisible, { message: "logo visible when the header comes back" }).toBe(true);
+  });
+}
+
+// ---- Fellowships page ---------------------------------------------------------
+
+const HIDDEN_FELLOWSHIPS = ["Strategy and Forecasting", "AI Security"];
+
+test("fellowships page hides some programs unless ?all is in the URL", async ({ page }) => {
+  const names = () =>
+    page.locator('[class*="fellowshipName"]').evaluateAll((els) => els.map((e) => e.textContent.replace(/[→↗]/g, "").trim()));
+  await open(page, "/fellowships");
+  let shown = await names();
+  for (const n of HIDDEN_FELLOWSHIPS) expect(shown, `${n} hidden by default`).not.toContain(n);
+  expect(shown).toContain("AI Safety Fundamentals");
+  await open(page, "/fellowships?all");
+  await expect.poll(names).toEqual(expect.arrayContaining(HIDDEN_FELLOWSHIPS));
+});
+
+test("technical paper reading group sits in its own Reading groups section", async ({ page }) => {
+  await open(page, "/fellowships#reading-groups");
+  const section = page.locator("#reading-groups");
+  await expect(section.getByRole("heading", { name: "Reading groups", exact: true })).toBeVisible();
+  await expect(section.locator("#technical-paper-reading-group")).toHaveCount(1);
+  // ...and not in the fellowship list above it.
+  await expect(page.locator("#technical-paper-reading-group")).toHaveCount(1);
+  // The jump lands with the section heading clear of the sticky header.
+  const headerBottom = await page.locator("header").first().evaluate((h) => h.getBoundingClientRect().bottom);
+  const sectionTop = await section.evaluate((s) => s.getBoundingClientRect().top);
+  expect(sectionTop).toBeGreaterThanOrEqual(headerBottom - 1);
+});
+
+// ---- Typography: headlines Garamond, subheadings Roboto (not Light) -----------
+
+test("page titles are Garamond and subheadings are Roboto Medium", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop-light", "fonts don't depend on screen or theme");
+  const problems = [];
+  for (const route of ROUTES) {
+    await open(page, route);
+    const found = await page.evaluate(() => {
+      const out = [];
+      const visible = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden";
+      for (const h of document.querySelectorAll("main h1")) {
+        if (visible(h) && !/Garamond/i.test(getComputedStyle(h).fontFamily)) out.push(`h1 "${h.textContent.trim()}" is not Garamond`);
+      }
+      for (const h of document.querySelectorAll("main h3, main h4")) {
+        if (!visible(h)) continue;
+        const cs = getComputedStyle(h);
+        if (/Garamond/i.test(cs.fontFamily)) out.push(`${h.tagName} "${h.textContent.trim()}" is Garamond`);
+        if (Number(cs.fontWeight) < 400) out.push(`${h.tagName} "${h.textContent.trim()}" is Light (${cs.fontWeight})`);
+      }
+      return out;
+    });
+    problems.push(...found.map((f) => `${route}: ${f}`));
+  }
+  expect(problems).toEqual([]);
+});

@@ -4,6 +4,7 @@ import styles from "./page.module.css";
 import EventsCalendar from "./EventsCalendar";
 import { GOOGLE_ADD_URL, ICAL_URL } from "./calendarConfig";
 import { parseIcsDateTime, formatEventDay, formatEventDetails } from "../ui/eventFormat";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Events - AI Safety Group @ UChicago XLab",
@@ -71,6 +72,7 @@ export default async function Events() {
     <div className={styles.pageWrap}>
       <div className={styles.eventsContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
           <h1 className={styles.pageTitle}>Events</h1>
           <p className={styles.pageLede}>
             Check up-to-date events on our{" "}

@@ -1,6 +1,7 @@
 import React from "react";
-import FellowshipCard from "./FellowshipCard";
+import FellowshipList from "./FellowshipList";
 import styles from "./page.module.css";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Fellowships - AI Safety Group @ UChicago XLab",
@@ -32,18 +33,24 @@ const fellowships = [
     description:
       "As frontier models grow more capable and the cost of frontier-level performance continues to fall, transformative AI is approaching quickly. Navigating it well requires a coherent picture of where AGI is headed, one that integrates technical progress with the political dynamics of an AGI arms race. This reading and discussion group is dedicated to building shared understanding around the crucial questions of transformative AI. Fellows engage in forecasting informed by scaling laws, threat modeling, and a tabletop wargame exercise, culminating in each fellow writing their own AGI takeoff scenario.",
     syllabusHref: "/strategy-group",
-  },
-  {
-    name: "Technical Paper Reading Group",
-    description:
-      "This reading group cultivates technical literacy and research intuition by engaging directly with the AI safety literature. Each week, participants vote on a paper to read and discuss together. The goal of this group is to foster close reading, critical questioning, and collaborative debate about AI safety research. No fixed syllabus, and any intellectually curious individual is welcome to apply.",
-    syllabusHref: null,
+    hidden: true,
   },
   {
     name: "AI Security",
     description:
       "This fellowship introduces fellows to AI security (the study of attacks on and defenses for AI systems in adversarial settings) as a complement to the safety-focused work covered in our other programs. Fellows meet weekly to work through XLab's online AI Security course with mentorship and guidance from experienced facilitators. The curriculum builds from adversarial examples in computer vision through LLM jailbreaks, model tampering, and data poisoning and extraction attacks, with hands-on coding exercises throughout. By the end of the program, fellows will have practical familiarity with the major attack surfaces of modern AI systems and the foundation to pursue AI security research of their own.",
     syllabusHref: "https://xlabaisecurity.com/",
+    hidden: true,
+  },
+];
+
+// Shown in their own section below the fellowships.
+const readingGroups = [
+  {
+    name: "Technical Paper Reading Group",
+    description:
+      "This reading group cultivates technical literacy and research intuition by engaging directly with the AI safety literature. Each week, participants vote on a paper to read and discuss together. The goal of this group is to foster close reading, critical questioning, and collaborative debate about AI safety research. No fixed syllabus, and any intellectually curious individual is welcome to apply.",
+    syllabusHref: null,
   },
 ];
 
@@ -52,6 +59,7 @@ export default function Fellowships() {
     <div className={styles.pageWrap}>
       <div className={styles.fellowshipsContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
           <h1 className={styles.pageTitle}>Fellowships</h1>
           <p className={styles.pageLede}>
             Our fellowships are quarter-long weekly reading and discussion groups led by experienced facilitators, and are open to students from any background. Catered dinner is provided!
@@ -70,11 +78,12 @@ export default function Fellowships() {
           </p>
         </header>
 
-        <div className={styles.fellowshipGrid}>
-          {fellowships.map((fellowship) => (
-            <FellowshipCard key={fellowship.name} {...fellowship} />
-          ))}
-        </div>
+        <FellowshipList fellowships={fellowships} />
+
+        <section className={styles.readingSection} id="reading-groups">
+          <h2 className={styles.readingTitle}>Reading groups</h2>
+          <FellowshipList fellowships={readingGroups} />
+        </section>
       </div>
     </div>
   );

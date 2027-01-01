@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
+import PageContours from "../ornaments/PageContours";
 
 // `invert` marks dark-on-transparent logos that flip to light silhouettes in
 // dark mode; logos with their own dark backgrounds stay as they are.
@@ -26,6 +27,7 @@ export default function AboutUs() {
     <div className={styles.pageWrap}>
       <div className={styles.aboutContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
         <h1 className={styles.pageTitle}>About us</h1>
       </header>
 

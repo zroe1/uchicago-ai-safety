@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "XLab AI Safety Fundamentals",
@@ -332,6 +333,7 @@ export default function Fellowship() {
     <div className={styles.pageWrap}>
       <div className={styles.fellowshipContainer}>
       <header className={styles.pageHeader}>
+        <PageContours />
         
         <h1 className={styles.pageTitle}>AI Safety Fundamentals</h1>
         <p className={styles.pageLede}>

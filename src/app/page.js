@@ -23,19 +23,26 @@ const programs = [
   },
   {
     title: "Working Groups",
-    href: "/research",
+    href: "/working-groups",
     text: "Quarter-long research projects to tackle an open question in AI safety.",
   },
   {
     title: "Writing Room",
-    href: "/get-involved",
+    href: "/writing-room",
     text: "Focused writing sessions to hone your writing and communication skills.",
   },
   {
     title: "Reading Groups",
-    href: "/fellowships",
+    href: "/fellowships#reading-groups",
     text: "Advanced reading sessions focused on specific AI safety topics.",
   },
+];
+
+const photos = [
+  { src: "/photo-1.jpg", width: 3024, height: 4032, alt: "Students sharing a meal at an AI Safety Group dinner" },
+  { src: "/photo-2.jpg", width: 4096, height: 2731, alt: "Organizers carrying stacks of pizza boxes into an event" },
+  { src: "/photo-3.jpg", width: 3000, height: 2250, alt: "Students around a seminar table during a workshop" },
+  { src: "/photo-4.jpg", width: 4096, height: 3072, alt: "Audience listening to a talk in a lecture room" },
 ];
 
 const risks = [
@@ -249,38 +256,24 @@ export default async function Home() {
       </section>
 
       <section className={styles.community}>
-        <div
-          className={styles.photoStrip}
-          role="region"
-          aria-label="Community photos"
-          tabIndex={0}
-        >
-          {[1, 2, 3, 4].map((n) => (
-            <Image
-              key={n}
-              src={`/photo-${n}.jpg`}
-              alt="UChicago AI Safety community activity"
-              width={
-                n === 1
-                  ? 3024
-                  : n === 2
-                  ? 4096
-                  : n === 3
-                  ? 3000
-                  : 4096
-              }
-              height={
-                n === 1
-                  ? 4032
-                  : n === 2
-                  ? 2731
-                  : n === 3
-                  ? 2250
-                  : 3072
-              }
-              className={styles[`photo${n}`]}
-            />
-          ))}
+        <div className={styles.photoStrip} role="region" aria-label="Community photos">
+          <div className={styles.photoTrack}>
+            {/* Two copies of the set so the loop has no seam; the second is hidden from screen readers. */}
+            {[0, 1].map((copy) =>
+              photos.map((photo) => (
+                <Image
+                  key={`${copy}-${photo.src}`}
+                  src={photo.src}
+                  alt={copy ? "" : photo.alt}
+                  aria-hidden={copy ? "true" : undefined}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(max-width: 700px) 60vw, 480px"
+                  className={styles.photo}
+                />
+              ))
+            )}
+          </div>
         </div>
         <h2 className={styles.communityTitle}>
           Our students go on to work 
@@ -296,7 +289,7 @@ export default async function Home() {
               width={236}
               height={236}
               className={`${styles.orgLogo} ${
-                n === 5 ? "dark-invert-hue" : n === 6 || n === 9 ? "" : "dark-invert"
+                n === 5 ? "dark-invert-hue" : n === 9 ? styles.grayscale : "dark-invert"
               }`}
             />
           ))}

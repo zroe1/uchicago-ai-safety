@@ -7,7 +7,9 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
   const [showMessage, setShowMessage] = useState(false);
 
   return (
-    <div className={`${styles.fellowshipCard} ${syllabusHref ? styles.linked : ""}`}>
+    <div
+      id={name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}
+      className={`${styles.fellowshipCard} ${syllabusHref ? styles.linked : ""}`}>
       <h2 className={styles.fellowshipName}>
         {syllabusHref?.startsWith("/") ? (
           <Link href={syllabusHref} className={styles.fellowshipNameLink}>

@@ -13,7 +13,7 @@
 .involvement {
   position: relative;
   box-sizing: border-box;
-  padding: clamp(64px, 8vw, 112px) var(--page-pad);
+  padding: clamp(40px, 5vw, 68px) var(--page-pad);
 }
 
 .hero > *,
@@ -234,8 +234,8 @@
 .riskGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 5vw, 72px) clamp(40px, 7vw, 120px);
-  margin-top: clamp(40px, 5vw, 64px);
+  gap: 3rem clamp(40px, 7vw, 120px);
+  margin-top: 2.5rem;
 }
 
 .riskItem h3 {
@@ -288,7 +288,7 @@
 /* The background mark is internal-facing only (guide 04). */
 /* --- Events --- */
 .eventList {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   border-top: 1.5px solid var(--ink);
 }
 
@@ -314,7 +314,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-size: 0.875rem; /* quieter than the event name */
+  font-size: 1rem; /* quieter than the event name */
   color: var(--ink);
   text-align: right;
 }
@@ -350,21 +350,44 @@
 }
 
 /* --- Community --- */
+/* Photo carousel: full window width, drifting slowly left on a loop. */
 .community > .photoStrip {
-  display: grid;
-  grid-template-columns: 0.75fr 1.25fr 1fr 1.25fr;
-  gap: 1rem;
-  margin-bottom: 3.5rem;
+  max-width: none;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 2.5rem;
+  overflow: hidden;
 }
 
-.photo1,
-.photo2,
-.photo3,
-.photo4 {
+.photoTrack {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: photoDrift 60s linear infinite;
+}
+
+.photo {
   display: block;
-  width: 100%;
-  height: clamp(160px, 20vw, 280px);
+  flex: none;
+  width: auto;
+  height: clamp(180px, 21vw, 300px);
   object-fit: cover;
+}
+
+/* The track holds the set twice, so moving it by half (plus half a gap) loops cleanly. */
+@keyframes photoDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community > .photoStrip {
+    overflow-x: auto;
+  }
+
+  .photoTrack {
+    animation: none;
+  }
 }
 
 .community > .logoGrid {
@@ -381,6 +404,11 @@
   height: 64px;
   object-fit: contain;
   justify-self: center;
+}
+
+/* The New York seal: no color, in either theme. */
+.grayscale {
+  filter: grayscale(1);
 }
 
 /* --- Get involved: white on solid maroon --- */
@@ -454,10 +482,6 @@
 
   .programStrip {
     grid-template-columns: 1fr;
-  }
-
-  .community > .photoStrip {
-    grid-template-columns: 1fr 1fr;
   }
 
   .eventLink {

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Research - AI Safety Group @ UChicago XLab",
@@ -73,6 +74,7 @@ export default function Research() {
     <div className={styles.pageWrap}>
       <div className={styles.researchContainer}>
       <header className={styles.pageHeader}>
+        <PageContours />
         <h1 className={styles.pageTitle}>Research</h1>
         <p className={styles.pageLede}>
           Applications for research working groups are currently closed and expected to open in early January for Winter 2027. Join our 

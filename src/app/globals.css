@@ -36,7 +36,7 @@
   /* Type scale (style guide 03). Garamond never below 24px. */
   --fs-display: clamp(2.5rem, 4.4vw, 3.5rem);   /* 40–56px  page/hero headlines */
   --fs-h2: clamp(1.875rem, 3vw, 2.5rem);        /* 30–40px  section headlines */
-  --fs-h3: 1.5rem;                              /* 24px     Garamond sub-heads */
+  --fs-h3: 1.5625rem;                           /* 25px     Roboto Medium sub-heads */
   --fs-item: 1.0625rem;                         /* 17px     Roboto Medium item titles */
   --fs-lede: 1.125rem;                          /* 18px */
   --fs-body: 1rem;                              /* 16px */
@@ -86,7 +86,10 @@ html,
 body,
 main {
   background: var(--paper);
+  /* clip, not hidden: hidden turns these into scroll containers, which
+     breaks the sticky header. */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -123,6 +126,15 @@ h6 {
   line-height: var(--lh-tight);
   color: var(--ink);
   text-wrap: balance;
+}
+
+/* Subheadings: Roboto Medium (never Light). Section headlines stay Garamond. */
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
 }
 
 strong,

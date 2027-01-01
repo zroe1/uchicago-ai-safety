@@ -8,29 +8,65 @@ import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about-us" },
-  { label: "Programs", href: "/fellowships", disclosure: true },
+  {
+    label: "About",
+    href: "/about-us",
+    children: [
+      { label: "About us", href: "/about-us" },
+      { label: "Team", href: "/leadership" },
+    ],
+  },
+  {
+    label: "Programs",
+    href: "/fellowships",
+    children: [
+      { label: "Fellowships", href: "/fellowships" },
+      { label: "Reading Groups", href: "/fellowships#reading-groups" },
+      { label: "Working Groups", href: "/working-groups" },
+      { label: "Writing Room", href: "/writing-room" },
+      { label: "Summer Research Fellowship", href: "/research" },
+    ],
+  },
   { label: "Events", href: "/events" },
   { label: "Research", href: "/research" },
-  { label: "Team", href: "/leadership" },
-];
-
-const programs = [
-  { label: "Fellowships", href: "/fellowships" },
-  { label: "Reading Groups", href: "/ai-safety-fundamentals" },
-  { label: "Working Groups", href: "/strategy-group" },
-  { label: "Writing Groups", href: "/get-involved" },
-  { label: "Summer Research Fellowship", href: "/research" },
 ];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isProgramsOpen, setIsProgramsOpen] = useState(false);
+  // Label of the dropdown that is open, or null.
+  const [openMenu, setOpenMenu] = useState(null);
   const pathname = usePathname();
+  // Hide the bar while scrolling down, bring it back on any scroll up.
+  const [isHidden, setIsHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      const navHeight =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 72;
+      setIsScrolled(y > navHeight);
+      if (Math.abs(y - lastY) < 6) return; // ignore jitter
+      setIsHidden(y > lastY && y > navHeight);
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
   useEffect(() => {
     setIsMenuOpen(false);
-    setIsProgramsOpen(false);
+    setOpenMenu(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -50,20 +86,22 @@ const Header = () => {
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
         setIsMenuOpen(false);
-        setIsProgramsOpen(false);
+        setOpenMenu(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
-  const isActive = (item) =>
-    pathname === item.href ||
-    (item.children && item.children.some((child) => pathname === child.href));
-
   return (
     <>
-      <header className={`${styles.header} ${pathname === '/' ? styles.homeHeader : styles.interiorHeader}`}>
+      <header
+        className={[
+          styles.header,
+          pathname === '/' ? styles.homeHeader : styles.interiorHeader,
+          isScrolled ? styles.scrolled : '',
+          isHidden && !isMenuOpen && !openMenu ? styles.hidden : '',
+        ].join(' ')}>
         <div className={styles.container}>
           <Link href="/" className={styles.logoContainer} aria-label="AI Safety Group at UChicago XLab">
             <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
@@ -72,39 +110,36 @@ const Header = () => {
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
             <ul className={styles.navList}>
-              {navItems.map((item) => (
-                <li
-                  key={item.label}
-                  className={styles.navItem}
-                  onMouseEnter={item.disclosure ? () => setIsProgramsOpen(true) : undefined}
-                  onMouseLeave={item.disclosure ? () => setIsProgramsOpen(false) : undefined}
-                >
-                  {item.disclosure ? (
+              {navItems.map((item) => {
+                const menuId = `${item.label.toLowerCase()}-menu`;
+                const active = pathname === item.href ||
+                  (item.children || []).some((child) => pathname === child.href);
+                return (
+                  <li
+                    key={item.label}
+                    className={`${styles.navItem} ${item.children ? styles.dropdownParent : ''}`}
+                    onMouseEnter={item.children ? () => setOpenMenu(item.label) : undefined}
+                    onMouseLeave={item.children ? () => setOpenMenu(null) : undefined}
+                  >
                     <Link
                       href={item.href}
-                      className={`${styles.navLink} ${styles.programsButton} ${pathname === item.href ? styles.navLinkActive : ''}`}
-                      aria-expanded={isProgramsOpen}
-                      aria-controls="programs-menu">
+                      className={`${styles.navLink} ${item.children ? styles.programsButton : ''} ${active ? styles.navLinkActive : ''}`}
+                      aria-expanded={item.children ? openMenu === item.label : undefined}
+                      aria-controls={item.children ? menuId : undefined}>
                       {item.label}
                     </Link>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className={`${styles.navLink} ${pathname === item.href ? styles.navLinkActive : ''}`}>
-                      {item.label}
-                    </Link>
-                  )}
-                  {item.disclosure && isProgramsOpen && (
-                    <ul id="programs-menu" className={styles.dropdown}>
-                      {programs.map((program) => (
-                        <li key={program.label}>
-                          <Link href={program.href} className={styles.dropdownLink}>{program.label}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
+                    {item.children && openMenu === item.label && (
+                      <ul id={menuId} className={styles.dropdown}>
+                        {item.children.map((child) => (
+                          <li key={child.label}>
+                            <Link href={child.href} className={styles.dropdownLink}>{child.label}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -127,34 +162,31 @@ const Header = () => {
           <ul className={styles.mobileNavList}>
             {navItems.map((item) => (
               <li key={item.label}>
-                {item.disclosure ? (
+                {item.children ? (
                   <>
                     <button
                       type="button"
                       className={styles.mobileNavLink}
-                      aria-expanded={isProgramsOpen}
-                      onClick={() => setIsProgramsOpen((open) => !open)}>
+                      aria-expanded={openMenu === item.label}
+                      onClick={() => setOpenMenu((open) => (open === item.label ? null : item.label))}>
                       {item.label}
                     </button>
-                    <Link href="/fellowships" className={styles.mobileNavLink}>
-                      View all programs
-                    </Link>
+                    {openMenu === item.label && (
+                      <ul className={styles.mobileSubList}>
+                        {item.children.map((child) => (
+                          <li key={child.label}>
+                            <Link href={child.href} className={styles.mobileSubLink}>
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </>
                 ) : (
                   <Link href={item.href} className={styles.mobileNavLink}>
                     {item.label}
                   </Link>
-                )}
-                {item.disclosure && isProgramsOpen && (
-                  <ul className={styles.mobileSubList}>
-                    {programs.map((program) => (
-                      <li key={program.label}>
-                        <Link href={program.href} className={styles.mobileSubLink}>
-                          {program.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
                 )}
               </li>
             ))}

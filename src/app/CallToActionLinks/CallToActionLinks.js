@@ -12,7 +12,7 @@ const actions = [
   {
     title: "Apply to Working Groups",
     description: "Do research with us across the technical, strategic, and governance dimensions of AI safety.",
-    href: "/research",
+    href: "/working-groups",
     internal: true,
   },
   {

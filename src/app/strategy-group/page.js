@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Strategy and Forecasting - AI Safety Group @ UChicago XLab",
@@ -191,6 +192,7 @@ export default function StrategyGroup() {
     <div className={styles.pageWrap}>
       <div className={styles.strategyContainer}>
       <header className={styles.pageHeader}>
+        <PageContours />
         
         <h1 className={styles.pageTitle}>Strategy and Forecasting</h1>
         <p className={styles.pageLede}>

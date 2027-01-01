@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
 import LeadershipApplyButton from "./LeadershipApplyButton";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Get Involved - AI Safety Group @ UChicago XLab",
@@ -15,6 +16,7 @@ export default function GetInvolved() {
     <div className={styles.pageWrap}>
       <div className={styles.getInvolvedContainer}>
       <header className={styles.pageHeader}>
+        <PageContours />
         
         <h1 className={styles.pageTitle}>Get involved</h1>
       </header>
@@ -48,8 +50,8 @@ export default function GetInvolved() {
           </a>
           .
         </p>
-        <Link href="/research" className={styles.actionButton}>
-          Explore our research
+        <Link href="/working-groups" className={styles.actionButton}>
+          See the working groups
         </Link>
       </section>
 

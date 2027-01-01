@@ -74,7 +74,7 @@
 }
 
 .fellowshipName {
-  font-family: var(--serif);
+  font-family: var(--sans);
   color: var(--ink);
   font-size: var(--fs-h3);
   line-height: 1.15;
@@ -194,4 +194,29 @@
 
 .linked:hover .fellowshipDescription {
   color: var(--ink);
+}
+
+/* Anchor targets (e.g. #technical-paper-reading-group) clear the sticky header. */
+.fellowshipCard {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.readingSection {
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+/* Section headline: Garamond, like "Fellowships" above. */
+.readingTitle {
+  font-size: var(--fs-h2);
+  margin: 0 0 2rem;
+}
+
+.readingSection .fellowshipGrid {
+  margin-top: 0;
+}
+
+.readingSection {
+  scroll-margin-top: calc(var(--nav-height) + 8px);
 }

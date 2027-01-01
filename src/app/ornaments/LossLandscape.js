@@ -136,7 +136,7 @@ export default function LossLandscape({
   interactive = true,
   outcome = "random", // "random" | "stuck" (ball settles in a trap)
   tone = "paper", // "paper" | "maroon" (white lines on a maroon section)
-  fade = "down", // "down" | "left"
+  fade = "down", // "down" | "left" | "page"
 }) {
   const canvasRef = useRef(null);
 
@@ -399,7 +399,7 @@ export default function LossLandscape({
   return (
     <canvas
       ref={canvasRef}
-      className={`${styles.canvas} ${fade === "left" ? styles.fadeLeft : styles.fade}`}
+      className={`${styles.canvas} ${fade === "left" ? styles.fadeLeft : fade === "page" ? styles.fadePage : styles.fade}`}
       aria-hidden="true"
     />
   );

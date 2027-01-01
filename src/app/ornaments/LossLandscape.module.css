@@ -45,3 +45,25 @@
 .droppable.outOfReach {
   cursor: auto;
 }
+
+/* Subpage title blocks: like the hero, lines fade out toward the title on the
+   left; on phones they keep to the top-right corner, clear of the title. */
+.fadePage {
+  mask-image:
+    linear-gradient(270deg, #000 0, #000 30%, rgba(0, 0, 0, 0.3) 50%, transparent 68%),
+    linear-gradient(180deg, #000 0, #000 80%, transparent 97%);
+  -webkit-mask-image:
+    linear-gradient(270deg, #000 0, #000 30%, rgba(0, 0, 0, 0.3) 50%, transparent 68%),
+    linear-gradient(180deg, #000 0, #000 80%, transparent 97%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+@media (max-width: 700px) {
+  .fadePage {
+    mask-image: linear-gradient(200deg, #000 0, rgba(0, 0, 0, 0.5) 8%, transparent 18%);
+    -webkit-mask-image: linear-gradient(200deg, #000 0, rgba(0, 0, 0, 0.5) 8%, transparent 18%);
+    mask-composite: add;
+    -webkit-mask-composite: source-over;
+  }
+}

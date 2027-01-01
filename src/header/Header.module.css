@@ -255,6 +255,20 @@
   padding: 0.85rem 0;
 }
 
+/* Dropdown toggles are <button>s: strip the browser's button look. */
+button.mobileNavLink {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+button.mobileNavLink[aria-expanded="true"] {
+  color: var(--maroon);
+}
+
 .mobileNavLink:hover {
   color: var(--maroon);
 }
@@ -350,16 +364,35 @@
   box-sizing: border-box;
 }
 
-.homeHeader {
-  position: absolute;
-  left: 0;
-  right: 0;
-  background: transparent;
-  border-bottom: 0;
+.header {
+  transition: transform 0.25s ease;
 }
 
-.homeHeader .logoContainer {
+.hidden {
+  transform: translateY(-100%);
+}
+
+/* Home: transparent over the hero at the top of the page; once scrolled, it
+   comes back as the normal solid bar with the logo. */
+.homeHeader {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.homeHeader:not(.scrolled) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.homeHeader:not(.scrolled) .logoContainer {
   visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
 }
 
 .navLink,

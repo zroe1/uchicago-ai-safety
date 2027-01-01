@@ -1,5 +1,6 @@
 import styles from "./page.module.css";
 import LeadershipMember from "./LeadershipMember";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Leadership Team - AI Safety Group @ UChicago XLab",
@@ -82,6 +83,7 @@ export default function LeadershipPage() {
     <div className={styles.pageWrap}>
       <div className={styles.leadershipContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
         
         <h1 className={styles.pageTitle}>Leadership</h1>
         <p className={styles.pageLede}>

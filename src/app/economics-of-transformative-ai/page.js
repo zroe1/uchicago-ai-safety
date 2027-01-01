@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./page.module.css";
+import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
   title: "Economics of Transformative AI - AI Safety Group @ UChicago XLab",
@@ -123,6 +124,7 @@ export default function EconomicsOfTransformativeAI() {
     <div className={styles.pageWrap}>
       <div className={styles.fellowshipContainer}>
         <header className={styles.pageHeader}>
+          <PageContours />
           
           <h1 className={styles.pageTitle}>Economics of Transformative AI</h1>
           <p className={styles.pageLede}>

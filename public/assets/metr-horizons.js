@@ -18,7 +18,7 @@ const template = `
 *{box-sizing:border-box}figure,p{margin:0}a{color:inherit;text-underline-offset:3px}
 header,.controls,.bottom,.legend,.group,.reading{display:flex;align-items:center;flex-wrap:wrap}
 header,.bottom,.reading{justify-content:space-between;gap:12px}
-h3{font:500 clamp(24px,2.2cqw,30px)/1.1 var(--serif,'EB Garamond',serif);letter-spacing:-.02em;margin:0}
+h3{font:500 clamp(24px,2.2cqw,30px)/1.15 var(--sans,Roboto,sans-serif);letter-spacing:-.01em;margin:0}
 .controls{gap:14px}.group{gap:0;border:1px solid var(--c-axis)}
 button,select{border:0;border-radius:0;background:transparent;color:var(--ink,#1a1815);cursor:pointer;font:inherit;font-size:15px;padding:8px 13px;min-height:36px}
 button:hover,select:hover{background:var(--fog,#f0f0ec)}

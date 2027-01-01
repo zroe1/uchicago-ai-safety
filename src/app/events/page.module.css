@@ -101,7 +101,7 @@
 }
 
 .eventName {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: var(--fs-h3);
   line-height: 1.15;
   font-weight: 500;
