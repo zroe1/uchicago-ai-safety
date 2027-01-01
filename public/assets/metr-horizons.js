@@ -77,7 +77,7 @@ class MetrHorizons extends HTMLElement {
   const ci=(d,k)=>duration(d[k+'_low_min'])+' – '+duration(d[k+'_high_min']);
   const red='var(--red)',gray='var(--c-ink)';
   const line=(x1,y1,x2,y2,stroke,dash='')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" style="stroke:${stroke}" stroke-dasharray="${dash||'none'}"/>`;
-  const text=(x,y,t,a='start',c=gray,size=15)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}" font-size="${size}">${t}</text>`;
+  const text=(x,y,t,a='start',c=gray,size=15,weight)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}${weight?`;font-weight:${weight}`:''}" font-size="${size}">${t}</text>`;
   $('tbody').innerHTML=data.map(d=>`<tr><td>${d.model}</td><td>${labelDate(d)}</td>${['p50','p80'].map(k=>`<td>${duration(d[k+'_min'])} (${ci(d,k)})</td>`).join('')}<td>${d.suite}</td></tr>`).join('');
   function draw(){
    W=Math.round(plot.clientWidth); if(W<100)return;
@@ -101,7 +101,7 @@ class MetrHorizons extends HTMLElement {
    if(rate===50){
     const b=y(960);
     s+=`<rect x="${left}" y="${top}" width="${right-left}" height="${b-top}" fill="none"/>`;
-    s+=text(left+5,Math.max(15,b-8),'Unreliable above 16 hr','start',red,12);
+    s+=text(left+5,Math.max(17,b-8),'Unreliable above 16 hr','start',red,14,400);
    }
    const yt=log?[1/60,5/60,.5,1,2,5,10,20,30,60,90,120,180,240,480,720,960]:
        rate===50?[0,240,480,720,960,1200]:[0,30,60,90,120,150,180,210];
