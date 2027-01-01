@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 import GridFade from "@/app/ornaments/GridFade";
+import Arrow from "../ui/Arrow";
 
 export default function ComingSoon() {
   return (
@@ -19,7 +20,7 @@ export default function ComingSoon() {
         We&#39;re still working on it — please check back soon!
       </p>
       <Link href="/" className={styles.homeLink}>
-        Back to home <span aria-hidden="true">→</span>
+        Back to home<Arrow />
       </Link>
       </div>
     </div>

@@ -200,3 +200,38 @@ body.menu-open {
 h1 {
   margin: 0;
 }
+
+/* --- Link arrows (src/app/ui/Arrow.js) ---
+ * One template for every arrow on the site:
+ *   →  goes to another page on this site, and nudges right on hover
+ *   ↗  leaves the site (new tab, email), and nudges up-right on hover
+ * The arrow keeps one colour: maroon, or the link's own colour where a
+ * container sets --arrow-color: currentColor (white band, filled buttons).
+ * A card whose whole block is the link adds .arrow-host so hovering anywhere
+ * in it moves the arrow. */
+.arrow {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--arrow-color, var(--maroon));
+  transition: transform 0.2s ease;
+}
+
+a:hover .arrow,
+a:focus-visible .arrow,
+.arrow-host:hover .arrow,
+.arrow-host:focus-within .arrow {
+  transform: translateX(3px);
+}
+
+a:hover .arrow-ext,
+a:focus-visible .arrow-ext,
+.arrow-host:hover .arrow-ext,
+.arrow-host:focus-within .arrow-ext {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+}

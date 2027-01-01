@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "../ui/programPage.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Working Groups - AI Safety Group @ UChicago XLab",
@@ -120,7 +121,7 @@ export default function WorkingGroups() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.actionLink}>
-            Read the full Autumn 2026 announcement
+            Read the full Autumn 2026 announcement<Arrow external />
           </a>
         </section>
 
@@ -146,7 +147,7 @@ export default function WorkingGroups() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.actionLink}>
-            Apply for a microgrant
+            Apply for a microgrant<Arrow external />
           </a>
         </section>
       </div>

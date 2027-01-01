@@ -120,6 +120,10 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.applyButton {
+  --arrow-color: currentColor; /* white with the text when the button fills */
+}
+
 .applyButton:hover {
   background-color: var(--maroon-fill);
   color: #fff;
@@ -170,13 +174,10 @@
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.fellowshipNameLink span {
-  display: inline-block;
-  margin-left: 0.3em;
-  font-family: var(--sans);
+/* The arrow itself is the shared one (globals.css); it also moves when the
+ * pointer is anywhere on the card, since the whole card is the link. */
+.fellowshipNameLink :global(.arrow) {
   font-size: 0.75em;
-  color: var(--maroon);
-  transition: transform 0.2s ease;
 }
 
 /* Stretch the title link over the whole block. */
@@ -191,9 +192,12 @@
   color: var(--maroon);
 }
 
-.linked:hover .fellowshipNameLink span,
-.fellowshipNameLink:focus-visible span {
+.linked:hover .fellowshipNameLink :global(.arrow) {
   transform: translateX(3px);
+}
+
+.linked:hover .fellowshipNameLink :global(.arrow-ext) {
+  transform: translate(2px, -2px);
 }
 
 .linked:hover .fellowshipDescription {

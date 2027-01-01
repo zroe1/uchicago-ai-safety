@@ -5,6 +5,7 @@ import EventsCalendar from "./EventsCalendar";
 import { GOOGLE_ADD_URL, ICAL_URL } from "./calendarConfig";
 import { parseEvents, splitEvents } from "./ics";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Events - AI Safety Group @ UChicago XLab",
@@ -48,7 +49,7 @@ function EventRow({ event, past = false }) {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.registerLink}>
-            Register <span aria-hidden="true">→</span>
+            Register<Arrow external />
           </a>
         )}
         {event.href && (
@@ -57,7 +58,7 @@ function EventRow({ event, past = false }) {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.learnMoreLink}>
-            Learn more <span aria-hidden="true">→</span>
+            Learn more<Arrow external />
           </a>
         )}
       </div>

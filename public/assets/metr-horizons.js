@@ -36,6 +36,7 @@ select{border:1px solid var(--c-axis);max-width:100%;padding:5px 8px}
 .bottom{margin-top:8px;border-bottom:1px solid var(--c-grid);padding-bottom:15px}
 .hint{font-size:15px;color:var(--c-muted)}
 figcaption{margin-top:12px;color:var(--c-muted);font-size:15px;line-height:1.5}
+.arrow{display:inline-block;margin-left:.3em;font-weight:400;color:var(--maroon,#800000);transition:transform .2s ease}a:hover .arrow,a:focus-visible .arrow{transform:translate(2px,-2px)}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @container(max-width:640px){.controls{gap:8px}button{padding:7px 10px}.legend{font-size:12px;gap:12px}.intro{margin-bottom:12px}.bottom{gap:8px}.bottom select{width:100%}.tip{padding:9px 11px}.tip strong{font-size:15px}.reading{margin:4px 0}.value{font-size:20px}.lens{height:45px;width:92px}.hint{font-size:13px}}
 </style>
@@ -56,7 +57,7 @@ figcaption{margin-top:12px;color:var(--c-muted);font-size:15px;line-height:1.5}
 <div class="sr" role="status" aria-live="polite"></div>
 <figcaption>
 Adapted from <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">METR Time Horizons</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), updated September 8, 2026. Estimates above 16 hours are unreliable. The line connects successive records among measured models.
-<a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">Data and methodology ↗</a>
+<a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">Data and methodology<span class="arrow" aria-hidden="true">↗</span></a>
 </figcaption></figure>`;
 class MetrHorizons extends HTMLElement {
  constructor(){super();this.attachShadow({mode:'open'}).innerHTML=template}

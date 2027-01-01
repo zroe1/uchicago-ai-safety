@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
+import Arrow from "../ui/Arrow";
 
 export default function FellowshipCard({ name, description, syllabusHref, applyHref, comingSoonText = "Syllabus coming soon" }) {
   const [showMessage, setShowMessage] = useState(false);
@@ -13,11 +14,11 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
       <h2 className={styles.fellowshipName}>
         {syllabusHref?.startsWith("/") ? (
           <Link href={syllabusHref} className={styles.fellowshipNameLink}>
-            {name}<span aria-hidden="true">→</span>
+            {name}<Arrow />
           </Link>
         ) : syllabusHref ? (
           <a href={syllabusHref} target="_blank" rel="noopener noreferrer" className={styles.fellowshipNameLink}>
-            {name}<span aria-hidden="true">↗</span>
+            {name}<Arrow external />
           </a>
         ) : (
           name
@@ -27,7 +28,7 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
       <div className={styles.cardFooter}>
         {applyHref ? (
           <a href={applyHref} target="_blank" rel="noopener noreferrer" className={styles.applyButton}>
-            Apply
+            Apply<Arrow external />
           </a>
         ) : (
           <button className={styles.applyButton} onClick={() => setShowMessage(!showMessage)}>

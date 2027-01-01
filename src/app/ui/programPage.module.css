@@ -132,10 +132,6 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.actionLink::after {
-  content: " →";
-}
-
 .actionLink:hover {
   color: var(--maroon);
   border-color: var(--maroon);

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import styles from "./CallToActionLinks.module.css";
+import Arrow from "../ui/Arrow";
 
 const actions = [
   {
@@ -46,8 +47,8 @@ const CallToActionLinks = () => {
             <>
               <h3 className={styles.cardTitle}>{action.title}</h3>
               <p className={styles.cardDescription}>{action.description}</p>
-              <span className={styles.cardArrow} aria-hidden="true">
-                →
+              <span className={styles.cardArrow}>
+                <Arrow external={!action.internal} />
               </span>
             </>
           );

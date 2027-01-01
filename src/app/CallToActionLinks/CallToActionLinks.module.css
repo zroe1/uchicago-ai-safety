@@ -86,12 +86,10 @@
   margin-top: auto;
   font-family: var(--sans);
   font-size: 1rem;
-  color: var(--maroon);
-  transition: transform 0.2s ease;
 }
 
-.card:hover .cardArrow {
-  transform: translateX(4px);
+.cardArrow :global(.arrow) {
+  margin-left: 0;
 }
 
 @media (max-width: 900px) {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./LeadershipMember.module.css";
+import Arrow from "../ui/Arrow";
 
 function getInitials(name) {
   return name
@@ -36,7 +37,7 @@ export default function LeadershipMember({ imgUrl, memberName, memberRole, membe
           rel="noopener noreferrer"
           className={styles.bookingLink}
         >
-          Book a meeting
+          Book a meeting<Arrow external />
         </a>
       )}
     </div>

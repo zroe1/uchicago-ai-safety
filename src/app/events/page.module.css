@@ -169,17 +169,8 @@
   transition: opacity 0.2s ease;
 }
 
-.registerLink span {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
 .registerLink:hover {
   opacity: 0.8;
-}
-
-.registerLink:hover span {
-  transform: translateX(3px);
 }
 
 .learnMoreLink {

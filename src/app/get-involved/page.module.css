@@ -126,6 +126,10 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.actionButton {
+  --arrow-color: currentColor; /* white with the text when the button fills */
+}
+
 .actionButton:hover {
   background-color: var(--maroon-fill);
   color: #fff;

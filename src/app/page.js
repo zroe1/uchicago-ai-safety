@@ -5,6 +5,7 @@ import MetrHorizons from "./MetrHorizons";
 import LossLandscape from "./ornaments/LossLandscape";
 import { ICAL_URL } from "./events/calendarConfig";
 import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/eventFormat";
+import Arrow from "./ui/Arrow";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -162,6 +163,7 @@ export default async function Home() {
             </Link>
             <Link href="/about-us" className={styles.heroCtaSecondary}>
               Learn more
+              <Arrow />
             </Link>
           </div>
         </div>
@@ -196,6 +198,7 @@ export default async function Home() {
         </div>
         <Link href="/about-us" className={styles.moreRisks}>
           More on AI safety
+          <Arrow />
         </Link>
       </section>
 
@@ -213,7 +216,7 @@ export default async function Home() {
             <Link href={program.href} className={styles.programCard} key={program.title}>
               <h3>
                 {program.title}
-                <b aria-hidden="true"> →</b>
+                <Arrow />
               </h3>
               <p>{program.text}</p>
             </Link>
@@ -221,6 +224,7 @@ export default async function Home() {
         </div>
         <Link href="/fellowships" className={styles.applyLink}>
           Apply to our programs
+          <Arrow />
         </Link>
       </section>
 
@@ -238,7 +242,7 @@ export default async function Home() {
               >
                 <span>
                   {event.name}
-                  <b aria-hidden="true"> ↗</b>
+                  <Arrow external />
                 </span>
                 <small>
                   <time>{event.day}</time>
@@ -252,6 +256,7 @@ export default async function Home() {
         </div>
         <Link href="/events" className={styles.browseEvents}>
           Browse all events
+          <Arrow />
         </Link>
       </section>
 
@@ -309,16 +314,16 @@ export default async function Home() {
         </p>
         <div className={styles.involvementLinks}>
           <a href="https://lists.uchicago.edu/web/info/aisafety" target="_blank" rel="noopener noreferrer">
-            Sign up to our mailing list <b aria-hidden="true">↗</b>
+            Sign up to our mailing list <Arrow external />
           </a>
           <a href="https://join.slack.com/t/xlab-uchicago/shared_invite/zt-47zdem4lv-vncDwWYv3WTBCHvK8ZgN8Q" target="_blank" rel="noopener noreferrer">
-            Join our Slack <b aria-hidden="true">↗</b>
+            Join our Slack <Arrow external />
           </a>
           <Link href="/leadership">
-            Meet with a student advisor <b aria-hidden="true">↗</b>
+            Meet with a student advisor <Arrow />
           </Link>
           <a href="mailto:julianhuang@uchicago.edu">
-            Email us <b aria-hidden="true">↗</b>
+            Email us <Arrow external />
           </a>
         </div>
       </section>

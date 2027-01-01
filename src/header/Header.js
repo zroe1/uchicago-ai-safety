@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 import ThemeToggle from "./ThemeToggle";
+import Arrow from "../app/ui/Arrow";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -137,7 +138,7 @@ const Header = () => {
                               className={styles.dropdownLink}
                               {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                               {child.label}
-                              {child.external && <span aria-hidden="true"> ↗</span>}
+                              {child.external && <Arrow external />}
                             </Link>
                           </li>
                         ))}
@@ -193,7 +194,7 @@ const Header = () => {
                               className={styles.mobileSubLink}
                               {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                               {child.label}
-                              {child.external && <span aria-hidden="true"> ↗</span>}
+                              {child.external && <Arrow external />}
                             </Link>
                           </li>
                         ))}
@@ -209,7 +210,7 @@ const Header = () => {
             ))}
             <li>
               <Link href="/get-involved" className={styles.mobileCtaLink}>
-                Get Involved <span aria-hidden="true">→</span>
+                Get Involved<Arrow />
               </Link>
             </li>
             <li className={styles.mobileToggleRow}>

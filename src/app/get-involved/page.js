@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import LeadershipApplyButton from "./LeadershipApplyButton";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Get Involved - AI Safety Group @ UChicago XLab",
@@ -82,7 +83,7 @@ export default function GetInvolved() {
           target="_blank"
           rel="noopener noreferrer"
           className={styles.actionButton}>
-          Join our Slack
+          Join our Slack<Arrow external />
         </a>
       </section>
 
@@ -96,7 +97,7 @@ export default function GetInvolved() {
           target="_blank"
           rel="noopener noreferrer"
           className={styles.actionButton}>
-          Join our mailing list
+          Join our mailing list<Arrow external />
         </a>
       </section>
 

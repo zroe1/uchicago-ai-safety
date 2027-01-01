@@ -80,16 +80,14 @@
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.risks > .moreRisks,
+.risks > .moreRisks {
+  margin-left: auto;
+  margin-right: max(0px, calc((100% - var(--content-max)) / 2));
+}
+
 .programs > .applyLink,
 .events > .browseEvents {
   margin-left: max(0px, calc((100% - var(--content-max)) / 2));
-}
-
-.moreRisks::after,
-.applyLink::after,
-.browseEvents::after {
-  content: " →";
 }
 
 .moreRisks:hover,
@@ -179,10 +177,6 @@
   text-decoration-color: var(--link-line);
 }
 
-.heroCtaSecondary::after {
-  content: " →";
-}
-
 .heroCtaSecondary:hover {
   color: var(--maroon);
   text-decoration-color: var(--maroon);
@@ -256,7 +250,7 @@
 }
 
 /* --- Programs --- */
-/* Each program block is a link: title turns maroon and the arrow nudges. */
+/* Each program block is a link: title turns maroon and the arrow nudges (globals.css). */
 .programCard {
   display: block;
   color: inherit;
@@ -271,23 +265,11 @@
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.programCard b {
-  display: inline-block;
-  margin-left: 0.3em;
-  font-weight: 400;
-  color: var(--maroon);
-  transition: transform 0.2s ease;
-}
-
 .programCard:hover h3,
 .programCard:focus-visible h3 {
   color: var(--maroon);
 }
 
-.programCard:hover b,
-.programCard:focus-visible b {
-  transform: translateX(3px);
-}
 
 /* The background mark is internal-facing only (guide 04). */
 /* --- Events --- */
@@ -327,22 +309,9 @@
   color: var(--muted);
 }
 
-.eventLink b {
-  display: inline-block;
-  margin-left: 0.3em;
-  font-weight: 400;
-  color: var(--maroon);
-  transition: transform 0.2s ease;
-}
-
 .eventLink:hover,
 .eventLink:focus-visible {
   color: var(--maroon);
-}
-
-.eventLink:hover b,
-.eventLink:focus-visible b {
-  transform: translate(2px, -2px);
 }
 
 .eventEmpty {
@@ -473,8 +442,8 @@
   padding-left: 0.4rem;
 }
 
-.involvementLinks b {
-  font-weight: 400;
+.involvementLinks a {
+  --arrow-color: currentColor; /* white arrows on the maroon band */
 }
 
 /* --- Responsive --- */

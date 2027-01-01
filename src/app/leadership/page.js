@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import LeadershipMember from "./LeadershipMember";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Leadership Team - AI Safety Group @ UChicago XLab",
@@ -189,7 +190,7 @@ export default function LeadershipPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${styles.inlineLink} ${styles.simpleBooking}`}>
-                  Book a meeting
+                  Book a meeting<Arrow external />
                 </a>
               )}
             </div>
