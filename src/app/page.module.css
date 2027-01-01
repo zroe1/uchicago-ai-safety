@@ -378,6 +378,12 @@
   object-fit: cover;
 }
 
+/* Hold still while someone is looking at a photo (mouse or keyboard focus). */
+.photoStrip:hover .photoTrack,
+.photoStrip:focus-visible .photoTrack {
+  animation-play-state: paused;
+}
+
 /* The track holds the set twice, so moving it by half (plus half a gap) loops cleanly. */
 @keyframes photoDrift {
   from { transform: translateX(0); }

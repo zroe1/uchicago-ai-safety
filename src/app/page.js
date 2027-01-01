@@ -256,7 +256,7 @@ export default async function Home() {
       </section>
 
       <section className={styles.community}>
-        <div className={styles.photoStrip} role="region" aria-label="Community photos">
+        <div className={styles.photoStrip} role="region" aria-label="Community photos (hover or focus to pause)" tabIndex={0}>
           <div className={styles.photoTrack}>
             {/* Two copies of the set so the loop has no seam; the second is hidden from screen readers. */}
             {[0, 1].map((copy) =>
