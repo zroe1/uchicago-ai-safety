@@ -49,8 +49,7 @@ th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--c-grid);white-space:n
 <select id="scale" aria-label="Vertical scale"><option value="linear">Linear scale</option><option value="log" selected>Log scale</option></select>
 </div></header>
 <p class="intro">Each dot is a model. The vertical axis shows the duration of tasks, measured by how long an expert human would take, that the model is estimated to complete successfully <b id="rate">50%</b> of the time.</p>
-<div class="bottom" style="border:0;padding:0">
-<div class="legend"><span><i class="line"></i>Record at release</span><span><i class="dot"></i>Other models</span></div>
+<div class="bottom" style="border:0;padding:0;justify-content:flex-end">
 <select id="range" aria-label="Zoom to release period"><option value="2019">All years</option><option value="2023">2023 onwards</option><option value="2025">2025 onwards</option><option value="2026">2026 only</option></select></div>
 <div class="plot" tabindex="0" role="group" aria-label="Time horizon by release date. Use left and right arrows to inspect models, Enter to pin and Escape to clear.">
 <svg id="graph" role="img" aria-label="Human expert task duration by model release date"></svg>
