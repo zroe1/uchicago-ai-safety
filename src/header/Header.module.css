@@ -434,3 +434,26 @@ button.mobileNavLink[aria-expanded="true"] {
     height: 34px;
   }
 }
+
+/* "Get involved" at the right end of the desktop menu: the one filled button,
+   solid maroon like the homepage call to action. */
+.navCta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--maroon-fill);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navCta:hover,
+.navCta:focus-visible,
+.navCtaActive {
+  background: var(--ink);
+  color: var(--paper);
+}

@@ -74,6 +74,25 @@ function makeLandscape() {
   return { goal, traps, bumps, start };
 }
 
+// Open terrain for static backgrounds (subpage headers): long ridges and
+// valleys spread across the whole area on a gentle slope, with no bowl or
+// basin, so the lines flow instead of ringing one minimum.
+function makeTerrain() {
+  const features = [];
+  for (let i = 0, n = 6 + Math.floor(4 * Math.random()); i < n; i++) {
+    features.push({
+      fx: rand(-0.1, 1.1),
+      y: rand(-0.3, 1.3),
+      height: rand(0.35, 1) * (Math.random() < 0.5 ? -1 : 1),
+      size: rand(0.06, 0.22),
+      stretch: rand(2.5, 6),
+      angle: randAngle(),
+    });
+  }
+  const tiltAngle = rand(0, 2 * Math.PI);
+  return { terrain: true, features, tilt: { x: Math.cos(tiltAngle) * 0.35, y: Math.sin(tiltAngle) * 0.35 } };
+}
+
 // Rotated, stretched Gaussian.
 function gaussian(x, y, cx, cy, size, stretch = 1, angle = 0) {
   const dx = x - cx;
@@ -87,6 +106,14 @@ function gaussian(x, y, cx, cy, size, stretch = 1, angle = 0) {
 
 // Loss function f(x, y) for a landscape at a given aspect ratio.
 function lossField(aspect, land) {
+  if (land.terrain) {
+    const features = land.features.map((p) => ({ ...p, x: p.fx * aspect }));
+    return (x, y) => {
+      let v = land.tilt.x * (x / aspect) + land.tilt.y * y;
+      for (const p of features) v += p.height * gaussian(x, y, p.x, p.y, p.size, p.stretch, p.angle);
+      return v;
+    };
+  }
   const wells = [land.goal, ...land.traps].map((p) => ({ ...p, x: p.fx * aspect }));
   const bumps = land.bumps.map((p) => ({ ...p, x: p.fx * aspect }));
   const goal = wells[0];
@@ -240,7 +267,7 @@ export default function LossLandscape({
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      if (!land) land = interactive ? chooseLandscape() : makeLandscape();
+      if (!land) land = interactive ? chooseLandscape() : fade === "page" ? makeTerrain() : makeLandscape();
       f = lossField(width / height, land);
 
       // Sample the field.
@@ -269,7 +296,8 @@ export default function LossLandscape({
       // One flat line color for every level: no tinting toward the minimum.
       off.strokeStyle = `rgba(${palette.line.join(",")},${palette.alpha})`;
       for (let k = 1; k < LEVELS; k++) {
-        const level = lo + (hi - lo) * (k / LEVELS) ** 2;
+        // Terrain: even spacing, so no one spot collects tight rings.
+        const level = lo + (hi - lo) * (land.terrain ? k / LEVELS : (k / LEVELS) ** 2);
         off.beginPath();
         for (const [a, b] of contourSegments(field, cols, rows, level)) {
           off.moveTo(a[0], a[1]);
@@ -394,7 +422,7 @@ export default function LossLandscape({
       resizeObserver.disconnect();
       themeObserver.disconnect();
     };
-  }, [interactive, outcome, tone]);
+  }, [interactive, outcome, tone, fade]);
 
   return (
     <canvas

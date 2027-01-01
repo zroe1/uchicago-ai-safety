@@ -146,6 +146,13 @@ const Header = () => {
                   </li>
                 );
               })}
+              <li className={styles.navItem}>
+                <Link
+                  href="/get-involved"
+                  className={`${styles.navCta} ${pathname === "/get-involved" ? styles.navCtaActive : ""}`}>
+                  Get involved
+                </Link>
+              </li>
             </ul>
           </nav>
 
