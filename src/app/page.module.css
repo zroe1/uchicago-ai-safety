@@ -134,13 +134,13 @@
 
 /* Gray italic secondary line: "read this second" */
 .heroMission {
-  max-width: 21em;
+  max-width: 30em;
   margin: 2rem 0 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
-  line-height: 1.22;
+  font-weight: var(--text-weight);
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.45;
   color: var(--muted);
 }
 
