@@ -3,7 +3,7 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import EventsCalendar from "./EventsCalendar";
 import { GOOGLE_ADD_URL, ICAL_URL } from "./calendarConfig";
-import { parseIcsDateTime, formatEventDay, formatEventDetails } from "../ui/eventFormat";
+import { parseEvents, splitEvents } from "./ics";
 import PageContours from "../ornaments/PageContours";
 
 export const metadata = {
@@ -12,7 +12,7 @@ export const metadata = {
   keywords: "AI safety, events, University of Chicago, symposium",
 };
 
-function EventRow({ event }) {
+function EventRow({ event, past = false }) {
   return (
     <div className={styles.eventRow}>
       <p className={styles.eventDate}>{event.date}</p>
@@ -42,7 +42,7 @@ function EventRow({ event }) {
             />
           </a>
         )}
-        {event.registerHref && (
+        {event.registerHref && !past && (
           <a
             href={event.registerHref}
             target="_blank"
@@ -66,7 +66,7 @@ function EventRow({ event }) {
 }
 
 export default async function Events() {
-  const nearestUpcomingEvent = await getNearestUpcomingEvent();
+  const { upcoming: nearestUpcomingEvent, previous: previousEvents } = await getEvents();
 
   return (
     <div className={styles.pageWrap}>
@@ -100,6 +100,15 @@ export default async function Events() {
             <p className={styles.eventDescription}>No upcoming special event is currently scheduled.</p>
           )}
         </section>
+
+        {previousEvents.length > 0 && (
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Previous events</h2>
+            {previousEvents.map((event) => (
+              <EventRow key={`${event.name}-${event.startMs}`} event={event} past />
+            ))}
+          </section>
+        )}
       </div>
     </div>
   );
@@ -107,77 +116,15 @@ export default async function Events() {
 
 export const revalidate = 300;
 
-function unfoldIcs(value) {
-  return value.replace(/\r\n[ \t]/g, "");
-}
-
-function decodeIcsText(value = "") {
-  return value
-    .replace(/\\n/gi, "\n")
-    .replace(/\\,/g, ",")
-    .replace(/\\;/g, ";")
-    .replace(/\\\\/g, "\\")
-    .trim();
-}
-
-async function getNearestUpcomingEvent() {
+async function getEvents() {
   try {
     const response = await fetch(ICAL_URL, {
       next: { revalidate: 300 },
     });
-    if (!response.ok) return null;
-
-    const ics = unfoldIcs(await response.text());
-    const now = Date.now();
-    const events = [];
-
-    for (const block of ics.split("BEGIN:VEVENT").slice(1)) {
-      const lines = block.split(/\r?\n/);
-      const fields = {};
-      for (const line of lines) {
-        const separator = line.indexOf(":");
-        if (separator < 0) continue;
-        const head = line.slice(0, separator);
-        const key = head.split(";")[0];
-        fields[key] = line.slice(separator + 1);
-        // Keep TZID and other params for date fields.
-        if (key === "DTSTART" || key === "DTEND") fields[`${key}_RAW`] = line.slice(key.length + 1);
-      }
-
-      const title = decodeIcsText(fields.SUMMARY);
-      const description = decodeIcsText(fields.DESCRIPTION);
-      const location = decodeIcsText(fields.LOCATION);
-      const start = parseIcsDateTime(fields.DTSTART_RAW);
-      const end = parseIcsDateTime(fields.DTEND_RAW);
-      if (!title || !start || start.date.getTime() < now) continue;
-
-      const excludedText = `${title} ${description}`.toLowerCase();
-      if (
-        fields.RRULE ||
-        /\b(office hours?|coworking|co-working|weekly|recurring)\b/i.test(excludedText)
-      ) continue;
-
-      const calendarLinks = [...description.matchAll(/https?:\/\/[^\"'<>\s]+/g)]
-        .map((match) => match[0].replace(/[)>.,]+$/, ""));
-      const href = calendarLinks.find((link) => link.includes("luma.com")) || calendarLinks[0];
-      const descriptionHtml = description
-        .replace(/<a\b([^>]*)>/gi, '<a$1 target="_blank" rel="noopener noreferrer">');
-      events.push({
-        name: title,
-        date: formatEventDay(start, end),
-        details: formatEventDetails(start, end, location),
-        description: description.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()
-          || "Details for this event are available in the shared calendar.",
-        descriptionHtml,
-        href,
-        startMs: start.date.getTime(),
-      });
-    }
-
-    events.sort((a, b) => a.startMs - b.startMs);
-    return events[0] || null;
+    if (!response.ok) return { upcoming: null, previous: [] };
+    return splitEvents(parseEvents(await response.text()));
   } catch (error) {
-    console.error("Unable to load upcoming event:", error);
-    return null;
+    console.error("Unable to load events:", error);
+    return { upcoming: null, previous: [] };
   }
 }
