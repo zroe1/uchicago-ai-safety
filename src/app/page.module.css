@@ -101,11 +101,13 @@
 
 /* --- Hero --- */
 .hero {
-  min-height: min(720px, 90vh);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   overflow: hidden;
-  padding-top: calc(var(--nav-height) + 48px);
+  /* Space set directly instead of a tall min-height with centered content,
+     which left a big gap under the buttons. */
+  padding-top: calc(var(--nav-height) + clamp(64px, 11vw, 158px));
+  padding-bottom: clamp(48px, 5vw, 76px);
   border-bottom: 1px solid var(--hairline);
 }
 
