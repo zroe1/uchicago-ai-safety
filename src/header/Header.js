@@ -94,6 +94,10 @@ const Header = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
+  // Homepage only: the logo is away at the top of the page and while the bar
+  // is hidden, and animates in whenever the bar appears over the content.
+  const logoIn = pathname !== "/" || (isScrolled && !isHidden);
+
   return (
     <>
       <header
@@ -104,9 +108,23 @@ const Header = () => {
           isHidden && !isMenuOpen && !openMenu ? styles.hidden : '',
         ].join(' ')}>
         <div className={styles.container}>
-          <Link href="/" className={styles.logoContainer} aria-label="AI Safety Group at UChicago XLab">
-            <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
-            <Image src="/wordmark-footer.png" alt="" width={1731} height={379} priority className={`${styles.lockup} ${styles.logoDark}`} />
+          {/* The lockup image is shown twice through two windows: the mark, and the
+              words. On the homepage the mark slides up into place and the words
+              slide out from behind it (and back in when the header goes away). */}
+          <Link
+            href="/"
+            className={`${styles.logoContainer} ${logoIn ? styles.logoIn : ''}`}
+            aria-label="AI Safety Group at UChicago XLab">
+            <span className={styles.logoMark}>
+              <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
+              <Image src="/wordmark-footer.png" alt="" width={1731} height={379} priority className={`${styles.lockup} ${styles.logoDark}`} />
+            </span>
+            <span className={styles.logoWords}>
+              <span className={styles.logoWordsInner}>
+                <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
+                <Image src="/wordmark-footer.png" alt="" width={1731} height={379} priority className={`${styles.lockup} ${styles.logoDark}`} />
+              </span>
+            </span>
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">

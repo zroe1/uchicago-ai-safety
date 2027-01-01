@@ -419,9 +419,15 @@ for (const route of ["/", "/fellowships"]) {
     await expect.poll(top, { message: "hidden after scrolling down" }).toBeLessThanOrEqual(-height + 2);
     await page.mouse.wheel(0, -200);
     await expect.poll(top, { message: "visible again after scrolling up" }).toBe(0);
-    // Once it is back, the logo is showing (on the homepage it is hidden only at the very top).
+    // Once it is back, the logo has animated in: the mark is fully shown and the
+    // words have slid out from behind it (on the homepage it is away at the very top).
     const logoVisible = () =>
-      page.locator("header a[aria-label]").first().evaluate((a) => getComputedStyle(a).visibility !== "hidden");
+      page.locator("header a[aria-label]").first().evaluate((a) => {
+        const [mark, words] = a.querySelectorAll(":scope > span");
+        const inner = words.firstElementChild;
+        return getComputedStyle(mark).opacity === "1" &&
+          ["none", "matrix(1, 0, 0, 1, 0, 0)"].includes(getComputedStyle(inner).transform);
+      });
     await expect.poll(logoVisible, { message: "logo visible when the header comes back" }).toBe(true);
   });
 }
