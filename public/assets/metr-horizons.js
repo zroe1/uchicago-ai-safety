@@ -22,7 +22,7 @@ h3{font:500 clamp(24px,2.2cqw,30px)/1.15 var(--sans,Roboto,sans-serif);letter-sp
 .controls{gap:14px}.group{gap:0;border:1px solid var(--c-axis)}
 button,select{border:0;border-radius:0;background:transparent;color:var(--ink,#1a1815);cursor:pointer;font:inherit;font-size:15px;padding:8px 13px;min-height:36px}
 button:hover,select:hover{background:var(--fog,#f0f0ec)}
-button[aria-pressed=true]{background:var(--red);color:white}
+button[aria-pressed=true]{background:var(--maroon-fill,#800000);border-color:var(--maroon-fill,#800000);color:white}
 select{border:1px solid var(--c-axis);max-width:100%;padding:5px 8px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .intro{margin:10px 0 19px;max-width:72ch;color:var(--c-muted);font-size:clamp(17px,1.55cqw,20px)}
