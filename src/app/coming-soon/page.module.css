@@ -81,7 +81,7 @@
 
 .title {
   font-family: var(--serif);
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-size: clamp(2.125rem, 4vw, 2.75rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--ink);

@@ -132,6 +132,12 @@
   filter: brightness(0) invert(1);
 }
 
+/* Once the header's logo has taken its place (and size), this copy only holds
+   the space; the header logo is what you see, shrinking into the bar. */
+:global(body.logo-morph) .heroLockup {
+  visibility: hidden;
+}
+
 /* Gray italic secondary line: "read this second" */
 .heroMission {
   max-width: 30em;

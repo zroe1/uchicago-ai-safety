@@ -151,6 +151,7 @@ export default async function Home() {
             width={1731}
             height={380}
             priority
+            data-hero-lockup
             className={styles.heroLockup}
           />
           <p className={styles.heroMission}>

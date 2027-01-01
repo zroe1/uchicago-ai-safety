@@ -250,7 +250,7 @@
   color: var(--ink);
   text-decoration: none;
   font-weight: 500;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   display: block;
   padding: 0.85rem 0;
 }
@@ -347,8 +347,88 @@ button.mobileNavLink[aria-expanded="true"] {
  */
 .lockup {
   width: auto;
-  height: 40px;
+  height: var(--lockup-h);
   object-fit: contain;
+}
+
+/* Lockup split into two windows on the same image (1731 x 380 px):
+   the mark is x 0-376, the words x 376-1731. */
+.logoContainer {
+  --lockup-h: 40px;
+  --mark-w: calc(var(--lockup-h) * 376 / 380);
+  --words-w: calc(var(--lockup-h) * 1355 / 380);
+}
+
+.logoMark,
+.logoWords {
+  display: block;
+  overflow: hidden;
+  height: var(--lockup-h);
+}
+
+.logoMark { width: var(--mark-w); }
+.logoWords { width: var(--words-w); }
+
+.logoWordsInner {
+  display: block;
+  margin-left: calc(var(--mark-w) * -1);
+}
+
+.logoMark,
+.logoWordsInner {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+}
+
+/* Away: mark sits lower and faded, words are tucked left behind the mark
+   (the words window clips them at the mark's edge). */
+.logoContainer:not(.logoIn) .logoMark {
+  transform: translateY(70%);
+  opacity: 0;
+  transition-delay: 0.2s; /* words tuck in first, then the mark drops */
+}
+
+.logoContainer:not(.logoIn) .logoWordsInner {
+  transform: translateX(-100%);
+}
+
+/* In: the mark rises first, then the words slide out to the right. */
+.logoIn .logoWordsInner {
+  transition-delay: 0.25s;
+}
+
+.logoContainer:not(.logoIn) {
+  pointer-events: none;
+}
+
+/* Homepage: the header logo doubles as the hero lockup. It scales from its
+   top-left corner; until the script has placed it, it stays out of sight and
+   the hero shows its own lockup. */
+.homeHeader .logoContainer {
+  transform-origin: 0 0;
+}
+
+/* Scroll-driven: tied to the page scroll on the compositor, so it moves in
+   exact step with the content (no script per frame). The start offset and
+   size come from Header.js as custom properties. */
+@supports (animation-timeline: scroll()) {
+  .homeHeader .logoContainer.morphReady {
+    animation: logoMorph linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--morph-d, 1px);
+  }
+}
+
+@keyframes logoMorph {
+  from {
+    transform: translate3d(var(--morph-dx, 0px), var(--morph-dy, 0px), 0) scale(var(--morph-s, 1));
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.homeHeader .logoContainer:not(.morphReady) {
+  opacity: 0;
 }
 
 .header {
@@ -385,12 +465,10 @@ button.mobileNavLink[aria-expanded="true"] {
   border-bottom-color: transparent;
 }
 
-.homeHeader:not(.scrolled) .logoContainer {
-  visibility: hidden;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .header {
+  .header,
+  .logoMark,
+  .logoWordsInner {
     transition: none;
   }
 }
@@ -430,8 +508,8 @@ button.mobileNavLink[aria-expanded="true"] {
     display: flex;
   }
 
-  .lockup {
-    height: 34px;
+  .logoContainer {
+    --lockup-h: 34px;
   }
 }
 
