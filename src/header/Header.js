@@ -59,46 +59,50 @@ const Header = () => {
       if (logo) logo.style.transform = "";
       return;
     }
-    // The logo eases toward where the scroll says it should be, a little each
-    // frame, so it glides smoothly even when scroll events arrive unevenly.
-    let current = null;
+    // Where the browser supports scroll-driven animations, the CSS animation
+    // (Header.module.css, logoMorph) runs on the compositor in step with the
+    // scroll, which is what keeps it smooth on phones. The script only measures
+    // the start and end. Older browsers get the transform set on each frame.
+    const compositor = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
     let frame = 0;
-    const target = () => {
-      const m = morph.current;
-      return m ? Math.min(1, Math.max(0, window.scrollY) / m.distance) : 0;
-    };
-    const draw = (p) => {
-      const m = morph.current;
-      const scale = (m.start.width / m.end.width) * (1 - p) + p;
-      const dx = (m.start.left - m.end.left) * (1 - p);
-      const dy = (m.start.top - m.end.top) * (1 - p); // matches the page's own scroll until it lands
-      logo.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
-    };
-    const tick = () => {
+    const startTransform = (m) => ({
+      dx: m.start.left - m.end.left,
+      dy: m.start.top - m.end.top,
+      s: m.start.width / m.end.width,
+    });
+    const draw = () => {
       frame = 0;
-      if (!morph.current) return;
-      const goal = target();
-      current = current === null ? goal : current + (goal - current) * 0.35;
-      if (Math.abs(goal - current) < 0.0005) current = goal;
-      draw(current);
-      if (current !== goal) frame = window.requestAnimationFrame(tick);
+      const m = morph.current;
+      if (!m || compositor) return;
+      const p = Math.min(1, Math.max(0, window.scrollY) / m.distance);
+      const { dx, dy, s } = startTransform(m);
+      logo.style.transform =
+        `translate3d(${dx * (1 - p)}px, ${dy * (1 - p)}px, 0) scale(${s * (1 - p) + p})`;
     };
     const measure = () => {
+      logo.style.animation = "none";
       logo.style.transform = "none";
       const bar = headerRef.current.getBoundingClientRect();
       const e = logo.getBoundingClientRect();
       const h = hero.getBoundingClientRect();
       const end = { top: e.top - bar.top, left: e.left, width: e.width };
       const start = { top: h.top + window.scrollY, left: h.left, width: h.width };
-      morph.current = { start, end, distance: Math.max(1, start.top - end.top) };
-      current = target();
-      draw(current);
+      const m = { start, end, distance: Math.max(1, start.top - end.top) };
+      morph.current = m;
+      const { dx, dy, s } = startTransform(m);
+      logo.style.setProperty("--morph-dx", `${dx}px`);
+      logo.style.setProperty("--morph-dy", `${dy}px`);
+      logo.style.setProperty("--morph-s", `${s}`);
+      logo.style.setProperty("--morph-d", `${m.distance}px`);
+      logo.style.animation = "";
+      logo.style.transform = "";
+      draw();
     };
     measure();
     setMorphReady(true);
     document.body.classList.add("logo-morph");
     const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(tick);
+      if (!compositor && !frame) frame = window.requestAnimationFrame(draw);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
@@ -111,6 +115,7 @@ const Header = () => {
       if (frame) window.cancelAnimationFrame(frame);
       document.body.classList.remove("logo-morph");
       logo.style.transform = "";
+      ["--morph-dx", "--morph-dy", "--morph-s", "--morph-d"].forEach((v) => logo.style.removeProperty(v));
     };
   }, [pathname]);
 

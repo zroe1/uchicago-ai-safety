@@ -405,7 +405,26 @@ button.mobileNavLink[aria-expanded="true"] {
    the hero shows its own lockup. */
 .homeHeader .logoContainer {
   transform-origin: 0 0;
-  will-change: transform;
+}
+
+/* Scroll-driven: tied to the page scroll on the compositor, so it moves in
+   exact step with the content (no script per frame). The start offset and
+   size come from Header.js as custom properties. */
+@supports (animation-timeline: scroll()) {
+  .homeHeader .logoContainer.morphReady {
+    animation: logoMorph linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--morph-d, 1px);
+  }
+}
+
+@keyframes logoMorph {
+  from {
+    transform: translate3d(var(--morph-dx, 0px), var(--morph-dy, 0px), 0) scale(var(--morph-s, 1));
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .homeHeader .logoContainer:not(.morphReady) {
