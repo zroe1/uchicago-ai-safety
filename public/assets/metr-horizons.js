@@ -24,6 +24,7 @@ button,select{border:0;border-radius:0;background:transparent;color:var(--ink,#1
 button:hover,select:hover{color:var(--c-ink)}
 button[aria-pressed]{color:var(--c-muted)}button[aria-pressed=true]{color:var(--c-ink);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 select{border:1px solid var(--c-axis);max-width:100%;padding:5px 8px}
+.scale{border:1px solid var(--c-axis);color:var(--c-ink)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .intro{margin:10px 0 19px;max-width:72ch;color:var(--c-muted);font-size:clamp(17px,1.55cqw,20px)}
 .legend{gap:8px 21px;font-size:16px;color:var(--c-ink)}
@@ -35,9 +36,6 @@ select{border:1px solid var(--c-axis);max-width:100%;padding:5px 8px}
 .bottom{margin-top:8px;border-bottom:1px solid var(--c-grid);padding-bottom:15px}
 .hint{font-size:15px;color:var(--c-muted)}
 figcaption{margin-top:12px;color:var(--c-muted);font-size:15px;line-height:1.5}
-details{margin-top:8px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:fit-content}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
-th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--c-grid);white-space:nowrap}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @container(max-width:640px){.controls{gap:8px}button{padding:7px 10px}.legend{font-size:12px;gap:12px}.intro{margin-bottom:12px}.bottom{gap:8px}.bottom select{width:100%}.tip{padding:9px 11px}.tip strong{font-size:15px}.reading{margin:4px 0}.value{font-size:20px}.lens{height:45px;width:92px}.hint{font-size:13px}}
 </style>
@@ -46,11 +44,9 @@ th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--c-grid);white-space:n
 <div class="controls">
 <div class="group" role="group" aria-label="Predicted success rate">
 <button data-p="50" aria-pressed="true">50% success</button><button data-p="80" aria-pressed="false">80%</button></div>
-<select id="scale" aria-label="Vertical scale"><option value="linear">Linear scale</option><option value="log" selected>Log scale</option></select>
+<button id="scale" class="scale" data-scale="log" aria-label="Vertical scale: log. Click for linear">Log scale</button>
 </div></header>
 <p class="intro">Each dot is a model. The vertical axis shows the duration of tasks, measured by how long an expert human would take, that the model is estimated to complete successfully <b id="rate">50%</b> of the time.</p>
-<div class="bottom" style="border:0;padding:0;justify-content:flex-end">
-<select id="range" aria-label="Zoom to release period"><option value="2019">All years</option><option value="2023">2023 onwards</option><option value="2025">2025 onwards</option><option value="2026">2026 only</option></select></div>
 <div class="plot" tabindex="0" role="group" aria-label="Time horizon by release date. Use left and right arrows to inspect models, Enter to pin and Escape to clear.">
 <svg id="graph" role="img" aria-label="Human expert task duration by model release date"></svg>
 <div class="tip" hidden></div>
@@ -60,27 +56,23 @@ th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--c-grid);white-space:n
 <div class="sr" role="status" aria-live="polite"></div>
 <figcaption>
 Adapted from <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">METR Time Horizons</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), updated September 8, 2026. Estimates above 16 hours are unreliable. The line connects successive records among measured models.
-<details><summary>Data and methodology</summary>
-<p>METR fits success rates to human expert task times. These times measure task difficulty, not how long the AI ran. The first three models use TH 1.0 and the rest use TH 1.1. Each column shows the estimate and its 95% confidence interval. Values are rounded. The record line uses the selected success rate and the full history, even when zoomed.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Released</th><th>50% success</th><th>80% success</th><th>Suite</th></tr></thead><tbody></tbody></table></div>
-<a href="https://metr.org/assets/benchmark_results_1_1.yaml">METR source data</a></details>
+<a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">Data and methodology ↗</a>
 </figcaption></figure>`;
 class MetrHorizons extends HTMLElement {
  constructor(){super();this.attachShadow({mode:'open'}).innerHTML=template}
  connectedCallback(){
   if(this.observer){this.observer.observe(this);return}
   const $=s=>this.shadowRoot.querySelector(s);
-  const graph=$('#graph'),plot=$('.plot'),tip=$('.tip'),pick=$('#pick'),range=$('#range'),scale=$('#scale');
+  const graph=$('#graph'),plot=$('.plot'),tip=$('.tip'),pick=$('#pick'),scale=$('#scale');
   let rate=50, dots=[], pinned=false, active=null, W,H, x,y, bottom,left,right,top;
   const key=()=> 'p'+rate, val=d=>d[key()+'_min'];
   const ci=(d,k)=>duration(d[k+'_low_min'])+' – '+duration(d[k+'_high_min']);
   const red='var(--red)',gray='var(--c-ink)';
   const line=(x1,y1,x2,y2,stroke,dash='')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" style="stroke:${stroke}" stroke-dasharray="${dash||'none'}"/>`;
   const text=(x,y,t,a='start',c=gray,size=15,weight)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}${weight?`;font-weight:${weight}`:''}" font-size="${size}">${t}</text>`;
-  $('tbody').innerHTML=data.map(d=>`<tr><td>${d.model}</td><td>${labelDate(d)}</td>${['p50','p80'].map(k=>`<td>${duration(d[k+'_min'])} (${ci(d,k)})</td>`).join('')}<td>${d.suite}</td></tr>`).join('');
   function draw(){
    W=Math.round(plot.clientWidth); if(W<100)return;
-   const small=W<610,log=scale.value==='log',start=+range.value;
+   const small=W<610,log=scale.dataset.scale==='log',start=2019;
    H=small?412:Math.max(365,Math.min(495,Math.round(W*.38)));
    top=26;bottom=H-61;left=small?56:74;right=W-(small?17:34);
    const t0=Date.UTC(start,0,1),t1=Date.UTC(2026,3,25);
@@ -191,7 +183,7 @@ class MetrHorizons extends HTMLElement {
    for(const item of this.shadowRoot.querySelectorAll('[data-p]'))item.setAttribute('aria-pressed',item===b);
    draw();
   };
-  range.onchange=scale.onchange=draw;
+  scale.onclick=()=>{const l=scale.dataset.scale==='log'?'linear':'log';scale.dataset.scale=l;scale.textContent=l==='log'?'Log scale':'Linear scale';scale.setAttribute('aria-label','Vertical scale: '+l+'. Click for '+(l==='log'?'linear':'log'));draw()};
   draw();this.observer=new ResizeObserver(()=>{if(W!==Math.round(plot.clientWidth))draw()});this.observer.observe(this);
  }
  disconnectedCallback(){this.observer?.disconnect()}
