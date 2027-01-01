@@ -82,7 +82,7 @@ export default async function Events() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.inlineLink}>
-              shared Google Calendar
+              shared Google Calendar<Arrow external />
             </a>
             . New events and changes will be automatically updated.
           </p>

@@ -99,7 +99,7 @@ export default function LeadershipPage() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.inlineLink}>
-            mailing list
+            mailing list<Arrow external />
           </a>
           !
         </p>

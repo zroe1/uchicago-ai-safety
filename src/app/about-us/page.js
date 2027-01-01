@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 // `invert` marks dark-on-transparent logos that flip to light silhouettes in
 // dark mode; logos with their own dark backgrounds stay as they are.
@@ -40,7 +41,7 @@ export default function AboutUs() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.inlineLink}>
-            Existential Risk Laboratory 
+            Existential Risk Laboratory<Arrow external />
           </a> dedicated to fostering education, research, and discourse in AI safety. The advent of extraordinarily advanced AI places human civilization at an unprecedented precipice. Ensuring AI systems are aligned with human values, securely deployed, and effectively regulated will likely be the most consequential issue faced in our lifetimes. To best equip students to contribute to these goals, our work comprises three main components: 
         </p>
         <ul className={styles.bodyList}>

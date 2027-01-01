@@ -51,7 +51,9 @@ export function parseEvents(rawIcs) {
       .map((match) => match[0].replace(/[)>.,]+$/, ""));
     const href = calendarLinks.find((link) => link.includes("luma.com")) || calendarLinks[0];
     const descriptionHtml = description
-      .replace(/<a\b([^>]*)>/gi, '<a$1 target="_blank" rel="noopener noreferrer">');
+      .replace(/<a\b([^>]*)>/gi, '<a$1 target="_blank" rel="noopener noreferrer">')
+      // Same ↗ as every other external link on the site (see ui/Arrow.js).
+      .replace(/<\/a>/gi, '<span class="arrow arrow-ext" aria-hidden="true">↗</span></a>');
     events.push({
       name: title,
       date: formatEventDay(start, end),

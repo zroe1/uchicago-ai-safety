@@ -213,6 +213,24 @@ for (const route of ROUTES) {
       expect(problems).toEqual([]);
     });
 
+    test("external text links show the ↗ arrow", async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop-light", "markup doesn't depend on screen or theme");
+      await open(page, route);
+      // Any link that leaves the site (new tab, another host, or email) and has
+      // text carries the shared ↗ (ui/Arrow.js). Image-only links are exempt.
+      const missing = await page.evaluate(() =>
+        [...document.querySelectorAll("a[href]")]
+          .filter((a) => {
+            const url = new URL(a.href, location.href);
+            const leaves = a.target === "_blank" || url.protocol === "mailto:" || url.origin !== location.origin;
+            const hasText = a.textContent.replace(/[↗→\s]/g, "").length > 0;
+            return leaves && hasText && !a.querySelector(".arrow-ext");
+          })
+          .map((a) => `"${a.textContent.trim().slice(0, 40)}" → ${a.getAttribute("href")}`)
+      );
+      expect(missing, "external links without ↗").toEqual([]);
+    });
+
     test("theme matches the system setting", async ({ page }, info) => {
       await open(page, route);
       const wantDark = info.project.name.endsWith("dark");
