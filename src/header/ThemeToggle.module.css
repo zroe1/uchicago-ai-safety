@@ -30,3 +30,25 @@
   transform: translateX(20px);
   background: var(--maroon);
 }
+
+/* Footer: light outline and knob on black. */
+.onDark {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.onDark:hover {
+  border-color: #fff;
+}
+
+.onDark .knob {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.onDark[aria-checked="true"] {
+  background: var(--maroon-fill);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.onDark[aria-checked="true"] .knob {
+  background: #fff;
+}

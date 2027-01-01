@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Footer.module.css";
+import ThemeToggle from "../../header/ThemeToggle";
 
 const Footer = () => {
   return (
@@ -29,6 +30,10 @@ const Footer = () => {
           <Link href="/events">Events</Link>
           <Link href="/research">Research</Link>
           <Link href="/leadership">Team</Link>
+          <div className={styles.themeRow}>
+            <label htmlFor="footer-theme-toggle">Dark mode</label>
+            <ThemeToggle onDark id="footer-theme-toggle" />
+          </div>
         </nav>
       </div>
     </footer>

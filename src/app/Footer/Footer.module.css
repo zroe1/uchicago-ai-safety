@@ -55,6 +55,19 @@
   text-decoration: underline;
 }
 
+.themeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  color: #fff;
+}
+
+.themeRow label {
+  cursor: pointer;
+}
+
 @media screen and (max-width: 700px) {
   .inner {
     flex-direction: column;
