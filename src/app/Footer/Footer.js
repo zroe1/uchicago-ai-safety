@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Footer.module.css";
-import ThemeToggle from "../../header/ThemeToggle";
+import ThemeSwitch from "../../header/ThemeSwitch";
 
 const Footer = () => {
   return (
@@ -22,6 +22,9 @@ const Footer = () => {
             address risks from AI, part of the UChicago Existential Risk
             Laboratory (XLab).
           </p>
+          <div className={styles.themeRow}>
+            <ThemeSwitch />
+          </div>
         </div>
         <nav className={styles.footerNav} aria-label="Footer navigation">
           <Link href="/">Home</Link>
@@ -30,10 +33,6 @@ const Footer = () => {
           <Link href="/events">Events</Link>
           <Link href="/research">Research</Link>
           <Link href="/leadership">Team</Link>
-          <div className={styles.themeRow}>
-            <label htmlFor="footer-theme-toggle">Dark mode</label>
-            <ThemeToggle onDark id="footer-theme-toggle" />
-          </div>
         </nav>
       </div>
     </footer>

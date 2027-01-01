@@ -74,23 +74,51 @@ function makeLandscape() {
   return { goal, traps, bumps, start };
 }
 
-// Open terrain for static backgrounds (subpage headers): long ridges and
-// valleys spread across the whole area on a gentle slope, with no bowl or
-// basin, so the lines flow instead of ringing one minimum.
+// Open terrain for static backgrounds (subpage headers), modelled on real
+// topography: a few rounded hills and hollows of mixed size on gently rolling
+// ground (low-frequency waves, softly warped so nothing runs straight). No
+// basin and no long ridges, so there are no bullseyes, straight runs or
+// sharp corners.
+const TERRAIN_SCALE = 520; // px per terrain unit, the same on every page
+
 function makeTerrain() {
-  const features = [];
-  for (let i = 0, n = 6 + Math.floor(4 * Math.random()); i < n; i++) {
-    features.push({
-      fx: rand(-0.1, 1.1),
+  const waves = [];
+  for (let i = 0; i < 5; i++) {
+    const a = rand(0, 2 * Math.PI);
+    const k = rand(2.2, 4.5); // radians per unit
+    waves.push({ kx: Math.cos(a) * k, ky: Math.sin(a) * k, phase: rand(0, 2 * Math.PI), amp: rand(0.35, 0.7) / (k / 3) });
+  }
+  const hills = [];
+  for (let i = 0, n = 4 + Math.floor(3 * Math.random()); i < n; i++) {
+    hills.push({
+      x: rand(-0.2, 3.2),
       y: rand(-0.3, 1.3),
-      height: rand(0.35, 1) * (Math.random() < 0.5 ? -1 : 1),
-      size: rand(0.06, 0.22),
-      stretch: rand(2.5, 6),
+      height: rand(0.5, 1.2) * (Math.random() < 0.55 ? 1 : -1),
+      size: rand(0.05, 0.18),
+      stretch: rand(1, 1.8),
       angle: randAngle(),
     });
   }
-  const tiltAngle = rand(0, 2 * Math.PI);
-  return { terrain: true, features, tilt: { x: Math.cos(tiltAngle) * 0.35, y: Math.sin(tiltAngle) * 0.35 } };
+  const warp = { ax: rand(0, 2 * Math.PI), ay: rand(0, 2 * Math.PI), k: rand(1.5, 2.5), amp: rand(0.08, 0.14) };
+  return { terrain: true, waves, hills, warp };
+}
+
+function terrainField(land, height) {
+  const { waves, hills, warp } = land;
+  const unit = height / TERRAIN_SCALE; // field coords (height units) → terrain units
+  return (fx, fy) => {
+    let x = fx * unit;
+    let y = fy * unit;
+    // Soft domain warp keeps lines meandering.
+    const wx = warp.amp * Math.sin(warp.k * y + warp.ax);
+    const wy = warp.amp * Math.sin(warp.k * x + warp.ay);
+    x += wx;
+    y += wy;
+    let v = 0;
+    for (const w of waves) v += w.amp * Math.sin(w.kx * x + w.ky * y + w.phase);
+    for (const h of hills) v += h.height * gaussian(x, y, h.x, h.y, h.size, h.stretch, h.angle);
+    return v;
+  };
 }
 
 // Rotated, stretched Gaussian.
@@ -106,14 +134,6 @@ function gaussian(x, y, cx, cy, size, stretch = 1, angle = 0) {
 
 // Loss function f(x, y) for a landscape at a given aspect ratio.
 function lossField(aspect, land) {
-  if (land.terrain) {
-    const features = land.features.map((p) => ({ ...p, x: p.fx * aspect }));
-    return (x, y) => {
-      let v = land.tilt.x * (x / aspect) + land.tilt.y * y;
-      for (const p of features) v += p.height * gaussian(x, y, p.x, p.y, p.size, p.stretch, p.angle);
-      return v;
-    };
-  }
   const wells = [land.goal, ...land.traps].map((p) => ({ ...p, x: p.fx * aspect }));
   const bumps = land.bumps.map((p) => ({ ...p, x: p.fx * aspect }));
   const goal = wells[0];
@@ -268,7 +288,7 @@ export default function LossLandscape({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       if (!land) land = interactive ? chooseLandscape() : fade === "page" ? makeTerrain() : makeLandscape();
-      f = lossField(width / height, land);
+      f = land.terrain ? terrainField(land, height) : lossField(width / height, land);
 
       // Sample the field.
       const cols = Math.ceil(width / GRID) + 1;
@@ -295,15 +315,22 @@ export default function LossLandscape({
       off.lineWidth = 1;
       // One flat line color for every level: no tinting toward the minimum.
       off.strokeStyle = `rgba(${palette.line.join(",")},${palette.alpha})`;
-      for (let k = 1; k < LEVELS; k++) {
-        // Terrain: even spacing, so no one spot collects tight rings.
-        const level = lo + (hi - lo) * (land.terrain ? k / LEVELS : (k / LEVELS) ** 2);
+      const drawLevel = (level) => {
         off.beginPath();
         for (const [a, b] of contourSegments(field, cols, rows, level)) {
           off.moveTo(a[0], a[1]);
           off.lineTo(b[0], b[1]);
         }
         off.stroke();
+      };
+      if (land.terrain) {
+        // Terrain: a fixed height step, like a map's contour interval, so
+        // short and tall headers get the same line density.
+        const step = 0.09;
+        for (let level = Math.ceil(lo / step) * step; level < hi; level += step) drawLevel(level);
+      } else {
+        // Levels are spaced quadratically so they crowd toward low ground.
+        for (let k = 1; k < LEVELS; k++) drawLevel(lo + (hi - lo) * (k / LEVELS) ** 2);
       }
 
       // Keep an in-flight ball's progress across resizes.

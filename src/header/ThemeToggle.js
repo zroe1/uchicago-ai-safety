@@ -2,8 +2,7 @@
 import { useEffect, useState } from "react";
 import styles from "./ThemeToggle.module.css";
 
-// `onDark`: the light-on-black look for the footer.
-export default function ThemeToggle({ onDark = false, id }) {
+export default function ThemeToggle() {
   const [theme, setTheme] = useState(null);
 
   useEffect(() => {
@@ -33,9 +32,8 @@ export default function ThemeToggle({ onDark = false, id }) {
       type="button"
       role="switch"
       aria-checked={isDark}
-      id={id}
       aria-label="Toggle dark mode"
-      className={`${styles.toggle} ${onDark ? styles.onDark : ""}`}
+      className={styles.toggle}
       onClick={toggle}>
       <span className={styles.knob} />
     </button>

@@ -1,0 +1,34 @@
+/* Outlined pair of buttons on the black footer; the chosen one is filled. */
+.switch {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.option:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.option[aria-pressed="true"] {
+  background: #f4f1ea;
+  color: #000;
+}
+
+.option:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
