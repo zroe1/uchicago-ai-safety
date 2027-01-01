@@ -1,22 +1,15 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import styles from "./Footer.module.css";
 import ThemeSwitch from "../../header/ThemeSwitch";
+import Lockup from "../ui/Lockup";
 
 const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brandBlock}>
-          <Image
-            src="/wordmark-footer.png"
-            alt="AI Safety Group at UChicago XLab"
-            width={1731}
-            height={379}
-            priority={false}
-            className={styles.footerWordmark}
-          />
+          <Lockup title="AI Safety Group at UChicago XLab" className={styles.footerWordmark} />
           <p>
             The AI Safety Group @ UChicago XLab is a student-led initiative to
             address risks from AI, part of the UChicago Existential Risk

@@ -6,6 +6,7 @@ import LossLandscape from "./ornaments/LossLandscape";
 import { ICAL_URL } from "./events/calendarConfig";
 import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/eventFormat";
 import Arrow from "./ui/Arrow";
+import Lockup from "./ui/Lockup";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -145,15 +146,9 @@ export default async function Home() {
         <LossLandscape />
         <div className={styles.heroInner}>
           <h1 className="visually-hidden">AI Safety Group @ UChicago XLab</h1>
-          <Image
-            src="/wordmark.png"
-            alt="AI Safety Group at UChicago XLab"
-            width={1731}
-            height={380}
-            priority
-            data-hero-lockup
-            className={styles.heroLockup}
-          />
+          <div data-hero-lockup className={styles.heroLockup}>
+            <Lockup title="AI Safety Group at UChicago XLab" className="lockup-color" />
+          </div>
           <p className={styles.heroMission}>
             We work to reduce risks from advanced AI and ensure its development
             is in the interest of humanity.

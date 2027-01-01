@@ -236,3 +236,8 @@ a:focus-visible .arrow-ext,
 @media (prefers-reduced-motion: reduce) {
   .arrow { transition: none; }
 }
+
+/* --- Lockup color (src/app/ui/Lockup.js) ---
+ * Maroon on light, white on dark, matching the official lockup files. */
+.lockup-color { color: var(--maroon-fill); }
+:root[data-theme="dark"] .lockup-color { color: #fff; }
