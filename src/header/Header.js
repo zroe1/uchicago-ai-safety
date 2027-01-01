@@ -1,11 +1,11 @@
 "use client";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 import ThemeToggle from "./ThemeToggle";
 import Arrow from "../app/ui/Arrow";
+import Lockup from "../app/ui/Lockup";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -32,6 +32,13 @@ const navItems = [
   { label: "Research", href: "/research" },
 ];
 
+// Pinch zoom on phones moves the visual viewport and fires resize and scroll
+// events without the page itself scrolling; the header ignores those.
+const pinchZoomed = () =>
+  typeof window !== "undefined" && window.visualViewport && window.visualViewport.scale > 1.01;
+// Layout width, which pinch zoom doesn't change (innerWidth does on iOS).
+const layoutWidth = () => document.documentElement.clientWidth;
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // Label of the dropdown that is open, or null.
@@ -44,9 +51,10 @@ const Header = () => {
   const headerRef = useRef(null);
   const logoRef = useRef(null);
   // Homepage: one logo. At the top it sits over the big hero lockup at that
-  // size; as you scroll it rides up with the page and shrinks into the header.
-  // morph = { start: {top, left, width} of the hero lockup on the page,
-  //           end: {top, left, width} of the logo in the bar, distance }.
+  // size; as you scroll it rides up with the page and shrinks into the header,
+  // and its words slide left behind the X.
+  // morph = { start: {top, left, height} of the hero lockup on the page,
+  //           end: {top, left, height} of the logo in the bar, distance }.
   const morph = useRef(null);
   const [morphReady, setMorphReady] = useState(false);
 
@@ -64,27 +72,32 @@ const Header = () => {
     // scroll, which is what keeps it smooth on phones. The script only measures
     // the start and end. Older browsers get the transform set on each frame.
     const compositor = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
+    const words = logo.querySelector("[data-logo-words]");
     let frame = 0;
+    let frozen = false; // pinch-zoomed: logo held in place (see onZoom)
     const startTransform = (m) => ({
       dx: m.start.left - m.end.left,
       dy: m.start.top - m.end.top,
-      s: m.start.width / m.end.width,
+      s: m.start.height / m.end.height,
     });
     const draw = () => {
       frame = 0;
       const m = morph.current;
-      if (!m || compositor) return;
+      if (!m || compositor || frozen) return;
       const p = Math.min(1, Math.max(0, window.scrollY) / m.distance);
       const { dx, dy, s } = startTransform(m);
       logo.style.transform =
         `translate3d(${dx * (1 - p)}px, ${dy * (1 - p)}px, 0) scale(${s * (1 - p) + p})`;
+      // Words stay out for the first 40% of the way, then slide behind the X.
+      const tuck = Math.min(1, Math.max(0, (p - 0.4) / 0.6));
+      words.style.transform = `translateX(${-100 * tuck}%)`;
     };
     // Measures layout only (offsets ignore transforms), so the running
     // animation is never switched off to measure; switching it off showed the
     // small logo for a frame. Offsets are summed up to the (fixed) header.
     let lastWidth = 0;
     const measure = () => {
-      lastWidth = window.innerWidth;
+      lastWidth = layoutWidth();
       const h = hero.getBoundingClientRect();
       const bar = headerRef.current;
       let x = 0, y = 0;
@@ -92,8 +105,8 @@ const Header = () => {
         x += el.offsetLeft;
         y += el.offsetTop;
       }
-      const end = { top: y, left: bar.getBoundingClientRect().left + x, width: logo.offsetWidth };
-      const start = { top: h.top + window.scrollY, left: h.left, width: h.width };
+      const end = { top: y, left: bar.getBoundingClientRect().left + x, height: logo.offsetHeight };
+      const start = { top: h.top + window.scrollY, left: h.left, height: h.height };
       const m = { start, end, distance: Math.max(1, start.top - end.top) };
       morph.current = m;
       const { dx, dy, s } = startTransform(m);
@@ -104,9 +117,10 @@ const Header = () => {
       draw();
     };
     // Phones resize the page's height whenever the browser bar shows or hides
-    // during a scroll; the logo's start and end only depend on the width.
+    // during a scroll, and pinch zoom fires resizes too; the logo's start and
+    // end only depend on the layout width.
     const onResize = () => {
-      if (window.innerWidth !== lastWidth) measure();
+      if (!pinchZoomed() && layoutWidth() !== lastWidth) measure();
     };
     measure();
     setMorphReady(true);
@@ -114,17 +128,36 @@ const Header = () => {
     const onScroll = () => {
       if (!compositor && !frame) frame = window.requestAnimationFrame(draw);
     };
+    // While pinch-zoomed, freeze the logo where it is: Safari moves the page
+    // under the zoomed view as you pan, which would otherwise drive the shrink.
+    const onZoom = () => {
+      if (pinchZoomed() && !frozen) {
+        frozen = true;
+        logo.style.transform = getComputedStyle(logo).transform;
+        if (words) words.style.transform = getComputedStyle(words).transform;
+        logo.dataset.frozen = "";
+      } else if (!pinchZoomed() && frozen) {
+        frozen = false;
+        delete logo.dataset.frozen;
+        logo.style.transform = "";
+        if (words) words.style.transform = "";
+        draw();
+      }
+    };
+    window.visualViewport?.addEventListener("resize", onZoom);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("load", measure);
     document.fonts?.ready.then(measure);
     return () => {
+      window.visualViewport?.removeEventListener("resize", onZoom);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", measure);
       if (frame) window.cancelAnimationFrame(frame);
       document.body.classList.remove("logo-morph");
       logo.style.transform = "";
+      if (words) words.style.transform = "";
       ["--morph-dx", "--morph-dy", "--morph-s", "--morph-d"].forEach((v) => logo.style.removeProperty(v));
     };
   }, [pathname]);
@@ -135,6 +168,10 @@ const Header = () => {
     const update = () => {
       ticking = false;
       const y = Math.max(0, window.scrollY);
+      if (pinchZoomed()) {
+        lastY = y; // panning a zoomed-in page isn't scrolling: keep the bar as it is
+        return;
+      }
       const navHeight =
         parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 72;
       // On the homepage the bar turns solid, and may hide, once the logo has landed in it.
@@ -184,8 +221,7 @@ const Header = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
-  // When the bar hides, the words tuck behind the mark and the mark drops
-  // away; when it comes back, the mark rises and the words slide out again.
+  // When the bar hides the X drops away; when it comes back the X rises.
   const logoIn = !(isHidden && !isMenuOpen && !openMenu);
 
   return (
@@ -199,22 +235,21 @@ const Header = () => {
           isHidden && !isMenuOpen && !openMenu ? styles.hidden : '',
         ].join(' ')}>
         <div className={styles.container}>
-          {/* The lockup image is shown twice through two windows: the mark, and the
-              words. When the bar hides, the words slide left behind the mark. On the
-              homepage this same logo also starts as the big hero lockup (see morph). */}
+          {/* The header shows just the X. The words sit in a window to its right,
+              tucked left behind the X. On the homepage this same logo starts as
+              the big hero lockup with its words out, and shrinks into the bar
+              while the words slide back behind the X (see morph). */}
           <Link
             href="/"
             ref={logoRef}
             className={`${styles.logoContainer} ${logoIn ? styles.logoIn : ''} ${morphReady ? styles.morphReady : ''}`}
             aria-label="AI Safety Group at UChicago XLab">
             <span className={styles.logoMark}>
-              <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
-              <Image src="/wordmark-footer.png" alt="" width={1731} height={379} priority className={`${styles.lockup} ${styles.logoDark}`} />
+              <Lockup part="mark" className={`${styles.lockup} lockup-color`} />
             </span>
             <span className={styles.logoWords}>
-              <span className={styles.logoWordsInner}>
-                <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />
-                <Image src="/wordmark-footer.png" alt="" width={1731} height={379} priority className={`${styles.lockup} ${styles.logoDark}`} />
+              <span className={styles.logoWordsInner} data-logo-words>
+                <Lockup part="words" className={`${styles.lockup} lockup-color`} />
               </span>
             </span>
           </Link>

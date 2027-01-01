@@ -125,11 +125,13 @@
 .heroLockup {
   display: block;
   width: min(420px, 80vw);
-  height: auto;
 }
 
-:global(:root[data-theme="dark"]) .heroLockup {
-  filter: brightness(0) invert(1);
+.heroLockup svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 /* Once the header's logo has taken its place (and size), this copy only holds

@@ -31,22 +31,6 @@
   object-fit: contain;
 }
 
-.logoDark {
-  display: none;
-}
-
-.logoLight {
-  display: block;
-}
-
-:global(:root[data-theme="dark"]) .logoLight {
-  display: none;
-}
-
-:global(:root[data-theme="dark"]) .logoDark {
-  display: block;
-}
-
 /* --- Desktop navigation --- */
 
 .navList {
@@ -346,54 +330,55 @@ button.mobileNavLink[aria-expanded="true"] {
  * Home: the bar floats over the hero, which carries the large lockup itself.
  */
 .lockup {
-  width: auto;
+  display: block;
   height: var(--lockup-h);
-  object-fit: contain;
+  width: auto;
 }
 
-/* Lockup split into two windows on the same image (1731 x 380 px):
-   the mark is x 0-376, the words x 376-1731. */
+/* The X alone sits in the bar. The words live in a window just to its right
+   that takes no space; they are tucked left, behind the X's edge, so only the
+   X shows. Lockup art is 1300 x 262 units; the X is x 0-260. */
 .logoContainer {
   --lockup-h: 40px;
-  --mark-w: calc(var(--lockup-h) * 376 / 380);
-  --words-w: calc(var(--lockup-h) * 1355 / 380);
-}
-
-.logoMark,
-.logoWords {
-  display: block;
-  overflow: hidden;
+  --mark-w: calc(var(--lockup-h) * 260 / 262);
+  --words-w: calc(var(--lockup-h) * 1040 / 262);
+  position: relative;
   height: var(--lockup-h);
 }
 
-.logoMark { width: var(--mark-w); }
-.logoWords { width: var(--words-w); }
+.logoMark {
+  display: block;
+  width: var(--mark-w);
+  height: var(--lockup-h);
+}
+
+.logoMark .lockup { width: var(--mark-w); }
+
+.logoWords {
+  position: absolute;
+  top: 0;
+  left: var(--mark-w);
+  width: var(--words-w);
+  height: var(--lockup-h);
+  overflow: hidden;
+  pointer-events: none;
+}
 
 .logoWordsInner {
   display: block;
-  margin-left: calc(var(--mark-w) * -1);
-}
-
-.logoMark,
-.logoWordsInner {
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
-}
-
-/* Away: mark sits lower and faded, words are tucked left behind the mark
-   (the words window clips them at the mark's edge). */
-.logoContainer:not(.logoIn) .logoMark {
-  transform: translateY(70%);
-  opacity: 0;
-  transition-delay: 0.2s; /* words tuck in first, then the mark drops */
-}
-
-.logoContainer:not(.logoIn) .logoWordsInner {
   transform: translateX(-100%);
 }
 
-/* In: the mark rises first, then the words slide out to the right. */
-.logoIn .logoWordsInner {
-  transition-delay: 0.25s;
+.logoWordsInner .lockup { width: var(--words-w); overflow: visible; }
+
+.logoMark {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+}
+
+/* Bar hidden: the X sits lower and faded, and rises back when the bar returns. */
+.logoContainer:not(.logoIn) .logoMark {
+  transform: translateY(70%);
+  opacity: 0;
 }
 
 .logoContainer:not(.logoIn) {
@@ -411,11 +396,28 @@ button.mobileNavLink[aria-expanded="true"] {
    exact step with the content (no script per frame). The start offset and
    size come from Header.js as custom properties. */
 @supports (animation-timeline: scroll()) {
-  .homeHeader .logoContainer.morphReady {
+  .homeHeader .logoContainer.morphReady,
+  .homeHeader .logoContainer.morphReady .logoWordsInner {
     animation: logoMorph linear both;
     animation-timeline: scroll(root block);
     animation-range: 0px var(--morph-d, 1px);
   }
+
+  .homeHeader .logoContainer.morphReady .logoWordsInner {
+    animation-name: wordsTuck;
+  }
+
+  /* Pinch-zoomed: held where it was (Header.js copies the current transform). */
+  .homeHeader .logoContainer.morphReady[data-frozen],
+  .homeHeader .logoContainer.morphReady[data-frozen] .logoWordsInner {
+    animation: none;
+  }
+}
+
+/* Words out for the first 40% of the way up, then slide behind the X. */
+@keyframes wordsTuck {
+  0%, 40% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
 }
 
 @keyframes logoMorph {
@@ -467,8 +469,7 @@ button.mobileNavLink[aria-expanded="true"] {
 
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .logoMark,
-  .logoWordsInner {
+  .logoMark {
     transition: none;
   }
 }

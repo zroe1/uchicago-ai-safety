@@ -28,6 +28,8 @@
   width: 260px;
   max-width: 100%;
   height: auto;
+  color: #fff;
+  overflow: visible;
 }
 
 .brandBlock p {

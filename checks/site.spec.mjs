@@ -238,7 +238,7 @@ for (const route of ROUTES) {
       test("header logo sits inside the header (no line through it)", async ({ page }) => {
         await open(page, route);
         const header = page.locator("header").first();
-        const logo = header.locator("img").locator("visible=true").first();
+        const logo = header.locator("a[aria-label] svg").first();
         await expect(logo).toBeVisible();
         const h = await header.boundingBox();
         const l = await logo.boundingBox();
@@ -419,14 +419,12 @@ for (const route of ["/", "/fellowships"]) {
     await expect.poll(top, { message: "hidden after scrolling down" }).toBeLessThanOrEqual(-height + 2);
     await page.mouse.wheel(0, -200);
     await expect.poll(top, { message: "visible again after scrolling up" }).toBe(0);
-    // Once it is back, the logo has animated in: the mark is fully shown and the
-    // words have slid out from behind it (on the homepage it is away at the very top).
+    // Once it is back, the X has risen back into place and is fully shown.
     const logoVisible = () =>
       page.locator("header a[aria-label]").first().evaluate((a) => {
-        const [mark, words] = a.querySelectorAll(":scope > span");
-        const inner = words.firstElementChild;
+        const mark = a.querySelector(":scope > span");
         return getComputedStyle(mark).opacity === "1" &&
-          ["none", "matrix(1, 0, 0, 1, 0, 0)"].includes(getComputedStyle(inner).transform);
+          ["none", "matrix(1, 0, 0, 1, 0, 0)"].includes(getComputedStyle(mark).transform);
       });
     await expect.poll(logoVisible, { message: "logo visible when the header comes back" }).toBe(true);
   });
@@ -440,13 +438,13 @@ test("homepage logo follows the hero lockup into the header without jumping", as
     page.evaluate(() => {
       const a = document.querySelector("header a[aria-label]").getBoundingClientRect();
       const h = document.querySelector("[data-hero-lockup]").getBoundingClientRect();
-      return { logo: { x: a.x, y: a.y, w: a.width }, hero: { x: h.x, y: h.y, w: h.width } };
+      return { logo: { x: a.x, y: a.y, w: a.height }, hero: { x: h.x, y: h.y, w: h.height } };
     });
   const start = await rects();
   // At the top, the header logo sits exactly on the hero lockup, at its size.
   expect(Math.abs(start.logo.x - start.hero.x), "left at top").toBeLessThan(2);
   expect(Math.abs(start.logo.y - start.hero.y), "top at top").toBeLessThan(2);
-  expect(Math.abs(start.logo.w - start.hero.w), "width at top").toBeLessThan(2);
+  expect(Math.abs(start.logo.w - start.hero.w), "height at top").toBeLessThan(2);
 
   // Part way, it rides up with the page (same top as the hero) while shrinking.
   const distance = start.hero.y - (await page.locator("header").first().evaluate((h) => h.getBoundingClientRect().top));
@@ -477,6 +475,72 @@ test("homepage logo follows the hero lockup into the header without jumping", as
   const after = await rects();
   expect(Math.abs(after.logo.w - before.logo.w), "same size after the bar moves").toBeLessThan(2);
   expect(Math.abs(after.logo.y - after.hero.y), "still on the page after the bar moves").toBeLessThan(3);
+
+  // Landed: only the X shows in the bar; the words are tucked out of sight
+  // behind it, with nothing peeking out of their window.
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(distance) + 2);
+  await page.waitForTimeout(150);
+  const tucked = await page.evaluate(() => {
+    const win = document.querySelector("header [data-logo-words]").parentElement.getBoundingClientRect();
+    return [...document.querySelectorAll("header [data-logo-words] text")].every((t) => {
+      const r = t.getBoundingClientRect();
+      return r.right <= win.left + 1 || r.left >= win.right - 1;
+    });
+  });
+  expect(tucked, "words hidden behind the X in the bar").toBe(true);
+});
+
+test("pinch zoom doesn't move the homepage logo", async ({ page }) => {
+  await open(page, "/");
+  await page.evaluate(() => window.scrollTo(0, 40)); // part way through the shrink
+  await page.waitForTimeout(150);
+  const state = () =>
+    page.evaluate(() => {
+      const r = document.querySelector("header a[aria-label]").getBoundingClientRect();
+      return { x: Math.round(r.x), y: Math.round(r.y), h: Math.round(r.height), header: document.querySelector("header").className };
+    });
+  const before = await state();
+  // Zoom in like a pinch (page scale, not a layout change). Safari then moves
+  // the page under the zoomed view as you pan and sends resize and scroll
+  // events; do the same. The logo should hold still until you zoom back out.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 2 });
+  await page.waitForTimeout(150);
+  await page.evaluate(async () => {
+    Object.defineProperty(window, "innerWidth", {
+      configurable: true,
+      get: () => Math.round(window.visualViewport.width), // as Safari reports it
+    });
+    for (const y of [60, 80, 50]) {
+      window.scrollTo(0, y);
+      window.dispatchEvent(new Event("resize"));
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  });
+  await page.waitForTimeout(200);
+  const zoomed = await state();
+  expect(zoomed.y, "logo holds its place while zoomed").toBe(before.y);
+  expect(zoomed.h, "logo holds its size while zoomed").toBe(before.h);
+  expect(zoomed.header, "header state unchanged while zoomed").toBe(before.header);
+  // Zoomed back out, it follows the scroll again.
+  await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+  await page.evaluate(() => window.scrollTo(0, 40));
+  await page.waitForTimeout(200);
+  const back = await state();
+  expect(Math.abs(back.y - before.y), "follows the scroll again after zooming out").toBeLessThan(3);
+});
+
+test("header shows just the X on other pages", async ({ page }) => {
+  await open(page, "/fellowships");
+  const hidden = await page.evaluate(() => {
+    const win = document.querySelector("header [data-logo-words]").parentElement.getBoundingClientRect();
+    return [...document.querySelectorAll("header [data-logo-words] text")].every((t) => {
+      const r = t.getBoundingClientRect();
+      return r.right <= win.left + 1 || r.left >= win.right - 1;
+    });
+  });
+  expect(hidden, "lockup words hidden in the bar").toBe(true);
+  await expect(page.locator("header a[aria-label] svg").first()).toBeVisible();
 });
 
 // ---- Fellowships page ---------------------------------------------------------
