@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -41,6 +41,61 @@ const Header = () => {
   const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const headerRef = useRef(null);
+  const logoRef = useRef(null);
+  // Homepage: one logo. At the top it sits over the big hero lockup at that
+  // size; as you scroll it rides up with the page and shrinks into the header.
+  // morph = { start: {top, left, width} of the hero lockup on the page,
+  //           end: {top, left, width} of the logo in the bar, distance }.
+  const morph = useRef(null);
+  const [morphReady, setMorphReady] = useState(false);
+
+  useLayoutEffect(() => {
+    const logo = logoRef.current;
+    const hero = pathname === "/" ? document.querySelector("[data-hero-lockup]") : null;
+    if (!logo || !hero) {
+      morph.current = null;
+      setMorphReady(false);
+      if (logo) logo.style.transform = "";
+      return;
+    }
+    const measure = () => {
+      logo.style.transform = "none";
+      const bar = headerRef.current.getBoundingClientRect();
+      const e = logo.getBoundingClientRect();
+      const h = hero.getBoundingClientRect();
+      const end = { top: e.top - bar.top, left: e.left, width: e.width };
+      const start = { top: h.top + window.scrollY, left: h.left, width: h.width };
+      morph.current = { start, end, distance: Math.max(1, start.top - end.top) };
+      place();
+    };
+    const place = () => {
+      const m = morph.current;
+      if (!m) return;
+      const y = Math.max(0, window.scrollY);
+      const p = Math.min(1, y / m.distance);
+      const scale = (m.start.width / m.end.width) * (1 - p) + p;
+      const dx = (m.start.left - m.end.left) * (1 - p);
+      const dy = (m.start.top - m.end.top) * (1 - p); // equals the page's own scroll until it lands
+      logo.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    };
+    measure();
+    setMorphReady(true);
+    document.body.classList.add("logo-morph");
+    const onScroll = () => window.requestAnimationFrame(place);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    document.fonts?.ready.then(measure);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+      document.body.classList.remove("logo-morph");
+      logo.style.transform = "";
+    };
+  }, [pathname]);
+
   useEffect(() => {
     let lastY = window.scrollY;
     let ticking = false;
@@ -49,9 +104,11 @@ const Header = () => {
       const y = Math.max(0, window.scrollY);
       const navHeight =
         parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 72;
-      setIsScrolled(y > navHeight);
+      // On the homepage the bar turns solid, and may hide, once the logo has landed in it.
+      const threshold = morph.current ? Math.max(navHeight, morph.current.distance) : navHeight;
+      setIsScrolled(y >= threshold - 1);
       if (Math.abs(y - lastY) < 6) return; // ignore jitter
-      setIsHidden(y > lastY && y > navHeight);
+      setIsHidden(y > lastY && y > threshold);
       lastY = y;
     };
     const onScroll = () => {
@@ -94,13 +151,14 @@ const Header = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
-  // Homepage only: the logo is away at the top of the page and while the bar
-  // is hidden, and animates in whenever the bar appears over the content.
-  const logoIn = pathname !== "/" || (isScrolled && !isHidden);
+  // When the bar hides, the words tuck behind the mark and the mark drops
+  // away; when it comes back, the mark rises and the words slide out again.
+  const logoIn = !(isHidden && !isMenuOpen && !openMenu);
 
   return (
     <>
       <header
+        ref={headerRef}
         className={[
           styles.header,
           pathname === '/' ? styles.homeHeader : styles.interiorHeader,
@@ -109,11 +167,12 @@ const Header = () => {
         ].join(' ')}>
         <div className={styles.container}>
           {/* The lockup image is shown twice through two windows: the mark, and the
-              words. On the homepage the mark slides up into place and the words
-              slide out from behind it (and back in when the header goes away). */}
+              words. When the bar hides, the words slide left behind the mark. On the
+              homepage this same logo also starts as the big hero lockup (see morph). */}
           <Link
             href="/"
-            className={`${styles.logoContainer} ${logoIn ? styles.logoIn : ''}`}
+            ref={logoRef}
+            className={`${styles.logoContainer} ${logoIn ? styles.logoIn : ''} ${morphReady ? styles.morphReady : ''}`}
             aria-label="AI Safety Group at UChicago XLab">
             <span className={styles.logoMark}>
               <Image src="/wordmark.png" alt="" width={1731} height={380} priority className={`${styles.lockup} ${styles.logoLight}`} />

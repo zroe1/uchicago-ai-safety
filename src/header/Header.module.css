@@ -400,6 +400,18 @@ button.mobileNavLink[aria-expanded="true"] {
   pointer-events: none;
 }
 
+/* Homepage: the header logo doubles as the hero lockup. It scales from its
+   top-left corner; until the script has placed it, it stays out of sight and
+   the hero shows its own lockup. */
+.homeHeader .logoContainer {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.homeHeader .logoContainer:not(.morphReady) {
+  opacity: 0;
+}
+
 .header {
   background: var(--paper);
   border-bottom: 1px solid var(--hairline);
