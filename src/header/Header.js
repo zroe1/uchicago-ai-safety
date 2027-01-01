@@ -24,7 +24,7 @@ const navItems = [
       { label: "Reading Groups", href: "/fellowships#reading-groups" },
       { label: "Working Groups", href: "/working-groups" },
       { label: "Writing Room", href: "/writing-room" },
-      { label: "Summer Research Fellowship", href: "/research" },
+      { label: "Summer Research Fellowship", href: "https://xrisk.uchicago.edu/fellowship.html", external: true },
     ],
   },
   { label: "Events", href: "/events" },
@@ -132,7 +132,13 @@ const Header = () => {
                       <ul id={menuId} className={styles.dropdown}>
                         {item.children.map((child) => (
                           <li key={child.label}>
-                            <Link href={child.href} className={styles.dropdownLink}>{child.label}</Link>
+                            <Link
+                              href={child.href}
+                              className={styles.dropdownLink}
+                              {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                              {child.label}
+                              {child.external && <span aria-hidden="true"> ↗</span>}
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -175,8 +181,12 @@ const Header = () => {
                       <ul className={styles.mobileSubList}>
                         {item.children.map((child) => (
                           <li key={child.label}>
-                            <Link href={child.href} className={styles.mobileSubLink}>
+                            <Link
+                              href={child.href}
+                              className={styles.mobileSubLink}
+                              {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                               {child.label}
+                              {child.external && <span aria-hidden="true"> ↗</span>}
                             </Link>
                           </li>
                         ))}
