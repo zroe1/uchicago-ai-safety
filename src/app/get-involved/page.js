@@ -47,7 +47,7 @@ export default function GetInvolved() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.inlineLink}>
-            here
+            here<Arrow external />
           </a>
           .
         </p>
@@ -66,7 +66,7 @@ export default function GetInvolved() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.inlineLink}>
-            example list of roles
+            example list of roles<Arrow external />
           </a>{" "}
           for Fall 2026.
         </p>

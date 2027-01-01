@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "../ui/programPage.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Writing Room - AI Safety Group @ UChicago XLab",
@@ -26,7 +27,7 @@ export default function WritingRoom() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.inlineLink}>
-              mailing list
+              mailing list<Arrow external />
             </a>{" "}
             to hear when the next round opens.
           </p>

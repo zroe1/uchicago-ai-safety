@@ -69,7 +69,7 @@ export default function WorkingGroups() {
             Applications for working groups are currently closed and expected to open in early
             January for Winter 2027. Join our{" "}
             <a href={MAILING_LIST} target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
-              mailing list
+              mailing list<Arrow external />
             </a>{" "}
             to be notified when applications open.
           </p>
@@ -138,7 +138,7 @@ export default function WorkingGroups() {
           <p className={styles.copy}>
             Questions or looking for project ideas? Email{" "}
             <a href="mailto:julianhuang@uchicago.edu" className={styles.inlineLink}>
-              julianhuang@uchicago.edu
+              julianhuang@uchicago.edu<Arrow external />
             </a>
             .
           </p>

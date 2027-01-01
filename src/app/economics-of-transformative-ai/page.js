@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Economics of Transformative AI - AI Safety Group @ UChicago XLab",
@@ -140,7 +141,7 @@ export default function EconomicsOfTransformativeAI() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.readingLink}>
-              The Economics of Transformative AI
+              The Economics of Transformative AI<Arrow external />
             </a>
             .
           </p>
@@ -161,7 +162,7 @@ export default function EconomicsOfTransformativeAI() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className={styles.readingLink}>
-                          {reading.title}
+                          {reading.title}<Arrow external />
                         </a>
                         {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                       </span>

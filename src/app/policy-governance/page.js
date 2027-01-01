@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Policy and Governance - AI Safety Group @ UChicago XLab",
@@ -690,7 +691,7 @@ export default function PolicyGovernance() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.readingLink}>
-                            {reading.title}
+                            {reading.title}<Arrow external />
                           </a>
                           {reading.timeFrame && (
                             <span className={styles.timeFrame}>{reading.timeFrame}</span>

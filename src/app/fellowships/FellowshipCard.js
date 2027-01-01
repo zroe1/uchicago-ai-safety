@@ -46,7 +46,7 @@ export default function FellowshipCard({ name, description, syllabusHref, applyH
             target="_blank"
             rel="noopener noreferrer"
             className={styles.applyMessageLink}>
-            mailing list
+            mailing list<Arrow external />
           </a>
           .
         </p>

@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Research - AI Safety Group @ UChicago XLab",
@@ -84,7 +85,7 @@ export default function Research() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.inlineLink}>
-            mailing list
+            mailing list<Arrow external />
           </a> to be notified when applications open. 
         </p>
       </header>
@@ -114,7 +115,7 @@ export default function Research() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.inlineLink}>
-            Security Guide
+            Security Guide<Arrow external />
           </a>
           .
         </p>
@@ -157,7 +158,7 @@ export default function Research() {
                   />
                 </div>
               )}
-              <span className={styles.paperTitle}>{paper.title}</span>
+              <span className={styles.paperTitle}>{paper.title}<Arrow external /></span>
             </a>
           ))}
         </div>

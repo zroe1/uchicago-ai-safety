@@ -2,6 +2,7 @@ import React from "react";
 import FellowshipList from "./FellowshipList";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Fellowships - AI Safety Group @ UChicago XLab",
@@ -72,7 +73,7 @@ export default function Fellowships() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.applyMessageLink}>
-              mailing list
+              mailing list<Arrow external />
             </a>
             !
           </p>

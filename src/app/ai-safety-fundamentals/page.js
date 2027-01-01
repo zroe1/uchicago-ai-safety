@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "XLab AI Safety Fundamentals",
@@ -359,7 +360,7 @@ export default function Fellowship() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.readingLink}>
-                        {reading.title}
+                        {reading.title}<Arrow external />
                       </a>
                       {reading.optional && <span className={styles.optionalTag}>(optional)</span>}
                       {reading.timeFrame && (

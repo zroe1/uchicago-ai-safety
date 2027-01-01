@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
+import Arrow from "../ui/Arrow";
 
 export const metadata = {
   title: "Strategy and Forecasting - AI Safety Group @ UChicago XLab",
@@ -222,7 +223,7 @@ export default function StrategyGroup() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.contentLink}>
-                        {item.title}
+                        {item.title}<Arrow external />
                       </a>
                     ) : (
                       <span className={styles.contentTitle}>{item.title}</span>
