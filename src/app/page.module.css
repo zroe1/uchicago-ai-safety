@@ -468,8 +468,14 @@
     grid-template-columns: 1fr;
   }
 
+  /* Phones: more room between the stacked programs, like the risks above. */
   .programStrip {
     grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .programCard {
+    padding-top: 1.5rem;
   }
 
   .eventLink {
