@@ -331,50 +331,63 @@
 }
 
 /* --- Community --- */
-/* Photo carousel: full window width, drifting slowly left on a loop. */
+/* Photo carousel: full window width, drifting slowly left on a loop, and
+   scrollable by hand (PhotoCarousel.js drives the drift). */
 .community > .photoStrip {
   max-width: none;
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-bottom: 2.5rem;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain; /* a sideways swipe doesn't go "back" */
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.community > .photoStrip::-webkit-scrollbar {
+  display: none;
+}
+
+.community > .photoStrip[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .photoTrack {
+  --ph: clamp(240px, 27vw, 400px); /* height of the tallest photos */
   display: flex;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
   width: max-content;
-  animation: photoDrift 60s linear infinite;
+  height: var(--ph);
 }
 
+/* Photos at varying sizes and heights, like an editorial spread: full height,
+   then small and low, then medium and high, then small and high. The pattern
+   repeats every 4 photos, the size of the set, so the loop has no seam. */
 .photo {
   display: block;
   flex: none;
   width: auto;
-  height: clamp(180px, 21vw, 300px);
+  height: var(--ph);
   object-fit: cover;
+  -webkit-user-drag: none;
 }
 
-/* Hold still while someone is looking at a photo (mouse or keyboard focus). */
-.photoStrip:hover .photoTrack,
-.photoStrip:focus-visible .photoTrack {
-  animation-play-state: paused;
+.photo:nth-child(4n + 2) {
+  height: calc(var(--ph) * 0.58);
+  margin-top: calc(var(--ph) * 0.42);
 }
 
-/* The track holds the set twice, so moving it by half (plus half a gap) loops cleanly. */
-@keyframes photoDrift {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 0.5rem)); }
+.photo:nth-child(4n + 3) {
+  height: calc(var(--ph) * 0.8);
+  margin-top: calc(var(--ph) * 0.06);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .community > .photoStrip {
-    overflow-x: auto;
-  }
-
-  .photoTrack {
-    animation: none;
-  }
+.photo:nth-child(4n + 4) {
+  height: calc(var(--ph) * 0.5);
+  margin-top: calc(var(--ph) * 0.12);
 }
 
 .community > .logoGrid {

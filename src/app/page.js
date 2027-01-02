@@ -7,6 +7,7 @@ import { ICAL_URL } from "./events/calendarConfig";
 import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/eventFormat";
 import Arrow from "./ui/Arrow";
 import Lockup from "./ui/Lockup";
+import PhotoCarousel from "./PhotoCarousel";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -257,25 +258,7 @@ export default async function Home() {
       </section>
 
       <section className={styles.community}>
-        <div className={styles.photoStrip} role="region" aria-label="Community photos (hover or focus to pause)" tabIndex={0}>
-          <div className={styles.photoTrack}>
-            {/* Two copies of the set so the loop has no seam; the second is hidden from screen readers. */}
-            {[0, 1].map((copy) =>
-              photos.map((photo) => (
-                <Image
-                  key={`${copy}-${photo.src}`}
-                  src={photo.src}
-                  alt={copy ? "" : photo.alt}
-                  aria-hidden={copy ? "true" : undefined}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 700px) 60vw, 480px"
-                  className={styles.photo}
-                />
-              ))
-            )}
-          </div>
-        </div>
+        <PhotoCarousel photos={photos} />
         <h2 className={styles.communityTitle}>
           Our students go on to work 
           with leading AI safety 
