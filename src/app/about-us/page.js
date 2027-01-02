@@ -1,21 +1,8 @@
 import React from "react";
-import Image from "next/image";
 import styles from "./page.module.css";
 import PageContours from "../ornaments/PageContours";
 import Arrow from "../ui/Arrow";
-
-// `invert` marks dark-on-transparent logos that flip to light silhouettes in
-// dark mode; logos with their own dark backgrounds stay as they are.
-const alumniOrgs = [
-  { name: "Anthropic", src: "/Anthropic-Logo.wine.svg", href: "https://www.anthropic.com", invert: true },
-  { name: "MATS", src: "/mats.svg", href: "https://www.matsprogram.org", invert: true },
-  { name: "Google DeepMind", src: "/DeepMind_new_logo.svg.png", href: "https://deepmind.google", invert: true },
-  { name: "OpenAI", src: "/openai.png", href: "https://openai.com", invert: true },
-  { name: "Redwood Research", src: "/redwood.png", href: "https://www.redwoodresearch.org", invert: true },
-  { name: "AI Futures Project", src: "/ai_futures_project_logo.png", href: "https://www.aifutures.org", invertHue: true },
-  { name: "Gray Swan", src: "/gray-swan.png", href: "https://www.grayswan.ai", invert: true },
-  { name: "Epoch AI", src: "/epoch.png", href: "https://epoch.ai", invert: true },
-];
+import OrgLogos from "../ui/OrgLogos";
 
 export const metadata = {
   title: "About Us - AI Safety Group @ UChicago XLab",
@@ -76,26 +63,7 @@ export default function AboutUs() {
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Our members have worked with</h2>
-        <div className={styles.logoGrid}>
-          {alumniOrgs.map((org) => (
-            <a
-              key={org.name}
-              href={org.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.logoItem}
-              title={org.name}>
-              <Image
-                src={org.src}
-                alt={org.name}
-                width={160}
-                height={70}
-                className={org.invertHue ? "dark-invert-hue" : org.invert ? "dark-invert" : undefined}
-                style={{ width: "100%", height: "100%", objectFit: "contain" }}
-              />
-            </a>
-          ))}
-        </div>
+        <OrgLogos />
       </section>
       </div>
     </div>

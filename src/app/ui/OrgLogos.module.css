@@ -1,0 +1,42 @@
+/* ul.logos, not .logos: has to win over the homepage's ".community > *". */
+ul.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  max-width: 140px;
+  margin: 0 auto;
+  transition: opacity 0.2s ease;
+}
+
+.link:focus-visible {
+  opacity: 0.6;
+}
+
+/* Only where there's a real pointer: on phones a tap would leave it faded. */
+@media (hover: hover) {
+  .link:hover {
+    opacity: 0.6;
+  }
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* The New York seal: full color in light mode; gray in dark mode, where its
+   colors clash with the dark paper. */
+:global(:root[data-theme="dark"]) .sealDark {
+  filter: grayscale(1);
+}

@@ -731,6 +731,18 @@ test("photo carousel keeps its layout while photos load, centered, busier photos
   }
 });
 
+test("homepage and About show the same organizations, each a named link", async ({ page }) => {
+  const logos = async (route) => {
+    await open(page, route);
+    return page.locator('a:has(img[src*="org-"])').evaluateAll((as) =>
+      as.map((a) => `${a.querySelector("img").alt} ${a.href} ${a.target}`));
+  };
+  const home = await logos("/");
+  expect(home.length).toBe(9);
+  for (const l of home) expect(l).toMatch(/^\S.* https:\/\/\S+ _blank$/);
+  expect(await logos("/about-us")).toEqual(home);
+});
+
 test("partner logos keep their color in light mode", async ({ page }, info) => {
   test.skip(!info.project.name.endsWith("light"), "light mode only");
   await open(page, "/");
