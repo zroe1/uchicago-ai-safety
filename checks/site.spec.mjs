@@ -342,7 +342,10 @@ test("theme toggle switches and remembers the theme", async ({ page }, info) => 
   await open(page, "/");
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.getByRole("button", { name: "Toggle menu" }).click();
-  await page.getByRole("switch", { name: "Toggle dark mode" }).or(page.getByRole("button", { name: "Toggle dark mode" })).first().click();
+  // Sun / moon switch in the menu: pick whichever mode isn't on now.
+  const next = before === "dark" ? "Light mode" : "Dark mode";
+  await page.getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("group", { name: "Color theme" }).getByRole("button", { name: next }).click();
   const after = await page.evaluate(() => document.documentElement.dataset.theme);
   expect(after).not.toBe(before);
   await page.reload();
@@ -565,6 +568,22 @@ test("opening the phone menu at the top of the homepage shows the small X", asyn
   });
   expect(r.inHeader, "logo sits in the header, not over the menu").toBe(true);
   expect(r.wordsHidden, "only the X shows").toBe(true);
+});
+
+test("phone menu: Get involved matches the other items and the theme switch is sun/moon", async ({ page }, info) => {
+  test.skip(!info.project.name.startsWith("phone"), "the menu button is phone-only");
+  await open(page, "/about-us");
+  await page.getByRole("button", { name: "Toggle menu" }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  const font = (name) =>
+    menu.getByRole("link", { name, exact: false }).first().evaluate((a) => {
+      const cs = getComputedStyle(a);
+      return `${cs.fontFamily} ${cs.fontSize} ${cs.fontWeight}`;
+    });
+  expect(await font("Get Involved"), "same face and size as Events").toBe(await font("Events"));
+  const group = menu.getByRole("group", { name: "Color theme" });
+  await expect(group.getByRole("button", { name: "Light mode" })).toBeVisible();
+  await expect(group.getByRole("button", { name: "Dark mode" })).toBeVisible();
 });
 
 test("header shows just the X on other pages", async ({ page }) => {

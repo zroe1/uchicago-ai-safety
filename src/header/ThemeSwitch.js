@@ -15,9 +15,10 @@ const Moon = () => (
   </svg>
 );
 
-// Sun / moon segmented control for the footer. Follows the page theme, so it
-// stays in step with the phone-menu switch.
-export default function ThemeSwitch() {
+// Sun / moon segmented control: in the footer (on black) and in the phone menu
+// (variant="paper", on the page background). Both follow the page theme, so
+// they stay in step.
+export default function ThemeSwitch({ variant = "dark" }) {
   const [theme, setTheme] = useState(null);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export default function ThemeSwitch() {
   }
 
   return (
-    <div className={styles.switch} role="group" aria-label="Color theme">
+    <div className={`${styles.switch} ${variant === "paper" ? styles.paper : ""}`} role="group" aria-label="Color theme">
       <button
         type="button"
         className={styles.option}
