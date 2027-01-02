@@ -599,6 +599,29 @@ test("homepage intro ball rolls on every screen size, clear of the lockup and me
   expect(r.onText, "the ball stays off the lockup and the menu button").toBe(0);
 });
 
+test("homepage: pulling past the top (iOS bounce) keeps the lockup with the text", async ({ page }) => {
+  await open(page, "/");
+  await page.waitForTimeout(300);
+  // Chromium has no rubber-band, so fake one the way Safari reports it:
+  // scrollY goes negative and the page content shifts down by that much.
+  const r = await page.evaluate(async () => {
+    const header = document.querySelector("header");
+    const logo = header.querySelector("a[aria-label] svg");
+    const before = logo.getBoundingClientRect().top;
+    Object.defineProperty(window, "scrollY", { configurable: true, get: () => -80 });
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    const pulled = logo.getBoundingClientRect().top;
+    delete window.scrollY;
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    const after = logo.getBoundingClientRect().top;
+    return { moved: pulled - before, back: after - before };
+  });
+  expect(r.moved, "the logo moves down with the page").toBeCloseTo(80, 0);
+  expect(r.back, "and returns when the pull ends").toBeCloseTo(0, 0);
+});
+
 test("partner logos keep their color in light mode", async ({ page }, info) => {
   test.skip(!info.project.name.endsWith("light"), "light mode only");
   await open(page, "/");

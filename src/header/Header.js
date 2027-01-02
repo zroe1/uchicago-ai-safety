@@ -125,7 +125,26 @@ const Header = () => {
     measure();
     setMorphReady(true);
     document.body.classList.add("logo-morph");
+    // iOS rubber-band at the top: the page is pulled down past scroll 0 and
+    // scrollY goes negative. The header is fixed, so it would stay put and the
+    // logo (still the big lockup there) would come apart from the hero text.
+    // Move the bar down with the page for as long as the pull lasts. (The
+    // translate property, not transform, so it doesn't fight the hide/show
+    // transition.)
+    const bar = headerRef.current;
+    let pulled = false;
+    const followPull = () => {
+      const y = window.scrollY;
+      if (y < 0) {
+        bar.style.translate = `0 ${-y}px`;
+        pulled = true;
+      } else if (pulled) {
+        bar.style.translate = "";
+        pulled = false;
+      }
+    };
     const onScroll = () => {
+      followPull();
       if (!compositor && !frame) frame = window.requestAnimationFrame(draw);
     };
     // While pinch-zoomed, freeze the logo where it is: Safari moves the page
@@ -156,6 +175,7 @@ const Header = () => {
       window.removeEventListener("load", measure);
       if (frame) window.cancelAnimationFrame(frame);
       document.body.classList.remove("logo-morph");
+      bar.style.translate = "";
       logo.style.transform = "";
       if (words) words.style.transform = "";
       ["--morph-dx", "--morph-dy", "--morph-s", "--morph-d"].forEach((v) => logo.style.removeProperty(v));
