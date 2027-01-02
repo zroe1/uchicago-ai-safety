@@ -1,5 +1,4 @@
 import styles from "./page.module.css";
-import Image from "next/image";
 import Link from "next/link";
 import MetrHorizons from "./MetrHorizons";
 import LossLandscape from "./ornaments/LossLandscape";
@@ -8,6 +7,7 @@ import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/event
 import Arrow from "./ui/Arrow";
 import Lockup from "./ui/Lockup";
 import PhotoCarousel from "./PhotoCarousel";
+import OrgLogos from "./ui/OrgLogos";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -279,20 +279,7 @@ export default async function Home() {
           with leading AI safety 
           organizations
         </h2>
-        <div className={styles.logoGrid}>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-            <Image
-              key={n}
-              src={`/org-${n}.png`}
-              alt="Partner AI safety organization"
-              width={236}
-              height={236}
-              className={`${styles.orgLogo} ${
-                n === 5 ? "dark-invert-hue" : n === 9 ? styles.sealDark : "dark-invert"
-              }`}
-            />
-          ))}
-        </div>
+        <OrgLogos />
       </section>
 
       <section className={styles.involvement} id="get-involved">

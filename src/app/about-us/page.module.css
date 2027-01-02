@@ -54,29 +54,6 @@
   margin-bottom: 48px;
 }
 
-.logoGrid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 28px 36px;
-  max-width: var(--measure);
-  margin-top: 24px;
-}
-
-.logoItem {
-  position: relative;
-  display: block;
-  width: 160px;
-  height: 70px;
-  flex: 0 0 160px;
-  overflow: hidden;
-}
-
-.logoItem img {
-  display: block;
-  object-fit: contain !important;
-}
-
 .inlineLink {
   color: var(--maroon);
   text-decoration: underline;
@@ -101,6 +78,4 @@
 }
   .bodyText,
   .bodyList li { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--text-weight); }
-  .logoGrid { gap: 20px 24px; }
-  .logoItem { width: 120px; height: 55px; flex-basis: 120px; }
 }
