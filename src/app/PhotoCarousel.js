@@ -1,21 +1,32 @@
 "use client";
-// Community photos: a full-width strip that drifts slowly by itself and can
-// be moved by hand: swipe on phones, click-and-drag or sideways scroll on
-// computers. It's a plain scroll box with two real ends. Swiping past an end
-// bounces back natively, and the drift turns around there. (It used to loop by
-// jumping the scroll position, which cut off swipes and could land on photos
-// that hadn't loaded.)
+// Community photos: a full-width strip that drifts slowly on a loop and can be
+// moved by hand: swipe on phones, click-and-drag or sideways scroll on
+// computers. The set is rendered three times and the view rests in the middle
+// copy. Once movement has settled outside it, the strip jumps by exactly one
+// set, which looks identical. It never jumps during a swipe (that would cut
+// the swipe off), so one very long swipe reaches a real end and bounces.
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
+
+const COPIES = [0, 1, 2];
 
 // Runs the strip; returns a function that stops it.
 function runCarousel(strip) {
   const SPEED = 28; // px per second
   const RESUME_MS = 1500; // drift restarts this long after the last movement
+  const SETTLE_MS = 150; // no movement for this long means a swipe is over
   const canDrift = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let pos = strip.scrollLeft; // exact position (scrollLeft may round)
-  let dir = 1;
+  const photos = strip.firstElementChild.children;
+  const setWidth = () =>
+    photos[photos.length / COPIES.length].getBoundingClientRect().left - photos[0].getBoundingClientRect().left;
+  // The same view, in the middle copy.
+  const toMiddle = (x) => {
+    const w = setWidth();
+    return w > 0 ? w + (((x % w) + w) % w) : x;
+  };
+  let pos = (strip.scrollLeft = toMiddle(0)); // exact position (scrollLeft may round)
+  let lastMove = 0;
   let paused = false; // mouse over the strip, or keyboard focus on it
   let touching = false;
   let drag = null;
@@ -30,15 +41,16 @@ function runCarousel(strip) {
     raf = window.requestAnimationFrame(tick);
     const dt = Math.min(50, t - (last || t));
     last = t;
-    if (paused || touching || drag || performance.now() < busyUntil) {
+    if (!canDrift || paused || touching || drag || performance.now() < busyUntil) {
+      if (Math.abs(strip.scrollLeft - pos) > 0.1) lastMove = t;
       pos = strip.scrollLeft;
+      if (!touching && !drag && t - lastMove > SETTLE_MS) {
+        const middle = toMiddle(pos);
+        if (Math.abs(middle - pos) > 1) pos = strip.scrollLeft = middle;
+      }
       return;
     }
-    const end = strip.scrollWidth - strip.clientWidth;
-    pos += dir * SPEED * (dt / 1000);
-    if (pos >= end) dir = -1;
-    else if (pos <= 0) dir = 1;
-    pos = Math.min(end, Math.max(0, pos));
+    pos = toMiddle(pos + SPEED * (dt / 1000));
     strip.scrollLeft = pos;
   };
 
@@ -63,7 +75,7 @@ function runCarousel(strip) {
       strip.dataset.dragging = "";
     },
     pointermove: (e) => {
-      if (drag) strip.scrollLeft = drag.left - (e.clientX - drag.x);
+      if (drag) strip.scrollLeft = toMiddle(drag.left - (e.clientX - drag.x));
     },
     pointerup: () => {
       if (!drag) return;
@@ -89,7 +101,7 @@ function runCarousel(strip) {
   on.pointercancel = on.pointerup;
   for (const [type, fn] of Object.entries(on)) strip.addEventListener(type, fn, { passive: true });
 
-  // Near the screen: load every photo, so none pop in mid-swipe. On screen: drift.
+  // Near the screen: load every photo, so none pop in mid-swipe. On screen: run.
   const near = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;
@@ -101,7 +113,7 @@ function runCarousel(strip) {
   const visible = new IntersectionObserver(([entry]) => {
     window.cancelAnimationFrame(raf);
     last = 0;
-    if (entry.isIntersecting && canDrift) raf = window.requestAnimationFrame(tick);
+    if (entry.isIntersecting) raf = window.requestAnimationFrame(tick);
   });
   near.observe(strip);
   visible.observe(strip);
@@ -126,18 +138,22 @@ export default function PhotoCarousel({ photos }) {
       aria-label="Community photos (swipe or drag sideways to browse)"
       tabIndex={0}>
       <div className={styles.photoTrack}>
-        {photos.map((photo) => (
-          <Image
-            key={photo.src}
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            className={styles.photo}
-            style={{ "--size": photo.size, "--ratio": photo.width / photo.height }}
-            draggable={false}
-          />
-        ))}
+        {/* Screen readers get the middle copy only. */}
+        {COPIES.map((copy) =>
+          photos.map((photo) => (
+            <Image
+              key={`${copy}-${photo.src}`}
+              src={photo.src}
+              alt={copy === 1 ? photo.alt : ""}
+              aria-hidden={copy === 1 ? undefined : "true"}
+              width={photo.width}
+              height={photo.height}
+              className={styles.photo}
+              style={{ "--size": photo.size, "--ratio": photo.width / photo.height }}
+              draggable={false}
+            />
+          ))
+        )}
       </div>
     </div>
   );

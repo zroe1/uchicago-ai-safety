@@ -649,19 +649,19 @@ test("homepage Roboto sub-heads (risks, programs) are all one size", async ({ pa
   expect(new Set(sizes).size, `sizes: ${[...new Set(sizes)].join(", ")}`).toBe(1);
 });
 
-test("photo carousel drifts, can be moved by hand, and turns around at its ends", async ({ page }, info) => {
+test("photo carousel loops, can be moved by hand, and never jumps mid-swipe", async ({ page }, info) => {
   await open(page, "/");
   const strip = page.getByRole("region", { name: /Community photos/ });
   await strip.scrollIntoViewIfNeeded();
   const left = () => strip.evaluate((s) => s.scrollLeft);
-  await expect.poll(left, { message: "drifts on its own" }).toBeGreaterThan(5);
-  expect(await strip.evaluate((s) => getComputedStyle(s).overflowX)).toBe("auto");
-  if (info.project.name.startsWith("phone")) {
-    // A swipe's glide is plain scrolling: the drift must not fight it.
-    await strip.evaluate((s) => { s.scrollLeft = 400; });
-    await page.waitForTimeout(700);
-    expect(await left(), "stays where it was swiped to").toBeCloseTo(400, -1);
-  } else {
+  const set = await strip.evaluate((s) => {
+    const p = s.firstElementChild.children;
+    return p[p.length / 3].getBoundingClientRect().left - p[0].getBoundingClientRect().left;
+  });
+  expect(await left(), "starts in the middle copy").toBeGreaterThan(set - 2);
+  const start = await left();
+  await expect.poll(left, { message: "drifts on its own" }).toBeGreaterThan(start + 5);
+  if (!info.project.name.startsWith("phone")) {
     const box = await strip.boundingBox();
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + 600, y);
@@ -672,10 +672,28 @@ test("photo carousel drifts, can be moved by hand, and turns around at its ends"
     expect(await left() - before, "drag moves the strip").toBeCloseTo(200, -1);
     await page.mouse.move(5, 5);
   }
-  // At the far end the drift heads back, with no jump to the start.
-  const end = await strip.evaluate((s) => (s.scrollLeft = s.scrollWidth - s.clientWidth));
-  await expect.poll(left, { message: "turns around at the end", timeout: 8000 }).toBeLessThan(end - 10);
-  expect(await left(), "no jump").toBeGreaterThan(end - 300);
+  // A swipe into the last copy: no jump while it's moving, then, once it has
+  // settled, exactly one set back with the same photos in view.
+  const r = await strip.evaluate(async (s, set) => {
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    const view = () => [...s.querySelectorAll("img")]
+      .map((i) => [i.getAttribute("src"), i.getBoundingClientRect()])
+      .filter(([, b]) => b.right > 2 && b.left < innerWidth - 2)
+      .map(([src, b]) => `${src} ${Math.round(b.left / 4)}`);
+    s.dispatchEvent(new Event("touchstart"));
+    s.scrollLeft = set * 2 + 302;
+    await wait(500);
+    const held = s.scrollLeft, before = view();
+    s.dispatchEvent(new Event("touchend"));
+    await wait(700);
+    return { held, after: s.scrollLeft, same: view().join() === before.join() };
+  }, set);
+  expect(r.held, "no jump during the swipe").toBeCloseTo(set * 2 + 302, -1);
+  expect(r.after, "back in the middle copy").toBeCloseTo(set + 302, -1);
+  expect(r.same, "the jump can't be seen").toBe(true);
+  // The drift crosses the seam and carries on the same way.
+  await strip.evaluate((s, set) => { s.scrollLeft = set * 2 - 10; }, set);
+  await expect.poll(left, { message: "drift loops", timeout: 8000 }).toBeLessThan(set + 200);
 });
 
 test("photo carousel keeps its layout while photos load, centered, busier photos larger", async ({ page }) => {
