@@ -78,7 +78,7 @@
 
 .group {
   max-width: var(--measure);
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--hairline-dark);
   padding-top: 1.1rem;
   margin-top: 2.5rem;
 }
