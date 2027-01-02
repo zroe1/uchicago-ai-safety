@@ -54,7 +54,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--hairline-dark);
   padding: 1.1rem 0 0;
   margin-bottom: 2.25rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;

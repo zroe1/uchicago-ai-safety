@@ -211,7 +211,7 @@
 }
 
 .programCard {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--hairline-dark);
   padding-top: 1rem;
 }
 
@@ -283,7 +283,7 @@
 /* --- Events --- */
 .eventList {
   margin-top: 2.5rem;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--hairline-dark);
 }
 
 .eventLink {
