@@ -205,9 +205,11 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
+/* The panel covers the whole screen, top included, so the page never shows
+   behind it; the header sits above it (z-index 100). */
 .mobileNav {
   position: fixed;
-  top: var(--nav-height);
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
@@ -217,7 +219,7 @@
   align-items: center;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8vh 1.5rem 3rem;
+  padding: calc(var(--nav-height) + 8vh) 1.5rem 3rem;
   z-index: 99;
 }
 

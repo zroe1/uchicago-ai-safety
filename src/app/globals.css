@@ -170,7 +170,9 @@ figcaption {
   outline-offset: 2px;
 }
 
-body.menu-open {
+/* Lock scrolling on <html>, not <body>: overflow on body would make body the
+   sticky header's scroll box, and the header would jump off screen. */
+html.menu-open {
   overflow: hidden;
 }
 

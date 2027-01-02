@@ -570,6 +570,28 @@ test("opening the phone menu at the top of the homepage shows the small X", asyn
   expect(r.wordsHidden, "only the X shows").toBe(true);
 });
 
+test("phone menu opened after scrolling keeps the header and close button on screen", async ({ page }, info) => {
+  test.skip(!info.project.name.startsWith("phone"), "the menu button is phone-only");
+  for (const path of ["/research", "/"]) {
+    await open(page, path);
+    await page.mouse.wheel(0, 1500);
+    await page.waitForTimeout(300);
+    await page.mouse.wheel(0, -200); // scroll up a little so the bar comes back
+    await page.waitForTimeout(400);
+    await page.getByRole("button", { name: "Toggle menu" }).click();
+    await page.waitForTimeout(400);
+    const top = await page.evaluate(() => document.querySelector("header").getBoundingClientRect().top);
+    expect(Math.abs(top), `${path}: header stays at the top of the screen`).toBeLessThan(1);
+    await expect(page.getByRole("button", { name: "Toggle menu" })).toBeInViewport();
+    const navTop = await page.evaluate(() =>
+      document.querySelector('nav[aria-label="Mobile navigation"]').getBoundingClientRect().top);
+    expect(navTop, `${path}: the menu covers the page right up to the top`).toBe(0);
+    const y = await page.evaluate(() => window.scrollY);
+    await page.getByRole("button", { name: "Toggle menu" }).click();
+    expect(await page.evaluate(() => window.scrollY), `${path}: closing keeps the scroll spot`).toBe(y);
+  }
+});
+
 test("phone menu: Get involved matches the other items and the theme switch is sun/moon", async ({ page }, info) => {
   test.skip(!info.project.name.startsWith("phone"), "the menu button is phone-only");
   await open(page, "/about-us");
