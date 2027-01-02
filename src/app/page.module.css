@@ -331,7 +331,7 @@
 }
 
 /* --- Community --- */
-/* Photo carousel: full window width, drifting slowly back and forth, and
+/* Photo carousel: full window width, drifting slowly left on a loop, and
    scrollable by hand (PhotoCarousel.js drives the drift). */
 .community > .photoStrip {
   max-width: none;
