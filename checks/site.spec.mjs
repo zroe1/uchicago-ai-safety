@@ -231,6 +231,24 @@ for (const route of ROUTES) {
       expect(await sizes()).toEqual(desktop);
     });
 
+    test("internal arrows match their text; external arrows are maroon", async ({ page }, info) => {
+      test.skip(!info.project.name.startsWith("desktop"), "color depends on theme, not screen size");
+      await open(page, route);
+      const wrong = await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.color = "var(--maroon)";
+        const maroon = getComputedStyle(probe).color;
+        probe.remove();
+        return [...document.querySelectorAll(".arrow")].filter((el) => {
+          const own = getComputedStyle(el).color;
+          const text = getComputedStyle(el.parentElement).color;
+          const onFill = getComputedStyle(el).getPropertyValue("--arrow-color").trim();
+          return own !== (el.classList.contains("arrow-ext") && !onFill ? maroon : text);
+        }).map((el) => el.parentElement.textContent.trim().slice(0, 40));
+      });
+      expect(wrong).toEqual([]);
+    });
+
     test("external text links show the ↗ arrow", async ({ page }, info) => {
       test.skip(info.project.name !== "desktop-light", "markup doesn't depend on screen or theme");
       await open(page, route);

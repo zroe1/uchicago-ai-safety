@@ -206,10 +206,10 @@ h1 {
 
 /* --- Link arrows (src/app/ui/Arrow.js) ---
  * One template for every arrow on the site:
- *   →  goes to another page on this site, and nudges right on hover
- *   ↗  leaves the site (new tab, email), and nudges up-right on hover
- * The arrow keeps one colour: maroon, or the link's own colour where a
- * container sets --arrow-color: currentColor (white band, filled buttons).
+ *   →  goes to another page on this site: the link's own color, nudges right
+ *   ↗  leaves the site (new tab, email): maroon, nudges up-right
+ * On the maroon band and filled buttons, where maroon wouldn't show, the
+ * container sets --arrow-color: currentColor so ↗ matches the text too.
  * A card whose whole block is the link adds .arrow-host so hovering anywhere
  * in it moves the arrow. */
 .arrow {
@@ -217,8 +217,12 @@ h1 {
   margin-left: 0.3em;
   font-family: var(--sans);
   font-weight: 400;
-  color: var(--arrow-color, var(--maroon));
+  color: inherit;
   transition: transform 0.2s ease;
+}
+
+.arrow-ext {
+  color: var(--arrow-color, var(--maroon));
 }
 
 a:hover .arrow,
