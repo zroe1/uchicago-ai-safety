@@ -214,9 +214,6 @@
   line-height: 1.15;
 }
 
-  .eventName {
-    font-size: var(--fs-body);
-    line-height: var(--lh-body); font-weight: var(--text-weight); }
 }
 
 @media (max-width: 640px) {
