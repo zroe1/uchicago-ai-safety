@@ -11,8 +11,12 @@ import styles from "./LossLandscape.module.css";
 const GRID = 10; // px between field samples for marching squares
 const LEVELS = 22; // number of contour levels
 // Region the intro ball's whole path must stay inside (fractions of w/h),
-// so it plays out on the right, clear of the hero text.
+// so it plays out on the right, clear of the hero text. On phones the text
+// spans the full width, so the ball stays in the strip above the lockup,
+// below the menu button.
 const PATH_BOX = { x0: 0.5, x1: 0.98, y0: 0.2, y1: 0.5 };
+const PATH_BOX_PHONE = { x0: 0.45, x1: 0.97, y0: 0.12, y1: 0.3 };
+const PHONE = 700; // px; matches the stylesheet's phone breakpoint
 // Clicks below this fraction of the section height are ignored: the
 // canvas has faded out there (mask: 0.8 of a 105% canvas, minus slack).
 const REACH = 0.8 * 1.05 - 0.025 - 0.03;
@@ -21,16 +25,18 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const randAngle = () => rand(0, Math.PI);
 
 // Random landscape, in units where y ∈ [0, 1] and x is scaled by aspect.
-function makeLandscape() {
+function makeLandscape(phone = false) {
+  // Phones: start and goal sit higher, in the strip above the hero lockup.
+  const lift = phone ? 0.14 : 0;
   const goal = {
     fx: rand(0.82, 0.9),
-    y: rand(0.33, 0.4),
+    y: rand(0.33, 0.4) - lift,
     depth: rand(0.9, 1.15),
     size: rand(0.04, 0.06),
     stretch: rand(1.2, 2.2),
     angle: randAngle(),
   };
-  const start = { fx: rand(0.6, 0.7), fy: rand(0.27, 0.35) };
+  const start = { fx: rand(0.6, 0.7), fy: rand(0.27, 0.35) - lift };
 
   // Small local minima on the way from start to goal.
   const traps = [];
@@ -251,15 +257,17 @@ export default function LossLandscape({
     function chooseLandscape() {
       const wantStuck = outcome === "stuck" || Math.random() < 0.3;
       const aspect = width / height;
+      const phone = width < PHONE;
+      const box = phone ? PATH_BOX_PHONE : PATH_BOX;
       let fallback = null;
-      for (let tries = 0; tries < 40; tries++) {
-        const cand = makeLandscape();
+      for (let tries = 0; tries < 60; tries++) {
+        const cand = makeLandscape(phone);
         f = lossField(aspect, cand);
         const pts = descend(cand.start.fx, cand.start.fy);
         const inBox = pts.every(
           ([x, y]) =>
-            x / width >= PATH_BOX.x0 && x / width <= PATH_BOX.x1 &&
-            y / height >= PATH_BOX.y0 && y / height <= PATH_BOX.y1
+            x / width >= box.x0 && x / width <= box.x1 &&
+            y / height >= box.y0 && y / height <= box.y1
         );
         if (!inBox) continue;
         const [ex, ey] = pts[pts.length - 1];
@@ -267,7 +275,7 @@ export default function LossLandscape({
         fallback = fallback || cand;
         if (stuck === wantStuck) return cand;
       }
-      return fallback || makeLandscape();
+      return fallback || makeLandscape(phone);
     }
 
     function measurePath() {
@@ -416,7 +424,7 @@ export default function LossLandscape({
     build();
     draw();
     if (interactive) {
-      if (width >= 700) dropBall(land.start.fx, land.start.fy); // intro run on wider screens
+      dropBall(land.start.fx, land.start.fy); // intro run
       host.addEventListener("click", onClick);
       host.classList.add(styles.droppable);
       host.addEventListener("pointermove", onPointerMove, { passive: true });

@@ -570,6 +570,35 @@ test("opening the phone menu at the top of the homepage shows the small X", asyn
   expect(r.wordsHidden, "only the X shows").toBe(true);
 });
 
+test("homepage intro ball rolls on every screen size, clear of the lockup and menu", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // ball lands at once
+  await open(page, "/");
+  await page.waitForTimeout(500);
+  const r = await page.evaluate(() => {
+    const canvas = document.querySelector("section canvas");
+    const cr = canvas.getBoundingClientRect();
+    const sx = canvas.width / cr.width, sy = canvas.height / cr.height;
+    const data = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    const boxes = [document.querySelector("[data-hero-lockup]"), document.querySelector('header button[aria-label="Toggle menu"]')]
+      .filter((e) => e && e.getClientRects().length)
+      .map((e) => e.getBoundingClientRect());
+    let ball = 0, onText = 0;
+    for (let y = 0; y < canvas.height; y += 2) {
+      for (let x = 0; x < canvas.width; x += 2) {
+        const i = (y * canvas.width + x) * 4;
+        // The ball and its trail: strongly red (maroon, or rose in dark mode).
+        if (data[i + 3] < 200 || data[i] - data[i + 1] < 70) continue;
+        ball++;
+        const px = cr.left + x / sx, py = cr.top + y / sy;
+        if (boxes.some((b) => px >= b.left && px <= b.right && py >= b.top && py <= b.bottom)) onText++;
+      }
+    }
+    return { ball, onText };
+  });
+  expect(r.ball, "a ball and trail are drawn").toBeGreaterThan(20);
+  expect(r.onText, "the ball stays off the lockup and the menu button").toBe(0);
+});
+
 test("partner logos keep their color in light mode", async ({ page }, info) => {
   test.skip(!info.project.name.endsWith("light"), "light mode only");
   await open(page, "/");
