@@ -415,6 +415,26 @@ button.mobileNavLink[aria-expanded="true"] {
 }
 
 /* Words out for the first 40% of the way up, then slide behind the X. */
+/* Phone menu open: the menu covers the hero, so the logo leaves the morph and
+   sits in the corner as the small X, as on every other page. */
+:global(body.menu-open) .homeHeader .logoContainer,
+:global(body.menu-open) .homeHeader .logoContainer .logoWordsInner {
+  animation: none !important;
+}
+
+:global(body.menu-open) .homeHeader .logoContainer {
+  transform: none !important;
+}
+
+:global(body.menu-open) .homeHeader {
+  background: var(--paper);
+  border-bottom-color: var(--hairline);
+}
+
+:global(body.menu-open) .homeHeader .logoContainer .logoWordsInner {
+  transform: translateX(-100%) !important;
+}
+
 @keyframes wordsTuck {
   0%, 40% { transform: translateX(0); }
   100% { transform: translateX(-100%); }

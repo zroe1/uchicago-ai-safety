@@ -548,6 +548,25 @@ test("pinch zoom doesn't move the homepage logo", async ({ page }) => {
   expect(Math.abs(back.y - before.y), "follows the scroll again after zooming out").toBeLessThan(3);
 });
 
+test("opening the phone menu at the top of the homepage shows the small X", async ({ page }, info) => {
+  test.skip(!info.project.name.startsWith("phone"), "the menu button is phone-only");
+  await open(page, "/");
+  await page.getByRole("button", { name: "Toggle menu" }).click();
+  await page.waitForTimeout(300);
+  const r = await page.evaluate(() => {
+    const header = document.querySelector("header").getBoundingClientRect();
+    const logo = document.querySelector("header a[aria-label]").getBoundingClientRect();
+    const win = document.querySelector("header [data-logo-words]").parentElement.getBoundingClientRect();
+    const wordsHidden = [...document.querySelectorAll("header [data-logo-words] text")].every((t) => {
+      const b = t.getBoundingClientRect();
+      return b.right <= win.left + 1 || b.left >= win.right - 1;
+    });
+    return { inHeader: logo.top >= header.top && logo.bottom <= header.bottom, wordsHidden };
+  });
+  expect(r.inHeader, "logo sits in the header, not over the menu").toBe(true);
+  expect(r.wordsHidden, "only the X shows").toBe(true);
+});
+
 test("header shows just the X on other pages", async ({ page }) => {
   await open(page, "/fellowships");
   const hidden = await page.evaluate(() => {
