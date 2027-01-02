@@ -13,7 +13,7 @@ const ORGS = [
   { name: "AI Futures Project", src: "/org-5.png", href: "https://www.aifutures.org", dark: "dark-invert-hue" },
   { name: "Gray Swan", src: "/org-8.png", href: "https://www.grayswan.ai" },
   { name: "Epoch AI", src: "/org-4.png", href: "https://epoch.ai" },
-  { name: "New York State Assembly", src: "/org-9.png", href: "https://assembly.state.ny.us/mem/Alex-Bores", dark: styles.sealDark },
+  { name: "New York State Assembly", src: "/org-9.png", href: "https://assembly.state.ny.us/", dark: styles.sealDark },
 ];
 
 export default function OrgLogos() {
