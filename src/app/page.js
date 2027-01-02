@@ -41,11 +41,21 @@ const programs = [
   },
 ];
 
+// Sizes are the files' own (resized for the web, 1600px on the long side).
+// Order mixes talks, discussions and social events.
 const photos = [
-  { src: "/photo-1.jpg", width: 3024, height: 4032, alt: "Students sharing a meal at an AI Safety Group dinner" },
-  { src: "/photo-2.jpg", width: 4096, height: 2731, alt: "Organizers carrying stacks of pizza boxes into an event" },
-  { src: "/photo-3.jpg", width: 3000, height: 2250, alt: "Students around a seminar table during a workshop" },
-  { src: "/photo-4.jpg", width: 4096, height: 3072, alt: "Audience listening to a talk in a lecture room" },
+  { src: "/photo-5.jpg", width: 1600, height: 1200, alt: "A student giving a talk on why the Midwest should be a hub for AI safety" },
+  { src: "/photo-1.jpg", width: 1200, height: 1600, alt: "Students sharing a meal at an AI Safety Group dinner" },
+  { src: "/photo-6.jpg", width: 1600, height: 1200, alt: "Students around a seminar table discussing a paper on language models" },
+  { src: "/photo-9.jpg", width: 1600, height: 1200, alt: "Students at the XLab table at a campus activities fair" },
+  { src: "/photo-7.jpg", width: 1600, height: 1200, alt: "A student team presenting research on LLM capabilities and hardware" },
+  { src: "/photo-10.jpg", width: 1200, height: 1600, alt: "Two students talking with visitors at the XLab table outdoors" },
+  { src: "/photo-12.jpg", width: 1600, height: 1200, alt: "A student mapping interpretability research on a blackboard" },
+  { src: "/photo-2.jpg", width: 1600, height: 1067, alt: "Organizers carrying stacks of pizza boxes into an event" },
+  { src: "/photo-8.jpg", width: 1600, height: 1200, alt: "Students presenting at a podium to a seated audience" },
+  { src: "/photo-11.jpg", width: 1600, height: 1066, alt: "Students talking around a table at a dinner" },
+  { src: "/photo-3.jpg", width: 1600, height: 1200, alt: "Students around a seminar table during a workshop" },
+  { src: "/photo-4.jpg", width: 1600, height: 1200, alt: "Audience listening to a talk in a lecture room" },
 ];
 
 const risks = [
