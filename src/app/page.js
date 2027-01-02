@@ -7,6 +7,7 @@ import { ICAL_URL } from "./events/calendarConfig";
 import { parseIcsDateTime, formatEventDay, formatEventDetails } from "./ui/eventFormat";
 import Arrow from "./ui/Arrow";
 import Lockup from "./ui/Lockup";
+import PhotoCarousel from "./PhotoCarousel";
 
 export const metadata = {
   title: "AI Safety Group @ UChicago XLab",
@@ -40,11 +41,26 @@ const programs = [
   },
 ];
 
+// Carousel photos. width and height are the files' own (1600px on the long side).
+// size is the share of the full carousel height, set by how much there is to
+// make out: full rooms get 1; a clear subject, or 2-3 people filling the
+// frame, reads fine small and gets about 0.6. Give new photos a size the same
+// way, and alternate big and small.
 const photos = [
-  { src: "/photo-1.jpg", width: 3024, height: 4032, alt: "Students sharing a meal at an AI Safety Group dinner" },
-  { src: "/photo-2.jpg", width: 4096, height: 2731, alt: "Organizers carrying stacks of pizza boxes into an event" },
-  { src: "/photo-3.jpg", width: 3000, height: 2250, alt: "Students around a seminar table during a workshop" },
-  { src: "/photo-4.jpg", width: 4096, height: 3072, alt: "Audience listening to a talk in a lecture room" },
+  { src: "/photo-13.jpg", width: 1600, height: 1200, size: 1, alt: "A guest speaker answering questions from a full room" },
+  { src: "/photo-5.jpg", width: 1600, height: 1200, size: 0.55, alt: "A student giving a talk on why the Midwest should be a hub for AI safety" },
+  { src: "/photo-6.jpg", width: 1600, height: 1200, size: 0.9, alt: "Students around a seminar table discussing a paper on language models" },
+  { src: "/photo-2.jpg", width: 1600, height: 1067, size: 0.66, alt: "Organizers carrying stacks of pizza boxes into an event" },
+  { src: "/photo-1.jpg", width: 1200, height: 1600, size: 1, alt: "Students sharing a meal at an AI Safety Group dinner" },
+  { src: "/photo-12.jpg", width: 1600, height: 1200, size: 0.58, alt: "A student mapping interpretability research on a blackboard" },
+  { src: "/photo-7.jpg", width: 1600, height: 1200, size: 1, alt: "A student team presenting research on LLM capabilities and hardware" },
+  { src: "/photo-10.jpg", width: 1200, height: 1600, size: 0.66, alt: "Two students talking with visitors at the XLab table outdoors" },
+  { src: "/photo-3.jpg", width: 1600, height: 1200, size: 0.88, alt: "Students around a seminar table during a workshop" },
+  { src: "/photo-14.jpg", width: 1600, height: 1200, size: 0.6, alt: "A researcher working through the math on a blackboard with two students" },
+  { src: "/photo-11.jpg", width: 1600, height: 1066, size: 0.78, alt: "Students talking around a table at a dinner" },
+  { src: "/photo-9.jpg", width: 1600, height: 1200, size: 0.62, alt: "Students at the XLab table at a campus activities fair" },
+  { src: "/photo-8.jpg", width: 1600, height: 1200, size: 0.74, alt: "Students presenting at a podium to a seated audience" },
+  { src: "/photo-4.jpg", width: 1600, height: 1200, size: 1, alt: "Audience listening to a talk in a lecture room" },
 ];
 
 const risks = [
@@ -257,25 +273,7 @@ export default async function Home() {
       </section>
 
       <section className={styles.community}>
-        <div className={styles.photoStrip} role="region" aria-label="Community photos (hover or focus to pause)" tabIndex={0}>
-          <div className={styles.photoTrack}>
-            {/* Two copies of the set so the loop has no seam; the second is hidden from screen readers. */}
-            {[0, 1].map((copy) =>
-              photos.map((photo) => (
-                <Image
-                  key={`${copy}-${photo.src}`}
-                  src={photo.src}
-                  alt={copy ? "" : photo.alt}
-                  aria-hidden={copy ? "true" : undefined}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 700px) 60vw, 480px"
-                  className={styles.photo}
-                />
-              ))
-            )}
-          </div>
-        </div>
+        <PhotoCarousel photos={photos} />
         <h2 className={styles.communityTitle}>
           Our students go on to work 
           with leading AI safety 

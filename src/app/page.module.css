@@ -331,50 +331,50 @@
 }
 
 /* --- Community --- */
-/* Photo carousel: full window width, drifting slowly left on a loop. */
+/* Photo carousel: full window width, drifting slowly back and forth, and
+   scrollable by hand (PhotoCarousel.js drives the drift). */
 .community > .photoStrip {
   max-width: none;
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-bottom: 2.5rem;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain; /* a sideways swipe doesn't go "back" */
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.community > .photoStrip::-webkit-scrollbar {
+  display: none;
+}
+
+.community > .photoStrip[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .photoTrack {
+  --ph: clamp(280px, 29vw, 420px); /* height of the largest photos */
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
   width: max-content;
-  animation: photoDrift 60s linear infinite;
+  height: var(--ph);
+  padding: 0 var(--page-pad);
 }
 
+/* Busier photos are larger (--size, set per photo in page.js). Width and
+   height are both fixed up front and the box is tinted, so nothing shifts or
+   flashes while a photo loads. */
 .photo {
   display: block;
   flex: none;
-  width: auto;
-  height: clamp(180px, 21vw, 300px);
+  height: calc(var(--ph) * var(--size));
+  width: calc(var(--ph) * var(--size) * var(--ratio));
   object-fit: cover;
-}
-
-/* Hold still while someone is looking at a photo (mouse or keyboard focus). */
-.photoStrip:hover .photoTrack,
-.photoStrip:focus-visible .photoTrack {
-  animation-play-state: paused;
-}
-
-/* The track holds the set twice, so moving it by half (plus half a gap) loops cleanly. */
-@keyframes photoDrift {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 0.5rem)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .community > .photoStrip {
-    overflow-x: auto;
-  }
-
-  .photoTrack {
-    animation: none;
-  }
+  background: var(--hairline);
+  -webkit-user-drag: none;
 }
 
 .community > .logoGrid {
