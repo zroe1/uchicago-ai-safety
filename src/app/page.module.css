@@ -331,7 +331,7 @@
 }
 
 /* --- Community --- */
-/* Photo carousel: full window width, drifting slowly left on a loop, and
+/* Photo carousel: full window width, drifting slowly back and forth, and
    scrollable by hand (PhotoCarousel.js drives the drift). */
 .community > .photoStrip {
   max-width: none;
@@ -355,40 +355,26 @@
 }
 
 .photoTrack {
-  --ph: clamp(240px, 27vw, 400px); /* height of the tallest photos */
+  --ph: clamp(280px, 29vw, 420px); /* height of the largest photos */
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: clamp(1rem, 2.5vw, 2.5rem);
   width: max-content;
   height: var(--ph);
+  padding: 0 var(--page-pad);
 }
 
-/* Photos at varying sizes and heights, like an editorial spread: full height,
-   then small and low, then medium and high, then small and high. Sizes go by
-   each photo's place in the set (data-size), so both copies match and the
-   loop has no seam whatever the number of photos. */
+/* Busier photos are larger (--size, set per photo in page.js). Width and
+   height are both fixed up front and the box is tinted, so nothing shifts or
+   flashes while a photo loads. */
 .photo {
   display: block;
   flex: none;
-  width: auto;
-  height: var(--ph);
+  height: calc(var(--ph) * var(--size));
+  width: calc(var(--ph) * var(--size) * var(--ratio));
   object-fit: cover;
+  background: var(--hairline);
   -webkit-user-drag: none;
-}
-
-.photo[data-size="1"] {
-  height: calc(var(--ph) * 0.58);
-  margin-top: calc(var(--ph) * 0.42);
-}
-
-.photo[data-size="2"] {
-  height: calc(var(--ph) * 0.8);
-  margin-top: calc(var(--ph) * 0.06);
-}
-
-.photo[data-size="3"] {
-  height: calc(var(--ph) * 0.5);
-  margin-top: calc(var(--ph) * 0.12);
 }
 
 .community > .logoGrid {

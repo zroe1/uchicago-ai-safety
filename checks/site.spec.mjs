@@ -649,40 +649,49 @@ test("homepage Roboto sub-heads (risks, programs) are all one size", async ({ pa
   expect(new Set(sizes).size, `sizes: ${[...new Set(sizes)].join(", ")}`).toBe(1);
 });
 
-test("photo carousel drifts on its own and can be moved by hand", async ({ page }, info) => {
+test("photo carousel drifts, can be moved by hand, and turns around at its ends", async ({ page }, info) => {
   await open(page, "/");
   const strip = page.getByRole("region", { name: /Community photos/ });
   await strip.scrollIntoViewIfNeeded();
   const left = () => strip.evaluate((s) => s.scrollLeft);
-  // The strip loops: it jumps by one set's width when it passes either end.
-  const setWidth = await strip.evaluate((s) => {
-    const t = s.firstElementChild;
-    return t.children[t.children.length / 2].offsetLeft - t.children[0].offsetLeft;
-  });
-  const moved = (from, to) => ((((from - to) % setWidth) + setWidth * 1.5) % setWidth) - setWidth / 2;
-  // It drifts left by itself.
-  const a = await left();
-  await page.waitForTimeout(1200);
-  expect(await left(), "drifts on its own").toBeGreaterThan(a);
-  // It is a real sideways scroll box (swipe on phones, trackpad on computers).
+  await expect.poll(left, { message: "drifts on its own" }).toBeGreaterThan(5);
   expect(await strip.evaluate((s) => getComputedStyle(s).overflowX)).toBe("auto");
   if (info.project.name.startsWith("phone")) {
-    // A swipe: the browser scrolls the box; the drift then waits its turn.
-    await strip.dispatchEvent("touchstart");
-    const before = await left();
-    await strip.evaluate((s) => { s.scrollLeft -= 150; s.dispatchEvent(new Event("touchmove")); });
-    await page.waitForTimeout(500);
-    expect(moved(before, await left()), "stays where it was swiped to").toBeCloseTo(150, -1);
+    // A swipe's glide is plain scrolling: the drift must not fight it.
+    await strip.evaluate((s) => { s.scrollLeft = 400; });
+    await page.waitForTimeout(700);
+    expect(await left(), "stays where it was swiped to").toBeCloseTo(400, -1);
   } else {
-    // Click and drag to the right moves the photos right.
     const box = await strip.boundingBox();
     const y = box.y + box.height / 2;
-    await page.mouse.move(box.x + 300, y);
+    await page.mouse.move(box.x + 600, y);
     await page.mouse.down();
     const before = await left();
-    await page.mouse.move(box.x + 500, y, { steps: 5 });
+    await page.mouse.move(box.x + 400, y, { steps: 5 });
     await page.mouse.up();
-    expect(moved(before, await left()), "drag moves the strip right").toBeCloseTo(200, -1);
+    expect(await left() - before, "drag moves the strip").toBeCloseTo(200, -1);
+    await page.mouse.move(5, 5);
+  }
+  // At the far end the drift heads back, with no jump to the start.
+  const end = await strip.evaluate((s) => (s.scrollLeft = s.scrollWidth - s.clientWidth));
+  await expect.poll(left, { message: "turns around at the end", timeout: 8000 }).toBeLessThan(end - 10);
+  expect(await left(), "no jump").toBeGreaterThan(end - 300);
+});
+
+test("photo carousel keeps its layout while photos load, centered, busier photos larger", async ({ page }) => {
+  await page.route("**/photo-*.jpg", (route) => route.abort());
+  await open(page, "/");
+  const boxes = await page.getByRole("region", { name: /Community photos/ }).locator("img").evaluateAll((imgs) =>
+    imgs.map((i) => {
+      const r = i.getBoundingClientRect();
+      return { mid: r.top + r.height / 2, h: r.height, ratio: r.width / r.height,
+        want: i.getAttribute("width") / i.getAttribute("height"), size: Number(i.style.getPropertyValue("--size")) };
+    }));
+  const tallest = Math.max(...boxes.map((b) => b.h));
+  for (const b of boxes) {
+    expect(Math.abs(b.mid - boxes[0].mid), "centered on one line").toBeLessThan(1);
+    expect(b.ratio, "space is reserved before loading").toBeCloseTo(b.want, 1);
+    expect(b.h / tallest, "height follows its size").toBeCloseTo(b.size, 1);
   }
 });
 
