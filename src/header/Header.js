@@ -198,15 +198,9 @@ const Header = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.classList.add("menu-open");
-    } else {
-      document.body.classList.remove("menu-open");
-    }
-
-    return () => {
-      document.body.classList.remove("menu-open");
-    };
+    const els = [document.documentElement, document.body];
+    els.forEach((el) => el.classList.toggle("menu-open", isMenuOpen));
+    return () => els.forEach((el) => el.classList.remove("menu-open"));
   }, [isMenuOpen]);
 
   useEffect(() => {
