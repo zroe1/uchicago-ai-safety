@@ -3,7 +3,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
-import ThemeToggle from "./ThemeToggle";
+import ThemeSwitch from "./ThemeSwitch";
 import Arrow from "../app/ui/Arrow";
 import Lockup from "../app/ui/Lockup";
 
@@ -354,12 +354,12 @@ const Header = () => {
               </li>
             ))}
             <li>
-              <Link href="/get-involved" className={styles.mobileCtaLink}>
+              <Link href="/get-involved" className={`${styles.mobileNavLink} ${styles.mobileCta}`}>
                 Get Involved<Arrow />
               </Link>
             </li>
             <li className={styles.mobileToggleRow}>
-              <ThemeToggle />
+              <ThemeSwitch variant="paper" />
             </li>
           </ul>
         </nav>

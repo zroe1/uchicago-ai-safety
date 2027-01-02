@@ -276,27 +276,15 @@ button.mobileNavLink[aria-expanded="true"] {
   color: var(--maroon);
 }
 
-.mobileCtaLink {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-family: var(--sans);
-  font-size: 1.05rem;
-  font-weight: 500;
+/* Same size and face as the other menu items; maroon marks it as the call to action. */
+.mobileCta {
   color: var(--maroon);
-  text-decoration: none;
-  padding: 0.6rem 0;
 }
 
 .mobileToggleRow {
   display: flex;
   justify-content: center;
   margin-top: 1.8rem;
-}
-
-.headerThemeToggle {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
 }
 
 .desktopNav {

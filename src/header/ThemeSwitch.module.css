@@ -32,3 +32,26 @@
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* Phone menu: same control on the page background, in the theme's own ink. */
+.paper {
+  border-color: var(--hairline-dark);
+}
+
+.paper .option {
+  color: var(--muted);
+}
+
+.paper .option:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
+.paper .option[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.paper .option:focus-visible {
+  outline-color: var(--maroon);
+}
