@@ -51,10 +51,12 @@ const photos = [
   { src: "/photo-7.jpg", width: 1600, height: 1200, alt: "A student team presenting research on LLM capabilities and hardware" },
   { src: "/photo-10.jpg", width: 1200, height: 1600, alt: "Two students talking with visitors at the XLab table outdoors" },
   { src: "/photo-12.jpg", width: 1600, height: 1200, alt: "A student mapping interpretability research on a blackboard" },
+  { src: "/photo-13.jpg", width: 1600, height: 1200, alt: "A guest speaker answering questions from a full room" },
   { src: "/photo-2.jpg", width: 1600, height: 1067, alt: "Organizers carrying stacks of pizza boxes into an event" },
   { src: "/photo-8.jpg", width: 1600, height: 1200, alt: "Students presenting at a podium to a seated audience" },
   { src: "/photo-11.jpg", width: 1600, height: 1066, alt: "Students talking around a table at a dinner" },
   { src: "/photo-3.jpg", width: 1600, height: 1200, alt: "Students around a seminar table during a workshop" },
+  { src: "/photo-14.jpg", width: 1600, height: 1200, alt: "A researcher working through the math on a blackboard with two students" },
   { src: "/photo-4.jpg", width: 1600, height: 1200, alt: "Audience listening to a talk in a lecture room" },
 ];
 

@@ -139,7 +139,7 @@ export default function PhotoCarousel({ photos }) {
       <div className={styles.photoTrack}>
         {/* Two copies of the set so the loop has no seam; the second is hidden from screen readers. */}
         {[0, 1].map((copy) =>
-          photos.map((photo) => (
+          photos.map((photo, i) => (
             <Image
               key={`${copy}-${photo.src}`}
               src={photo.src}
@@ -149,6 +149,7 @@ export default function PhotoCarousel({ photos }) {
               height={photo.height}
               sizes="(max-width: 700px) 60vw, 480px"
               className={styles.photo}
+              data-size={i % 4} /* by place in the set, so both copies match */
               draggable={false}
             />
           ))

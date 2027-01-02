@@ -364,8 +364,9 @@
 }
 
 /* Photos at varying sizes and heights, like an editorial spread: full height,
-   then small and low, then medium and high, then small and high. The pattern
-   repeats every 4 photos, the size of the set, so the loop has no seam. */
+   then small and low, then medium and high, then small and high. Sizes go by
+   each photo's place in the set (data-size), so both copies match and the
+   loop has no seam whatever the number of photos. */
 .photo {
   display: block;
   flex: none;
@@ -375,17 +376,17 @@
   -webkit-user-drag: none;
 }
 
-.photo:nth-child(4n + 2) {
+.photo[data-size="1"] {
   height: calc(var(--ph) * 0.58);
   margin-top: calc(var(--ph) * 0.42);
 }
 
-.photo:nth-child(4n + 3) {
+.photo[data-size="2"] {
   height: calc(var(--ph) * 0.8);
   margin-top: calc(var(--ph) * 0.06);
 }
 
-.photo:nth-child(4n + 4) {
+.photo[data-size="3"] {
   height: calc(var(--ph) * 0.5);
   margin-top: calc(var(--ph) * 0.12);
 }
