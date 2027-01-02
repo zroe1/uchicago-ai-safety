@@ -213,6 +213,24 @@ for (const route of ROUTES) {
       expect(problems).toEqual([]);
     });
 
+    test("Roboto headings are the same size on phones as on desktop", async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop-light", "compares both widths itself");
+      // Roboto sub-heads use fixed sizes (--fs-h3, --fs-item), so a phone-only
+      // rule that shrinks one is a leftover, not a design choice. (Garamond
+      // titles scale with the screen on purpose, so they're left out.)
+      const sizes = () => page.evaluate(() =>
+        Object.fromEntries([...document.querySelectorAll("main h2, main h3, main h4")]
+          .filter((h) => getComputedStyle(h).fontFamily.includes("Roboto") && h.getClientRects().length)
+          .map((h, i) => [`${i} ${h.textContent.trim().slice(0, 30)}`,
+            `${getComputedStyle(h).fontSize} ${getComputedStyle(h).fontWeight}`])));
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, route);
+      const desktop = await sizes();
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(200);
+      expect(await sizes()).toEqual(desktop);
+    });
+
     test("external text links show the ↗ arrow", async ({ page }, info) => {
       test.skip(info.project.name !== "desktop-light", "markup doesn't depend on screen or theme");
       await open(page, route);
