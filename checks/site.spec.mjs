@@ -622,6 +622,15 @@ test("homepage: pulling past the top (iOS bounce) keeps the lockup with the text
   expect(r.back, "and returns when the pull ends").toBeCloseTo(0, 0);
 });
 
+test("homepage Roboto sub-heads (risks, programs) are all one size", async ({ page }) => {
+  await open(page, "/");
+  const sizes = await page.locator("[class*=riskItem] h3, [class*=programCard] h3").evaluateAll((hs) =>
+    hs.filter((h) => getComputedStyle(h).fontFamily.includes("Roboto"))
+      .map((h) => `${getComputedStyle(h).fontSize} ${getComputedStyle(h).fontWeight}`));
+  expect(sizes.length).toBeGreaterThanOrEqual(8);
+  expect(new Set(sizes).size, `sizes: ${[...new Set(sizes)].join(", ")}`).toBe(1);
+});
+
 test("partner logos keep their color in light mode", async ({ page }, info) => {
   test.skip(!info.project.name.endsWith("light"), "light mode only");
   await open(page, "/");
