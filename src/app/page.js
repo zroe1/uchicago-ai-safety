@@ -290,7 +290,7 @@ export default async function Home() {
               width={236}
               height={236}
               className={`${styles.orgLogo} ${
-                n === 5 ? "dark-invert-hue" : n === 9 ? styles.grayscale : "dark-invert"
+                n === 5 ? "dark-invert-hue" : n === 9 ? styles.sealDark : "dark-invert"
               }`}
             />
           ))}

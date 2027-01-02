@@ -393,8 +393,9 @@
   justify-self: center;
 }
 
-/* The New York seal: no color, in either theme. */
-.grayscale {
+/* The New York seal: full color in light mode; gray in dark mode, where its
+   colors clash with the dark paper. */
+:global(:root[data-theme="dark"]) .sealDark {
   filter: grayscale(1);
 }
 

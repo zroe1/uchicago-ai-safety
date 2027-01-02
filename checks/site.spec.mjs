@@ -570,6 +570,15 @@ test("opening the phone menu at the top of the homepage shows the small X", asyn
   expect(r.wordsHidden, "only the X shows").toBe(true);
 });
 
+test("partner logos keep their color in light mode", async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith("light"), "light mode only");
+  await open(page, "/");
+  const filters = await page.locator('img[src*="org-"]').evaluateAll((imgs) =>
+    imgs.map((i) => `${i.getAttribute("src")}: ${getComputedStyle(i).filter}`));
+  expect(filters.length).toBe(9);
+  for (const f of filters) expect(f, "no filter in light mode").toMatch(/: none$/);
+});
+
 test("phone menu opened after scrolling keeps the header and close button on screen", async ({ page }, info) => {
   test.skip(!info.project.name.startsWith("phone"), "the menu button is phone-only");
   for (const path of ["/research", "/"]) {
